@@ -1,6 +1,6 @@
 # 생활금융 계산기 (money-calc)
 
-2027년 생활금융·지원금·절세 계산기 8종을 한 곳에 모은 정적 사이트입니다. 기준일: **2026-12-27**
+2027년 생활금융·지원금·절세 계산기 14종을 한 곳에 모은 정적 사이트입니다. 기준일: **2026-12-27**
 
 | 계산기 | 링크 | 내용 |
 |---|---|---|
@@ -12,12 +12,19 @@
 | 주휴수당·알바 급여 계산기 | https://dlghtjr286.github.io/money-calc/weekly-allowance/ | 2027년 최저시급 10,700원·주휴수당·주 15시간 기준 |
 | 퇴직금·실업급여 계산기 | https://dlghtjr286.github.io/money-calc/severance-unemployment/ | 퇴직금 평균임금·구직급여 소정급여일수 계산 |
 | 근로장려금·자녀장려금 계산기 | https://dlghtjr286.github.io/money-calc/eitc/ | 2027년 근로장려금·자녀장려금 예상액 계산 |
+| 연차수당 계산기 | https://dlghtjr286.github.io/money-calc/annual-leave-pay/ | 2027년 통상임금·미사용 연차수당·법정 연차일수 계산 |
+| DSR 계산기 | https://dlghtjr286.github.io/money-calc/dsr/ | 2027년 은행 40%·2금융 50%·스트레스 금리 대출 한도 계산 |
+| 전세 vs 월세 비교 계산기 | https://dlghtjr286.github.io/money-calc/rent-vs-buy/ | 전세대출 이자·기회비용·월세 세액공제 비교 |
+| 예적금 이자 계산기 | https://dlghtjr286.github.io/money-calc/savings/ | 단리·월복리, 일반과세 15.4%·비과세·세금우대 |
+| ISA 계산기 | https://dlghtjr286.github.io/money-calc/isa/ | 비과세 200만·400만원, 초과분 9.9% 분리과세 |
+| 배당금 계산기 | https://dlghtjr286.github.io/money-calc/dividend/ | 국내 15.4%·미국 원천징수 15%, 배당수익률 |
 
 ## 구성
 
 - `index.html` — 청년미래적금 계산기 (사이트 홈)
 - `median-income/index.html`, `us-stock-tax/index.html`, `card-deduction/index.html` — 1차 3종
 - `salary/index.html`, `weekly-allowance/index.html`, `severance-unemployment/index.html`, `eitc/index.html` — 2차 4종
+- `annual-leave-pay/index.html`, `dsr/index.html`, `rent-vs-buy/index.html`, `savings/index.html`, `isa/index.html`, `dividend/index.html` — 3차 6종
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 - `LINK_REGISTRY.md` — 계산기 ↔ 티스토리 블로그 1호·2호 연동 단일 기준(레지스트리). 새 글·새 계산기를 연결할 때 이 문서를 먼저 갱신합니다.
 

@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>배당금 계산기 | 국내 15.4%·미국 원천징수 15% · 배당수익률·세후 배당금</title>
+<meta name="description" content="보유 주식 수, 주당 배당금, 주가(매입가), 미국주식 환율을 넣으면 세전·세후 연 배당금, 배당수익률, 세후 배당수익률을 바로 계산합니다. 국내주식 배당소득세 15.4%와 미국주식 원천징수 15%(한미 조세협약)를 반영하고 금융소득 2,000만원 기준까지 점검합니다.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dlghtjr286.github.io/money-calc/dividend/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B34'/%3E%3Cpath d='M14 43l11-13 8 7 15-18' fill='none' stroke='%235EEAD4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활금융 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배당금 계산기 | 국내 15.4%·미국 원천징수 15% · 배당수익률·세후 배당금">
+<meta property="og:description" content="국내주식 100주·주당 배당 1,000원이면 세전 100,000원, 15.4% 원천징수 후 84,600원. 미국주식은 한미 조세협약 원천징수 15%로 2,000만원 이하이면 국내 추가 세금이 없어요.">
+<meta property="og:url" content="https://dlghtjr286.github.io/money-calc/dividend/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://dlghtjr286.github.io/money-calc/dividend/#app",
+      "name": "배당금 계산기",
+      "url": "https://dlghtjr286.github.io/money-calc/dividend/",
+      "description": "소득세법 제129조의 배당소득 원천징수세율(14%+지방소득세 1.4%), 소득세법 제129조 제4항·제57조(외국납부세액공제), 한미 조세조약(미국 원천징수 15%)을 반영해 국내·미국 주식의 세전·세후 배당금과 배당수익률을 계산하는 무료 웹 도구입니다.",
+      "inLanguage": "ko-KR",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "국내주식·미국주식 전환과 주식 수·주당 배당금(또는 배당수익률)·주가·환율 입력",
+        "국내 배당소득세 15.4%(14% + 지방소득세 1.4%) 원천징수 계산",
+        "미국주식 원천징수 15%(조세협약)·30%(W-8BEN 미제출) 선택과 국내 추가 세금 계산",
+        "배당수익률·세후 배당수익률·투자원금·월 평균 세후 배당금 계산",
+        "금융소득 2,000만원 종합과세 기준 점검과 고배당기업 분리과세 안내"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "챙겨받는 지원금 가이드",
+        "url": "https://benefitguide-kr.tistory.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dlghtjr286.github.io/money-calc/dividend/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "국내주식 배당금에는 세금이 얼마 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내주식 배당금은 지급할 때 소득세 14%와 개인지방소득세 1.4%(소득세의 10%)를 합쳐 15.4%가 원천징수돼요. 예를 들어 배당금 1,000,000원이면 세금 154,000원을 떼고 846,000원을 받아요. 연간 이자·배당 합계가 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 대상이 돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "미국주식 배당금 세금은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한미 조세조약에 따라 미국 현지에서 배당금의 15%가 원천징수돼요(W-8BEN 등 거주자 확인 서류를 내지 않으면 30%). 국내 배당소득 원천징수세율 14%보다 미국에서 낸 세금이 크므로, 국내에서는 소득세법 제129조 제4항에 따라 외국에 낸 세금을 빼고 남는 금액만 원천징수하는데 남는 금액이 없어 추가 세금이 0원이에요. 배당 100달러면 15달러를 떼고 85달러가 입금돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "금융소득이 2,000만원을 넘으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1년 동안 받은 이자소득과 배당소득(환율로 환산한 해외 배당 포함)의 합계가 2,000만원을 넘으면, 넘는 해의 다음 해 5월에 다른 소득과 합산해 종합소득세를 신고해요. 이때 미국에서 원천징수된 세금은 외국납부세액공제(소득세법 제57조)로 공제받을 수 있고, 한도는 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액이에요. 공제 한도를 넘은 세액은 10년까지 이월공제돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고배당기업 배당소득 분리과세는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 1월 1일 이후 지급받은 고배당기업(배당성향 40% 이상, 또는 배당성향 25% 이상이면서 전년 대비 배당 10% 이상 증가 등)의 배당소득은 금융소득이 2,000만원을 넘어도 다른 소득과 합산하지 않고 14%(2,000만원 이하)·20%(2,000만원 초과~3억원)·25%(3억원 초과~50억원)·30%(50억원 초과)의 분리과세(지방소득세 별도)를 선택할 수 있어요. 자동 적용이 아니라 종합소득세 신고 때 분리과세 신청서를 내야 하고, 대상은 국내 상장 고배당기업으로 한정돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배당수익률은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배당수익률 = 주당 배당금 ÷ 주가 × 100이에요. 주가 50,000원인 주식에서 주당 배당금 1,000원을 받으면 2%예요. 세후 배당수익률은 세금을 뺀 배당금 ÷ 투자원금 × 100으로 계산해요. 국내주식이면 (1 − 15.4%)가 반영되고, 미국주식이면 원천징수 세율만큼 줄어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F2F4;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #0C7C4E;
+  --amber: #A66000;
+  --red: #C93535;
+  --blue: #2563EB;
+  --link: #0E6B54;
+  --line: rgb(17 18 20 / .08);
+  --seg-a: #FFFFFF;
+  --seg-b: #5EEAD4;
+  --seg-c: #FCD34D;
+  --seg-d: #F87171;
+  --radius-card: 20px;
+  --radius-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --link: #5EEAD4;
+    --line: rgb(255 255 255 / .10);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+main { display: block; }
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 10;
+  background: var(--key); color: var(--on-key);
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: top 120ms ease-out;
+}
+.skip-link:focus { top: 12px; }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+
+/* ===== Top hub header ===== */
+.site-head-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 16px 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@media (min-width: 780px) {
+  .site-head-inner { padding: 18px 24px 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.site-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+  min-height: 36px; align-self: flex-start;
+}
+.site-brand .glyph { width: 18px; height: 18px; color: var(--green); }
+.hub-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -4px; padding: 2px 4px;
+}
+.hub-nav::-webkit-scrollbar { display: none; }
+.hub-nav a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; background: var(--card); color: var(--quiet);
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.hub-nav a:hover { color: var(--text); }
+.hub-nav a.active { background: var(--key); color: var(--on-key); border-color: transparent; }
+
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) {
+  .wrap {
+    padding: 20px 24px calc(36px + env(safe-area-inset-bottom));
+    grid-template-columns: 1.05fr 0.95fr; align-items: start; gap: 16px;
+  }
+  .col-right { display: grid; gap: 16px; }
+  .col-left { display: grid; gap: 16px; }
+}
+@media (max-width: 779px) {
+  .col-left, .col-right { display: grid; gap: 12px; }
+}
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+.head h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.head p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+.icon-btn {
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+  cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out;
+}
+.icon-btn:active { transform: scale(.94); }
+
+/* Hero */
+.hero {
+  position: relative; isolation: isolate;
+  background-color: #0A2F2A;
+  background-image:
+    radial-gradient(120% 95% at 100% 0%, rgb(45 212 191 / .24) 0%, rgb(45 212 191 / 0) 60%),
+    radial-gradient(95% 90% at 0% 100%, rgb(16 185 129 / .20) 0%, rgb(16 185 129 / 0) 58%),
+    linear-gradient(145deg, #0A312C 0%, #0D3B34 50%, #082723 100%);
+  color: #FFFFFF; border-radius: var(--radius-card); padding: 22px 20px 20px;
+  overflow: hidden; display: grid; gap: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.track-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgb(0 0 0 / .26); color: #FFFFFF; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+}
+.dday-pill {
+  font-size: 12px; font-weight: 600; color: #FDE68A; background: rgb(0 0 0 / .26);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+}
+.hero-label { font-size: 13px; color: rgb(255 255 255 / .88); margin: 0; }
+.hero-total { font-size: 40px; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin: 4px 0 0; transition: opacity 160ms ease-out; }
+.hero-total .unit { font-size: 22px; font-weight: 600; color: rgb(255 255 255 / .88); margin-left: 2px; }
+.hero-gain { margin: 6px 0 0; font-size: 13px; color: #B8F5DC; font-weight: 500; }
+.stack-bar { height: 10px; background: rgb(255 255 255 / .18); border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+.stack-seg { height: 100%; border-radius: 999px; transition: width 200ms ease-out; }
+.seg-a { background: var(--seg-a); }
+.seg-b { background: var(--seg-b); }
+.seg-c { background: var(--seg-c); }
+.seg-d { background: var(--seg-d); }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hstat { background: rgb(255 255 255 / .10); border-radius: var(--radius-part); padding: 10px 11px; min-width: 0; }
+.hstat .lbl { display: flex; align-items: center; gap: 5px; font-size: 12px; color: rgb(255 255 255 / .88); }
+.dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.hstat .val { margin-top: 4px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-strip { display: none; padding: 10px 12px; border-radius: var(--radius-part); font-size: 13px; line-height: 1.5; }
+.hero-strip.show { display: block; }
+.hero-strip.ok { background: rgb(94 234 212 / .16); color: #E9FFFA; }
+.hero-strip.warn { background: rgb(248 113 113 / .22); color: #FFF1F1; }
+.hero-strip.info { background: rgb(255 255 255 / .12); color: #F0FFFC; }
+
+@media (max-width: 420px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats .hstat:last-child { grid-column: 1 / -1; }
+}
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 20px; display: grid; gap: 16px; }
+.card-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.group { display: grid; gap: 8px; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.group-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.group-val { font-size: 15px; font-weight: 700; color: var(--text); }
+.group-val .unit { font-size: 12px; font-weight: 500; color: var(--quiet); margin-left: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active { background: var(--key); color: var(--on-key); font-weight: 600; }
+.chips.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.chips.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.chips.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+.chips.grid2 .chip, .chips.grid3 .chip, .chips.grid4 .chip { border-radius: var(--radius-part); padding: 8px 6px; line-height: 1.25; text-align: center; }
+@media (max-width: 380px) { .chips.grid4 { grid-template-columns: repeat(4, 1fr); gap: 6px; } .chips.grid4 .chip { font-size: 13px; padding: 8px 2px; } }
+
+/* Inputs */
+.field { display: flex; align-items: center; gap: 8px; }
+.num-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 19px; font-weight: 700;
+  text-align: right; padding: 10px 14px; font-variant-numeric: tabular-nums;
+}
+.num-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-unit { flex: 0 0 auto; min-width: 30px; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font-family: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.preset:active { transform: scale(.97); }
+.preset.active { background: var(--key); color: var(--on-key); }
+details.more { border-radius: var(--radius-part); background: var(--fill); padding: 0 14px; }
+details.more summary { list-style: none; cursor: pointer; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: "+"; font-size: 18px; color: var(--quiet); line-height: 1; }
+details.more[open] summary::after { content: "\2212"; }
+details.more .more-body { display: grid; gap: 12px; padding: 4px 0 14px; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; cursor: pointer; margin: 0; }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 999px; background: var(--key); margin-top: -9px; box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
+input[type="range"]::-moz-range-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: var(--key); }
+
+/* Meters */
+.meter { height: 10px; border-radius: 999px; background: rgb(127 127 127 / .16); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 220ms ease-out; }
+.meter-fill.warn { background: var(--amber); }
+.meter-fill.off { background: var(--faint); }
+.meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: 13px; }
+.meter-head .m-lbl { color: var(--quiet); }
+.meter-head .m-val { font-weight: 700; white-space: nowrap; }
+.meter-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+
+/* Eligibility rows */
+.elig-list { display: grid; gap: 10px; }
+.elig-row { display: grid; gap: 7px; padding: 12px; border-radius: var(--radius-part); background: var(--fill); }
+.elig-row.ok { box-shadow: inset 0 0 0 2px var(--green); }
+.elig-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.elig-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.elig-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+.elig-tag.no { background: transparent; color: var(--quiet); box-shadow: inset 0 0 0 1px var(--line); }
+.elig-amt { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--quiet); }
+.elig-meta { font-size: 12px; color: var(--quiet); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.status-ok { color: var(--green); }
+.status-warn { color: var(--amber); }
+.status-no { color: var(--red); }
+.status-muted { color: var(--quiet); }
+
+/* KV lists */
+.kv-list { display: grid; gap: 10px; }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.kv .k { color: var(--quiet); }
+.kv .v { font-weight: 600; text-align: right; }
+.kv.total { border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; }
+.kv.total .v { font-weight: 800; }
+.formula { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+
+/* Link rows */
+.link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px;
+  padding: 8px 14px; border-radius: var(--radius-part); background: var(--fill); color: var(--text);
+  text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.4;
+  transition: transform 120ms ease-out;
+}
+.link-row:active { transform: scale(.98); }
+.link-row .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.links-stack { display: grid; gap: 8px; }
+.disclaimer { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.hidden { display: none !important; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+.badge.on { background: rgb(12 124 78 / .12); color: var(--green); }
+@media (prefers-color-scheme: dark) { .badge.on { background: rgb(52 211 153 / .16); } }
+
+/* Tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--fill); border-bottom: 0; }
+.data-table thead th:first-child { border-radius: var(--radius-part) 0 0 var(--radius-part); }
+.data-table thead th:last-child { border-radius: 0 var(--radius-part) var(--radius-part) 0; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tr[data-household] { cursor: pointer; }
+.data-table tr[data-household]:hover td { background: var(--fill); }
+.data-table tr.current td { font-weight: 700; color: var(--green); }
+.table-note { margin: 10px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.55; }
+
+/* SEO content */
+.content-wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 0 16px calc(4px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) { .content-wrap { padding: 0 24px 4px; gap: 16px; } }
+.article-card { background: var(--card); border-radius: var(--radius-card); padding: 20px 18px 22px; display: grid; gap: 0; }
+@media (min-width: 780px) { .article-card { padding: 24px 26px 26px; } }
+.section-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.section-sub { margin: 6px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+.faq-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.faq-item:first-of-type { margin-top: 18px; }
+.faq-q { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+.faq-q::before {
+  content: "Q"; flex-shrink: 0; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+  background: var(--fill); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1;
+}
+.faq-a { margin: 8px 0 0; padding-left: 30px; font-size: 14px; line-height: 1.75; color: var(--text); }
+@media (max-width: 420px) { .faq-a { padding-left: 0; } }
+.guide-list { display: grid; gap: 8px; margin-top: 14px; }
+.guide-link {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 11px 14px;
+  border-radius: var(--radius-part); background: var(--fill); color: var(--text); text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.guide-link:active { transform: scale(.99); }
+.guide-link:hover .guide-name { text-decoration: underline; text-underline-offset: 3px; }
+.guide-badge { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--green); background: var(--card); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.guide-badge.here { color: var(--on-key); background: var(--key); }
+.guide-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.guide-link .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.article-body { margin-top: 14px; display: grid; gap: 10px; }
+.article-body p { margin: 0; font-size: 14px; line-height: 1.75; }
+.article-body ol, .article-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.7; }
+.article-body strong { font-weight: 700; }
+.callout { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 13px; line-height: 1.65; color: var(--text); }
+
+/* Footer */
+.site-footer {
+  max-width: 960px; margin: 0 auto;
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  color: var(--quiet); font-size: 12.5px; line-height: 1.6; display: grid; gap: 18px;
+}
+@media (min-width: 780px) { .site-footer { padding: 20px 24px calc(48px + env(safe-area-inset-bottom)); } }
+.footer-block { display: grid; gap: 8px; }
+.footer-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.source-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.source-list li { position: relative; padding-left: 12px; }
+.source-list li::before { content: ""; position: absolute; left: 0; top: .68em; width: 4px; height: 4px; border-radius: 999px; background: var(--faint); }
+.source-list a { color: var(--link); text-decoration: none; text-underline-offset: 2px; }
+.source-list a:hover, .source-list a:focus-visible { text-decoration: underline; }
+.site-footer .disclaimer { font-size: 12.5px; line-height: 1.7; }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px;
+}
+.footer-bottom a { color: var(--link); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* ===== Batch 2 additions (tabs · date fields · split fields) ===== */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 48px; border-radius: var(--radius-part); font-family: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.tab:active { transform: scale(.98); }
+.tab.active { background: var(--key); color: var(--on-key); }
+.tab small { display: block; font-size: 11px; font-weight: 500; opacity: .72; margin-top: 1px; }
+.date-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 16px; font-weight: 600;
+  padding: 10px 12px; font-variant-numeric: tabular-nums;
+}
+.date-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .field-grid { grid-template-columns: 1fr; } }
+.mini-rows { display: grid; gap: 8px; }
+.mini-row { display: grid; gap: 5px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.mini-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.mini-name { font-weight: 600; }
+.mini-val { font-weight: 700; white-space: nowrap; }
+.mini-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.badge.warn { background: rgb(201 53 53 / .12); color: var(--red); }
+@media (prefers-color-scheme: dark) { .badge.warn { background: rgb(248 113 113 / .16); } }
+.data-table td.num, .data-table th.num { text-align: right; }
+.data-table td.txt, .data-table th.txt { text-align: left; white-space: normal; }
+.data-table tr.hl td { font-weight: 700; color: var(--green); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.switch-row .sw-txt { display: grid; gap: 2px; min-width: 0; }
+.switch-row .sw-title { font-size: 14px; font-weight: 600; }
+.switch-row .sw-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.switch {
+  appearance: none; border: 0; cursor: pointer; flex-shrink: 0; position: relative;
+  width: 52px; height: 30px; border-radius: 999px; background: rgb(127 127 127 / .35); transition: background 140ms ease-out;
+}
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform 140ms ease-out; }
+.switch[aria-checked="true"] { background: var(--green); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); }
+.formula small { display: block; font-size: 12px; font-weight: 500; color: var(--quiet); margin-top: 3px; line-height: 1.5; }
+.data-table .em { color: var(--green); font-weight: 700; }
+.data-table .dim { color: var(--quiet); font-weight: 400; }
+.data-table tr[data-annual], .data-table tr[data-ex-hour], #daysTable td[data-age][data-tenure] { cursor: pointer; }
+.data-table tr[data-annual]:hover td, .data-table tr[data-ex-hour]:hover td, #daysTable td[data-age][data-tenure]:hover { background: var(--fill); }
+#daysTable td[data-age][data-tenure].current { font-weight: 700; color: var(--green); background: var(--fill); }
+.data-table .hl td { font-weight: 700; }
+.tab { padding: 8px 10px; line-height: 1.3; }
+.tab small { line-height: 1.3; word-break: keep-all; }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-brand" href="../">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line></svg>
+      생활금융 계산기
+    </a>
+    <nav class="hub-nav" aria-label="계산기 14종 이동">
+      <a href="../">청년미래적금</a>
+      <a href="../median-income/">기준중위소득</a>
+      <a href="../us-stock-tax/">미국주식 양도세</a>
+      <a href="../card-deduction/">카드 소득공제</a>
+      <a href="../salary/">연봉 실수령액</a>
+      <a href="../weekly-allowance/">주휴수당</a>
+      <a href="../severance-unemployment/">퇴직금·실업급여</a>
+      <a href="../eitc/">근로장려금</a>
+      <a href="../annual-leave-pay/">연차수당</a>
+      <a href="../dsr/">DSR</a>
+      <a href="../rent-vs-buy/">전세 vs 월세</a>
+      <a href="../savings/">예적금 이자</a>
+      <a href="../isa/">ISA</a>
+      <a href="../dividend/" class="active" aria-current="page">배당금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="calculator">
+    <div class="col-left">
+      <div class="head">
+        <div>
+          <h1>배당금 계산기</h1>
+          <p>국내 배당소득세 15.4% · 미국 원천징수 15% · 배당수익률</p>
+        </div>
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="기본값으로 초기화" title="기본값으로 초기화">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+      </div>
+
+      <section class="hero" aria-live="polite">
+        <div class="hero-top">
+          <span class="track-pill" id="heroPill">국내주식 100주 · 주당 1,000원</span>
+          <span class="dday-pill" id="ddayPill">국내 배당소득세 15.4%</span>
+        </div>
+        <div>
+          <p class="hero-label" id="heroLabel">세후 연 배당금</p>
+          <p class="hero-total" id="heroTotal">84,600<span class="unit">원</span></p>
+          <p class="hero-gain" id="heroGain">세전 100,000원 · 세금 15,400원 · 배당수익률 2.00%</p>
+        </div>
+        <div class="hero-strip ok show" id="heroStrip"></div>
+        <div class="stack-bar" aria-hidden="true">
+          <div class="stack-seg seg-b" id="segNet" style="width:84.6%"></div>
+          <div class="stack-seg seg-d" id="segTax" style="width:15.4%"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-a"></span>세전 연 배당금</div>
+            <div class="val" id="statGross">100,000원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-d"></span>세금</div>
+            <div class="val" id="statTax">15,400원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-b"></span>세후 배당수익률</div>
+            <div class="val" id="statNetYield">1.69%</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">시장 · 보유 주식</h2>
+          <p class="card-sub">국내주식은 원화, 미국주식은 달러로 입력하고 환율로 원화 환산 금액을 계산해요.</p>
+        </div>
+        <div class="chips grid2" id="marketChips" role="group" aria-label="배당 주식 시장">
+          <button class="chip active" type="button" data-market="kr">국내주식 (원화)</button>
+          <button class="chip" type="button" data-market="us">미국주식 (달러)</button>
+        </div>
+        <div class="chips grid2" id="dpsModeChips" role="group" aria-label="배당 입력 방식">
+          <button class="chip active" type="button" data-dpsmode="dps">주당 배당금 입력</button>
+          <button class="chip" type="button" data-dpsmode="yield">배당수익률 입력</button>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <label class="group-label" for="sharesInput">보유 주식 수</label>
+            <span class="group-val" id="sharesVal">100<span class="unit">주</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="sharesInput" type="text" inputmode="numeric" autocomplete="off" value="100" aria-label="보유 주식 수">
+            <span class="field-unit">주</span>
+          </div>
+          <div class="presets" id="sharesPresets">
+            <button class="preset" type="button" data-shares="10">10주</button>
+            <button class="preset" type="button" data-shares="50">50주</button>
+            <button class="preset active" type="button" data-shares="100">100주</button>
+            <button class="preset" type="button" data-shares="500">500주</button>
+            <button class="preset" type="button" data-shares="1000">1,000주</button>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="group" id="dpsGroup">
+            <div class="group-head">
+              <label class="group-label" for="dpsInput">주당 배당금</label>
+              <span class="group-val" id="dpsVal">1,000<span class="unit" id="dpsUnit">원</span></span>
+            </div>
+            <div class="field">
+              <input class="num-input" id="dpsInput" type="text" inputmode="decimal" autocomplete="off" value="1,000" aria-label="주당 배당금">
+              <span class="field-unit" id="dpsFieldUnit">원</span>
+            </div>
+          </div>
+          <div class="group hidden" id="yieldGroup">
+            <div class="group-head">
+              <label class="group-label" for="yieldInput">배당수익률 (연)</label>
+              <span class="group-val" id="yieldVal">2<span class="unit">%</span></span>
+            </div>
+            <div class="field">
+              <input class="num-input" id="yieldInput" type="text" inputmode="decimal" autocomplete="off" value="2" aria-label="배당수익률 (연 %)">
+              <span class="field-unit">%</span>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-head">
+              <label class="group-label" for="priceInput">주가 (매입가·현재가)</label>
+              <span class="group-val" id="priceVal">50,000<span class="unit" id="priceUnit">원</span></span>
+            </div>
+            <div class="field">
+              <input class="num-input" id="priceInput" type="text" inputmode="decimal" autocomplete="off" value="50,000" aria-label="주가 (매입가 또는 현재가)">
+              <span class="field-unit" id="priceFieldUnit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="presets hidden" id="yieldPresets">
+          <button class="preset" type="button" data-yield="1">1%</button>
+          <button class="preset active" type="button" data-yield="2">2%</button>
+          <button class="preset" type="button" data-yield="3">3%</button>
+          <button class="preset" type="button" data-yield="4">4%</button>
+          <button class="preset" type="button" data-yield="5">5%</button>
+        </div>
+        <p class="note" id="yieldNote">배당수익률 2.00% (주당 배당금 ÷ 주가).</p>
+        <div id="fxGroup" class="group hidden">
+          <div class="group-head">
+            <label class="group-label" for="fxInput">환율 (원/달러)</label>
+            <span class="group-val" id="fxVal">1,450<span class="unit">원</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="fxInput" type="text" inputmode="numeric" autocomplete="off" value="1,450" aria-label="원/달러 환율">
+            <span class="field-unit">원/$</span>
+          </div>
+          <div class="presets" id="fxPresets">
+            <button class="preset" type="button" data-fx="1400">1,400원</button>
+            <button class="preset active" type="button" data-fx="1450">1,450원</button>
+            <button class="preset" type="button" data-fx="1500">1,500원</button>
+          </div>
+          <p class="note">환율은 예시 기본값이에요. 배당금 입금일(또는 예상) 환율을 넣어 주세요.</p>
+        </div>
+      </section>
+
+      <section class="card hidden" id="usRateCard">
+        <div>
+          <h2 class="card-title">미국 원천징수 세율</h2>
+          <p class="card-sub">한미 조세조약에 따라 거주자 확인 서류(W-8BEN 등)를 제출하면 배당금의 15%가 원천징수돼요. 미제출 시 30%예요.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <label class="group-label" for="usRateInput">미국 원천징수율</label>
+            <span class="group-val" id="usRateVal">15%</span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="usRateInput" type="text" inputmode="decimal" autocomplete="off" value="15" aria-label="미국 원천징수 세율 (%)">
+            <span class="field-unit">%</span>
+          </div>
+          <div class="presets" id="usRatePresets">
+            <button class="preset active" type="button" data-usrate="15">15% (한미 조세조약)</button>
+            <button class="preset" type="button" data-usrate="30">30% (W-8BEN 미제출)</button>
+          </div>
+          <p class="note" id="usRateNote">미국에서 원천징수한 세금이 국내 배당소득 원천징수세율 14%보다 크면 국내 추가 세금은 0원이고, 외국에 낸 세금은 환급되지 않아요(소득세법 제129조 제4항).</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div>
+          <h2 class="card-title">배당금 · 배당수익률 계산</h2>
+          <p class="card-sub">연 배당금 = 보유 주식 수 × 주당 배당금. 배당수익률 = 주당 배당금 ÷ 주가. 세금은 지급 시점에 원천징수돼요.</p>
+        </div>
+        <div class="formula" id="formulaBox"></div>
+        <div class="kv-list">
+          <div class="kv"><span class="k">보유 주식 수</span><span class="v" id="rShares">100주</span></div>
+          <div class="kv"><span class="k">주당 배당금</span><span class="v" id="rDps">1,000원</span></div>
+          <div class="kv"><span class="k">배당수익률 (세전)</span><span class="v" id="rYield">2.00%</span></div>
+          <div class="kv"><span class="k">투자원금 (주식 수 × 주가)</span><span class="v" id="rInvest">5,000,000원</span></div>
+          <div class="kv"><span class="k" id="rGrossLabel">세전 연 배당금</span><span class="v" id="rGross">100,000원</span></div>
+          <div class="kv"><span class="k" id="rTaxLabel">세금 (원천징수)</span><span class="v" id="rTax">15,400원</span></div>
+          <div class="kv total"><span class="k">세후 연 배당금</span><span class="v" id="rNet">84,600원</span></div>
+          <div class="kv"><span class="k">세후 배당수익률</span><span class="v" id="rNetYield">1.69%</span></div>
+          <div class="kv"><span class="k">월 평균 세후 배당금 (12개월 환산)</span><span class="v" id="rMonthly">7,050원</span></div>
+        </div>
+        <p class="note">세금은 세목별로 10원 미만을 버려요. 미국주식은 달러 원천징수 후 원화 환산 금액을 표시해요.</p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">금융소득 2,000만원 점검</h2>
+          <p class="card-sub">이자소득과 배당소득을 합쳐 연 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 대상이 돼요. 2,000만원 이하이고 원천징수됐다면 원천징수로 과세가 끝나요.</p>
+        </div>
+        <div class="meter-block">
+          <div class="meter-head">
+            <span class="m-lbl">연 배당소득(세전, 원화 환산) <strong id="mGross">100,000원</strong> / 기준 <strong>2,000만원</strong></span>
+            <span class="m-val" id="mPct">1%</span>
+          </div>
+          <div class="meter"><div class="meter-fill" id="mFill" style="width:1%"></div></div>
+          <div class="meter-meta">
+            <span id="mLeft">2,000만원까지 1,990만원 여유</span>
+            <span>이자소득과 합산</span>
+          </div>
+        </div>
+        <p class="note" id="mNote"></p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">국내 vs 미국 배당 세금 한눈에</h2>
+          <p class="card-sub">같은 배당금이라도 시장에 따라 원천징수 구조가 달라요.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="국내주식과 미국주식 배당 세금 비교">
+            <thead>
+              <tr><th scope="col" class="txt">구분</th><th scope="col" class="txt">국내주식</th><th scope="col" class="txt">미국주식 (일반 계좌)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>원천징수</td><td class="txt">소득세 14% + 지방소득세 1.4% = 15.4%</td><td class="txt">미국 현지 15% (한미 조세조약, W-8BEN 미제출 시 30%)</td></tr>
+              <tr><td>국내 추가 세금</td><td class="txt">—</td><td class="txt">보통 0원 (미국 15% &gt; 국내 14%)</td></tr>
+              <tr><td>2,000만원 이하</td><td class="txt">원천징수로 과세 종결</td><td class="txt">원천징수로 과세 종결</td></tr>
+              <tr><td>2,000만원 초과</td><td class="txt">종합과세 (다음 해 5월 신고)</td><td class="txt">종합과세 + 외국납부세액공제</td></tr>
+              <tr><td>고배당기업 분리과세</td><td class="txt">국내 상장 고배당기업만 선택 가능</td><td class="txt">해당 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">ISA 계좌에서는 국내·해외 ETF 등에서 생긴 이익을 계좌 전체 손익통산 후 비과세 한도(일반형 200만원)까지 세금 없이 받을 수 있어요.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <section class="article-card" id="how" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">배당금·배당수익률 계산 공식</h2>
+      <p class="section-sub">배당금은 보유 주식 수와 주당 배당금으로, 배당수익률은 주당 배당금을 주가로 나눠 구해요.</p>
+      <div class="article-body">
+        <ol>
+          <li><strong>연 배당금(세전) = 보유 주식 수 × 주당 배당금</strong></li>
+          <li><strong>배당수익률 = 주당 배당금 ÷ 주가 × 100</strong></li>
+          <li><strong>세후 배당금 = 세전 배당금 − 원천징수 세금</strong> (국내 15.4%, 미국 15%)</li>
+          <li><strong>세후 배당수익률 = 세후 배당금 ÷ 투자원금 × 100</strong></li>
+        </ol>
+        <div class="callout">예: 국내주식 100주, 주당 배당금 1,000원, 주가 50,000원이면 세전 연 배당금 100,000원, 배당수익률 2.00%예요. 국내 배당소득세 15.4%(소득세 14,000원 + 지방소득세 1,400원 = 15,400원)를 떼면 세후 84,600원, 세후 배당수익률 1.69%예요.</div>
+        <p>배당수익률은 어느 주가를 쓰느냐에 따라 달라져요. 매입가로 계산하면 내 실제 수익률, 현재가로 계산하면 지금 시점의 배당수익률이에요. 이 계산기의 ‘주가’ 칸에 원하는 가격을 넣으면 돼요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="tax" aria-labelledby="tax-title">
+      <h2 class="section-title" id="tax-title">국내 배당 15.4%, 미국 배당 원천징수 15% — 왜 다른가요?</h2>
+      <p class="section-sub">국내 배당은 소득세 14%와 지방소득세 1.4%를 합쳐 15.4%를 원천징수해요. 미국 배당은 한미 조세조약에 따라 미국에서 15%를 먼저 떼요.</p>
+      <div class="article-body">
+        <ul>
+          <li><strong>국내주식</strong>: 지급 시점에 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수하고, 연간 금융소득(이자+배당)이 2,000만원 이하이면 납세가 끝나요.</li>
+          <li><strong>미국주식</strong>: 미국이 한미 조세조약 제한세율 15%를 원천징수해요(거주자 확인 서류 W-8BEN 등 미제출 시 30%). 국내 원천징수세율 14%에서 외국에 낸 세금을 빼고 남는 금액만 국내에서 떼는데, 15%가 14%보다 커서 국내 추가 원천징수는 0원이에요. 초과분(1%p)은 환급되지 않아요.</li>
+          <li><strong>중국 등 10% 국가</strong>: 현지 10%를 뗐다면 100만원 배당에 현지 10만원 + 국내 4만 4,000원(소득세 4% + 지방소득세 0.4%)을 내요.</li>
+          <li>미국 배당은 국내 법인 배당과 달리 배당세액공제(그로스업) 대상이 아니에요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="article-card" id="income20" aria-labelledby="income20-title">
+      <h2 class="section-title" id="income20-title">금융소득 2,000만원 기준과 외국납부세액공제</h2>
+      <p class="section-sub">한 해 이자소득과 배당소득을 합쳐 2,000만원을 넘으면 넘는 해의 다음 해 5월에 다른 소득과 합산해 종합소득세를 신고해요.</p>
+      <div class="article-body">
+        <ul>
+          <li>2,000만원 판단은 원화 기준이에요. 미국 배당도 입금 당시 환율로 원화 환산해 합산해요.</li>
+          <li>종합과세 때 미국에서 낸 원천징수 세금은 <strong>외국납부세액공제</strong>(소득세법 제57조)로 공제받을 수 있어요. 한도는 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액이고, 한도를 넘은 세액은 10년까지 이월공제돼요.</li>
+          <li>지방소득세(소득세의 10%)는 외국납부세액공제 대상이 아니에요.</li>
+          <li>해외 증권사 계좌로 국내 원천징수 없이 직접 받은 배당은 금액과 관계없이 5월 종합소득세 신고 대상이 될 수 있어요.</li>
+          <li>미국 주식을 팔아서 생긴 매매차익은 금융소득이 아니라 해외주식 양도소득(연 250만원 공제, 22%)으로 따로 과세되고 2,000만원 기준에 합산되지 않아요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="article-card" id="highdiv" aria-labelledby="highdiv-title">
+      <h2 class="section-title" id="highdiv-title">고배당기업 배당소득 분리과세 (2026년~)</h2>
+      <p class="section-sub">2026년 1월 1일 이후 지급받은 국내 고배당기업 배당은 금융소득이 2,000만원을 넘어도 다른 소득과 합산하지 않고 낮은 세율로 분리과세를 선택할 수 있어요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="고배당기업 배당소득 분리과세 세율">
+            <thead>
+              <tr><th scope="col" class="txt">과세표준</th><th scope="col" class="num">세율 (지방소득세 별도)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2,000만원 이하</td><td class="num">14%</td></tr>
+              <tr><td>2,000만원 초과 ~ 3억원 이하</td><td class="num">20%</td></tr>
+              <tr><td>3억원 초과 ~ 50억원 이하</td><td class="num">25%</td></tr>
+              <tr><td>50억원 초과</td><td class="num">30%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>대상: 전년 대비 현금배당이 감소하지 않으면서 배당성향 40% 이상이거나, 배당성향 25% 이상이고 전년 대비 배당이 10% 이상 늘어난 국내 상장 고배당기업(한국거래소 KIND 공시).</li>
+          <li>적용 기간: 2026년 1월 1일 이후 지급분부터 2029년에 지급받은 배당(2030년 5월 신고)까지 한시 운영돼요.</li>
+          <li>자동 적용이 아니에요. 종합소득세 신고 때 분리과세 신청서를 내야 하고, 종합과세와 비교해 유리한 방식을 고를 수 있어요.</li>
+          <li>미국 기업 배당은 대상이 아니에요. 리츠·ETF 등 일부 상품도 제외돼요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="article-card" id="examples" aria-labelledby="examples-title">
+      <h2 class="section-title" id="examples-title">배당수익률 예시 (주가 50,000원 · 100주 · 국내주식)</h2>
+      <p class="section-sub">표의 행을 누르면 위 계산기의 주당 배당금·주가에 바로 적용돼요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="배당수익률과 세후 배당금 예시">
+            <thead>
+              <tr><th scope="col" class="num">주당 배당금</th><th scope="col" class="num">배당수익률</th><th scope="col" class="num">세전 연 배당금</th><th scope="col" class="num">세금 (15.4%)</th><th scope="col" class="num">세후 연 배당금</th></tr>
+            </thead>
+            <tbody id="examplesBody">
+              <tr data-ex-dps="500" data-ex-price="50000"><td class="num">500원</td><td class="num">1.00%</td><td class="num">50,000원</td><td class="num">7,700원</td><td class="num">42,300원</td></tr>
+              <tr data-ex-dps="1000" data-ex-price="50000" class="hl"><td class="num">1,000원</td><td class="num">2.00%</td><td class="num">100,000원</td><td class="num">15,400원</td><td class="num">84,600원</td></tr>
+              <tr data-ex-dps="1500" data-ex-price="50000"><td class="num">1,500원</td><td class="num">3.00%</td><td class="num">150,000원</td><td class="num">23,100원</td><td class="num">126,900원</td></tr>
+              <tr data-ex-dps="2500" data-ex-price="50000"><td class="num">2,500원</td><td class="num">5.00%</td><td class="num">250,000원</td><td class="num">38,500원</td><td class="num">211,500원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">미국주식은 같은 배당수익률이어도 원천징수 15%로 세금이 조금 적어요(예: 세전 $200이면 $30을 떼고 $170 입금). 환율에 따라 원화 환산 금액은 달라져요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문 (FAQ)</h2>
+      <p class="section-sub">국세청 「해외주식과 세금」, 소득세법·조세특례제한법과 한미 조세조약을 바탕으로 정리했어요. 실제 원천징수율은 증권사·상품 유형(ETF·리츠 등)에 따라 다를 수 있어요.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q">국내주식 배당금에는 세금이 얼마 붙나요?</h3>
+          <p class="faq-a">국내주식 배당금은 지급할 때 소득세 14%와 개인지방소득세 1.4%(소득세의 10%)를 합쳐 15.4%가 원천징수돼요. 예를 들어 배당금 1,000,000원이면 세금 154,000원을 떼고 846,000원을 받아요. 연간 이자·배당 합계가 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 대상이 돼요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">미국주식 배당금 세금은 어떻게 되나요?</h3>
+          <p class="faq-a">한미 조세조약에 따라 미국 현지에서 배당금의 15%가 원천징수돼요(W-8BEN 등 거주자 확인 서류를 내지 않으면 30%). 국내 배당소득 원천징수세율 14%보다 미국에서 낸 세금이 크므로, 국내에서는 소득세법 제129조 제4항에 따라 외국에 낸 세금을 빼고 남는 금액만 원천징수하는데 남는 금액이 없어 추가 세금이 0원이에요. 배당 100달러면 15달러를 떼고 85달러가 입금돼요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">금융소득이 2,000만원을 넘으면 어떻게 되나요?</h3>
+          <p class="faq-a">1년 동안 받은 이자소득과 배당소득(환율로 환산한 해외 배당 포함)의 합계가 2,000만원을 넘으면, 넘는 해의 다음 해 5월에 다른 소득과 합산해 종합소득세를 신고해요. 이때 미국에서 원천징수된 세금은 외국납부세액공제(소득세법 제57조)로 공제받을 수 있고, 한도는 종합소득산출세액 × 국외원천소득 ÷ 종합소득금액이에요. 공제 한도를 넘은 세액은 10년까지 이월공제돼요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">고배당기업 배당소득 분리과세는 무엇인가요?</h3>
+          <p class="faq-a">2026년 1월 1일 이후 지급받은 고배당기업(배당성향 40% 이상, 또는 배당성향 25% 이상이면서 전년 대비 배당 10% 이상 증가 등)의 배당소득은 금융소득이 2,000만원을 넘어도 다른 소득과 합산하지 않고 14%(2,000만원 이하)·20%(2,000만원 초과~3억원)·25%(3억원 초과~50억원)·30%(50억원 초과)의 분리과세(지방소득세 별도)를 선택할 수 있어요. 자동 적용이 아니라 종합소득세 신고 때 분리과세 신청서를 내야 하고, 대상은 국내 상장 고배당기업으로 한정돼요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">배당수익률은 어떻게 계산하나요?</h3>
+          <p class="faq-a">배당수익률 = 주당 배당금 ÷ 주가 × 100이에요. 주가 50,000원인 주식에서 주당 배당금 1,000원을 받으면 2%예요. 세후 배당수익률은 세금을 뺀 배당금 ÷ 투자원금 × 100으로 계산해요. 국내주식이면 (1 − 15.4%)가 반영되고, 미국주식이면 원천징수 세율만큼 줄어요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="article-card" id="guides" aria-labelledby="guides-title">
+      <h2 class="section-title" id="guides-title">함께 보면 좋은 가이드</h2>
+      <p class="section-sub">정부지원금과 생활복지, 미국증시 데일리 소식을 운영 블로그에서 정리해 드려요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">챙겨받는 지원금 가이드 — 2027년 정부지원금·청년정책·생활복지 정리</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="https://slghtjr286.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">미국주식</span>
+          <span class="guide-name">서학개미 미국증시 데일리 — 매일 아침 미국 증시 마감 시황과 핵심 이슈</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+      <div class="links-stack" style="margin-top:12px">
+        <a class="link-row" href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1349597" target="_blank" rel="noopener">
+          <span>국세청 — 고배당기업 배당소득 분리과세 안내 (2026.3.9.)</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="link-row" href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=7199df9ed3ecaf4c706b8b55367b1e53" target="_blank" rel="noopener">
+          <span>국세청 — 2026년 신고안내 해외주식과 세금 (PDF)</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="article-card" id="more-calcs" aria-labelledby="more-calcs-title">
+      <h2 class="section-title" id="more-calcs-title">생활금융 계산기 14종</h2>
+      <p class="section-sub">같은 디자인으로 만든 무료 계산기예요. 필요한 계산기를 눌러 바로 이동하세요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="../">
+          <span class="guide-badge">적금</span>
+          <span class="guide-name">2027 청년미래적금 계산기 — 정부기여금 6%·15%·25%와 만기 수령액</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../median-income/">
+          <span class="guide-badge">복지</span>
+          <span class="guide-name">2027 기준중위소득 &amp; 복지 자격 30초 체크기 — 생계·의료·주거·교육급여</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../us-stock-tax/">
+          <span class="guide-badge">세금</span>
+          <span class="guide-name">미국주식 양도소득세 계산기 — 250만원 공제 · 22% 세율 · 손익통산</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../card-deduction/">
+          <span class="guide-badge">연말정산</span>
+          <span class="guide-name">신용카드 vs 체크카드 소득공제 황금비율 계산기 — 25% 문턱·한도</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../salary/">
+          <span class="guide-badge">월급</span>
+          <span class="guide-name">2027 연봉 실수령액 계산기 — 국민연금 5.0%·간이세액표·2026년 비교</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../weekly-allowance/">
+          <span class="guide-badge">알바</span>
+          <span class="guide-name">2027 주휴수당 · 알바 급여 계산기 — 최저시급 10,700원·주 15시간</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../severance-unemployment/">
+          <span class="guide-badge">이직</span>
+          <span class="guide-name">2027 퇴직금 · 실업급여 계산기 — 평균임금·구직급여 68,480원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../eitc/">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">2027 근로장려금 · 자녀장려금 예상액 계산기 — 최대 360만원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../annual-leave-pay/">
+          <span class="guide-badge">휴가</span>
+          <span class="guide-name">2027 연차수당 계산기 — 통상시급 × 8시간 · 미사용 연차 · 최저시급 10,700원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../dsr/">
+          <span class="guide-badge">대출</span>
+          <span class="guide-name">2027 DSR 계산기 — 은행 40%·2금융 50% · 스트레스 금리 · 주담대 한도</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../rent-vs-buy/">
+          <span class="guide-badge">주거</span>
+          <span class="guide-name">2027 전세 vs 월세 비교 계산기 — 전세대출 이자·기회비용·월세 세액공제</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../savings/">
+          <span class="guide-badge">저축</span>
+          <span class="guide-name">2027 예적금 이자 계산기 — 단리·월복리 · 일반과세 15.4%·비과세·세금우대</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../isa/">
+          <span class="guide-badge">절세</span>
+          <span class="guide-name">2027 ISA 계산기 — 비과세 200만·400만원 · 초과 9.9% · 일반계좌 비교</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../dividend/" aria-current="page">
+          <span class="guide-badge here">지금 보는 중</span>
+          <span class="guide-name">배당금 계산기 — 국내 15.4% · 미국 원천징수 15% · 배당수익률</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <section class="footer-block" aria-labelledby="sources-title">
+    <h2 class="footer-title" id="sources-title">참고 출처</h2>
+    <ul class="source-list">
+      <li><a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=7199df9ed3ecaf4c706b8b55367b1e53" target="_blank" rel="noopener">국세청 — 「2026년 신고안내 해외주식과 세금」(개인투자자용: 해외주식 배당소득, 외국납부세액공제, 금융소득 2,000만원 기준)</a></li>
+      <li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&amp;nttSn=1349597" target="_blank" rel="noopener">국세청 보도자료 — 배당도 받고 세금혜택도 누리고: 고배당기업 배당에 대한 분리과세 (2026.3.9.)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제129조(배당소득 원천징수세율 14%, 제4항 외국소득세액 차감)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=001400&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제14조(금융소득 2,000만원 초과 시 종합과세)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=005700&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제57조(외국납부세액공제 및 10년 이월공제)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=001700&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제17조(배당소득의 범위: 해외주식 배당 포함)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012700&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제127조(원천징수의무: 해외주식 배당의 국내 원천징수)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=010427&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 조세특례제한법 제104조의27(고배당기업 배당소득 분리과세 특례)</a></li>
+      <li><a href="https://www.irs.gov/pub/irs-trty/korea.pdf" target="_blank" rel="noopener">IRS — 한미 조세조약 원문 (United States–Korea Tax Treaty: 배당 제한세율 15%)</a></li>
+      <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스 — 종합소득세 신고·외국납부세액공제 (국세상담센터 126)</a></li>
+    </ul>
+  </section>
+  <section class="footer-block" aria-labelledby="disclaimer-title">
+    <h2 class="footer-title" id="disclaimer-title">면책 안내</h2>
+    <p class="disclaimer">이 페이지는 국세청 「2026년 신고안내 해외주식과 세금」, 소득세법·조세특례제한법 조문과 한미 조세조약을 바탕으로 운영자가 직접 만든 참고용 계산기이며, 국세청·증권사의 공식 페이지가 아닙니다. 배당금·세금은 증권사의 환율 적용일, 실제 원천징수율(ETF·리츠 등 상품 유형, W-8BEN 제출 여부), 금융소득종합과세 여부에 따라 달라질 수 있어요. 환율은 예시 기본값이므로 실제 환율을 입력하세요. 기준일: 2026년 12월 27일.</p>
+  </section>
+  <div class="footer-bottom">
+    <span>© 2026 <a href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">챙겨받는 지원금 가이드</a></span>
+    <span>계산 결과는 참고용이며 실제 배당·세금과 다를 수 있습니다.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  if (typeof document === 'undefined') { return; }
+
+  const DEFAULTS = { market: 'kr', dpsMode: 'dps', shares: '100', dpsKr: '1000', priceKr: '50000', yieldKr: '2', dpsUs: '2', priceUs: '50', yieldUs: '4', fx: '1450', usRate: '15' };
+  const KEYS = Object.keys(DEFAULTS);
+  function readState(key) {
+    try { const v = localStorage.getItem('dv_' + key); return v !== null ? v : DEFAULTS[key]; } catch (_) { return DEFAULTS[key]; }
+  }
+  function saveState(key, val) { try { localStorage.setItem('dv_' + key, String(val)); } catch (_) {} }
+
+  const state = {};
+  KEYS.forEach(k => { state[k] = readState(k); });
+  if (state.market !== 'kr' && state.market !== 'us') state.market = DEFAULTS.market;
+  if (!(Number(state.shares) >= 0)) state.shares = DEFAULTS.shares;
+  if (state.dpsMode !== 'dps' && state.dpsMode !== 'yield') state.dpsMode = DEFAULTS.dpsMode;
+  if (!(Number(state.yieldKr) >= 0)) state.yieldKr = DEFAULTS.yieldKr;
+  if (!(Number(state.yieldUs) >= 0)) state.yieldUs = DEFAULTS.yieldUs;
+  if (!(Number(state.dpsKr) >= 0)) state.dpsKr = DEFAULTS.dpsKr;
+  if (!(Number(state.priceKr) >= 0)) state.priceKr = DEFAULTS.priceKr;
+  if (!(Number(state.dpsUs) >= 0)) state.dpsUs = DEFAULTS.dpsUs;
+  if (!(Number(state.priceUs) >= 0)) state.priceUs = DEFAULTS.priceUs;
+  if (!(Number(state.fx) > 0)) state.fx = DEFAULTS.fx;
+  if (!(Number(state.usRate) >= 0)) state.usRate = DEFAULTS.usRate;
+
+  const el = id => document.getElementById(id);
+  const num = v => { const n = Number(String(v).replace(/[^0-9]/g, '')); return isFinite(n) ? n : 0; };
+  const dec = v => { const s = String(v).replace(/[^0-9.]/g, ''); const n = parseFloat(s); return isFinite(n) ? n : 0; };
+  const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const won = n => comma(n) + '원';
+  const floor10 = n => Math.floor(n / 10) * 10;
+  const pct2 = r => r.toFixed(2) + '%';
+  const usd = n => {
+    const neg = n < 0 ? '-' : '';
+    const a = Math.abs(n).toFixed(2).split('.');
+    return neg + '$' + a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + a[1];
+  };
+
+  function calc(s) {
+    const shares = num(s.shares);
+    const ymode = s.dpsMode === 'yield';
+    if (s.market === 'kr') {
+      const price = dec(s.priceKr);
+      const dps = ymode ? price * dec(s.yieldKr) / 100 : dec(s.dpsKr);
+      const gross = Math.round(shares * dps);
+      const invest = Math.round(shares * price);
+      const inc = floor10(gross * 0.14), local = floor10(inc * 0.1);
+      const tax = inc + local, net = gross - tax;
+      return {
+        market: 'kr', shares, dps, price, grossUsd: 0, grossKrw: gross, investKrw: invest,
+        taxKrw: tax, taxUsd: 0, netKrw: net, netUsd: 0,
+        yieldPct: price > 0 ? dps / price * 100 : 0,
+        netYield: invest > 0 ? net / invest * 100 : 0,
+        inc, local, addInc: 0, addLocal: 0
+      };
+    }
+    const price = dec(s.priceUs), fx = dec(s.fx) || 0, usRate = dec(s.usRate);
+    const dps = ymode ? price * dec(s.yieldUs) / 100 : dec(s.dpsUs);
+    const grossUsd = shares * dps;
+    const grossKrw = Math.round(grossUsd * fx);
+    const investKrw = Math.round(shares * price * fx);
+    const usTaxUsd = grossUsd * usRate / 100;
+    const usTaxKrw = Math.round(usTaxUsd * fx);
+    const korBase = floor10(grossKrw * 0.14);
+    const addInc = Math.max(0, korBase - usTaxKrw);
+    const addLocal = floor10(addInc * 0.1);
+    const taxKrw = usTaxKrw + addInc + addLocal;
+    const netKrw = grossKrw - taxKrw;
+    const netUsd = fx > 0 ? netKrw / fx : 0;
+    return {
+      market: 'us', shares, dps, price, grossUsd, grossKrw, investKrw,
+      taxKrw, taxUsd: usTaxUsd + (fx > 0 ? (addInc + addLocal) / fx : 0), netKrw, netUsd,
+      yieldPct: price > 0 ? dps / price * 100 : 0,
+      netYield: investKrw > 0 ? netKrw / investKrw * 100 : 0,
+      usRate, inc: usTaxKrw, local: 0, addInc, addLocal
+    };
+  }
+
+  function render() {
+    const isKr = state.market === 'kr';
+    const r = calc(state);
+    const usRate = dec(state.usRate);
+    const fx = dec(state.fx);
+
+    // 히어로
+    el('heroPill').textContent = (isKr ? '국내주식 ' + comma(r.shares) + '주 · 주당 ' + won(r.dps) : '미국주식 ' + comma(r.shares) + '주 · 주당 ' + usd(r.dps));
+    el('ddayPill').textContent = isKr ? '국내 배당소득세 15.4%' : '미국 원천징수 ' + (Math.round(usRate * 100) / 100) + '%';
+    el('heroLabel').textContent = isKr ? '세후 연 배당금' : '세후 연 배당금 (원화 환산)';
+    el('heroTotal').innerHTML = comma(r.netKrw) + '<span class="unit">원</span>';
+    el('heroGain').textContent = isKr
+      ? '세전 ' + won(r.grossKrw) + ' · 세금 ' + won(r.taxKrw) + ' · 배당수익률 ' + pct2(r.yieldPct)
+      : '세전 ' + usd(r.grossUsd) + ' (' + won(r.grossKrw) + ') · 세금 ' + usd(r.taxUsd) + ' · 배당수익률 ' + pct2(r.yieldPct);
+
+    const strip = el('heroStrip');
+    if (isKr && r.grossKrw > 20000000) {
+      strip.className = 'hero-strip warn show';
+      strip.textContent = '연 배당소득 ' + won(r.grossKrw) + '이 2,000만원을 넘어요. 이자소득과 합쳐 2,000만원을 초과하면 다음 해 5월 종합소득세 신고 대상이에요.';
+    } else if (!isKr && r.grossKrw > 20000000) {
+      strip.className = 'hero-strip warn show';
+      strip.textContent = '연 배당소득(원화 환산) ' + won(r.grossKrw) + '이 2,000만원을 넘어요. 다른 이자·배당과 합쳐 2,000만원을 초과하면 종합소득세 신고 대상이고, 미국에서 낸 세금은 외국납부세액공제를 적용받아요.';
+    } else if (!isKr && usRate >= 14) {
+      strip.className = 'hero-strip ok show';
+      strip.textContent = '미국에서 ' + (Math.round(usRate * 100) / 100) + '% 원천징수했어요. 국내 배당소득 원천징수세율 14%보다 커서 국내 추가 원천징수는 0원이고, 초과분(1%p)은 환급되지 않아요.';
+    } else if (!isKr) {
+      strip.className = 'hero-strip info show';
+      strip.textContent = '미국 원천징수 ' + (Math.round(usRate * 100) / 100) + '%는 국내 세율 14%보다 낮아, 차액(14% − ' + (Math.round(usRate * 100) / 100) + '%)에 지방소득세 10%를 더해 국내에서 ' + won(r.addInc + r.addLocal) + '을 추가로 원천징수해요.';
+    } else {
+      strip.className = 'hero-strip ok show';
+      strip.textContent = '국내주식 배당은 소득세 14% + 지방소득세 1.4% = 15.4%를 원천징수해요. 연 이자·배당 합계가 2,000만원 이하이면 원천징수로 과세가 끝나요.';
+    }
+
+    const gb = Math.max(1, r.grossKrw);
+    el('segNet').style.width = (r.grossKrw > 0 ? r.netKrw / gb * 100 : 100).toFixed(1) + '%';
+    el('segTax').style.width = (r.grossKrw > 0 ? r.taxKrw / gb * 100 : 0).toFixed(1) + '%';
+    el('statGross').textContent = won(r.grossKrw);
+    el('statTax').textContent = won(r.taxKrw);
+    el('statNetYield').textContent = pct2(r.netYield);
+
+    // 입력 동기화
+    document.querySelectorAll('[data-market]').forEach(b => b.classList.toggle('active', b.dataset.market === state.market));
+    const isYield = state.dpsMode === 'yield';
+    document.querySelectorAll('[data-dpsmode]').forEach(b => b.classList.toggle('active', b.dataset.dpsmode === state.dpsMode));
+    el('dpsGroup').classList.toggle('hidden', isYield);
+    el('yieldGroup').classList.toggle('hidden', !isYield);
+    el('yieldPresets').classList.toggle('hidden', !isYield);
+    const yCur = dec(isKr ? state.yieldKr : state.yieldUs);
+    el('yieldVal').innerHTML = (Math.round(r.yieldPct * 100) / 100) + '<span class="unit">%</span>';
+    const yIn = el('yieldInput'); if (document.activeElement !== yIn) yIn.value = String(isYield ? yCur : (Math.round(r.yieldPct * 100) / 100));
+    document.querySelectorAll('[data-yield]').forEach(b => b.classList.toggle('active', Number(b.dataset.yield) === (isYield ? yCur : r.yieldPct)));
+    el('sharesVal').innerHTML = comma(r.shares) + '<span class="unit">주</span>';
+    const si = el('sharesInput'); if (document.activeElement !== si) si.value = comma(r.shares);
+    document.querySelectorAll('[data-shares]').forEach(b => b.classList.toggle('active', Number(b.dataset.shares) === r.shares));
+
+    const unit = isKr ? '원' : '$';
+    el('dpsUnit').textContent = unit; el('dpsFieldUnit').textContent = unit;
+    el('priceUnit').textContent = unit; el('priceFieldUnit').textContent = unit;
+    el('dpsVal').innerHTML = (isKr ? comma(r.dps) : String(Math.round(r.dps * 100) / 100)) + '<span class="unit">' + unit + '</span>';
+    const di = el('dpsInput'); if (document.activeElement !== di) di.value = isKr ? comma(r.dps) : String(r.dps);
+    el('priceVal').innerHTML = (isKr ? comma(r.price) : String(Math.round(r.price * 100) / 100)) + '<span class="unit">' + unit + '</span>';
+    const pri = el('priceInput'); if (document.activeElement !== pri) pri.value = isKr ? comma(r.price) : String(r.price);
+    el('yieldNote').textContent = isYield
+      ? '배당수익률 ' + pct2(r.yieldPct) + '% × 주가 ' + (isKr ? comma(r.price) + '원' : usd(r.price)) + ' = 주당 배당금 ' + (isKr ? comma(r.dps) + '원' : usd(r.dps)) + '으로 계산했어요.'
+      : '배당수익률 ' + pct2(r.yieldPct) + ' (주당 배당금 ÷ 주가). 배당수익률을 직접 입력하려면 위에서 “배당수익률 입력”을 눌러 주세요.';
+
+    el('fxGroup').classList.toggle('hidden', isKr);
+    el('usRateCard').classList.toggle('hidden', isKr);
+    el('fxVal').innerHTML = comma(fx) + '<span class="unit">원</span>';
+    const fi = el('fxInput'); if (document.activeElement !== fi) fi.value = comma(fx);
+    document.querySelectorAll('[data-fx]').forEach(b => b.classList.toggle('active', Number(b.dataset.fx) === fx));
+    el('usRateVal').textContent = (Math.round(usRate * 100) / 100) + '%';
+    const ui = el('usRateInput'); if (document.activeElement !== ui) ui.value = String(usRate);
+    document.querySelectorAll('[data-usrate]').forEach(b => b.classList.toggle('active', Number(b.dataset.usrate) === usRate));
+
+    // 결과
+    el('formulaBox').innerHTML = isKr
+      ? comma(r.shares) + '주 × ' + comma(r.dps) + '원 = <strong>' + won(r.grossKrw) + '</strong><small>국내 원천징수 15.4% = 소득세 ' + won(r.inc) + ' + 지방소득세 ' + won(r.local) + ' = ' + won(r.taxKrw) + '</small><small>배당수익률 = ' + comma(r.dps) + '원 ÷ ' + comma(r.price) + '원 = ' + pct2(r.yieldPct) + '</small>'
+      : comma(r.shares) + '주 × ' + usd(r.dps) + ' = ' + usd(r.grossUsd) + ' → × ' + comma(fx) + '원 = <strong>' + won(r.grossKrw) + '</strong><small>미국 원천징수 ' + (Math.round(usRate * 100) / 100) + '% = ' + usd(r.taxUsd) + ' (' + won(r.taxKrw) + ')' + (r.addInc > 0 ? ' · 국내 추가 ' + won(r.addInc + r.addLocal) : ' · 국내 추가 0원') + '</small><small>배당수익률 = ' + usd(r.dps) + ' ÷ ' + usd(r.price) + ' = ' + pct2(r.yieldPct) + '</small>';
+    el('rShares').textContent = comma(r.shares) + '주';
+    el('rDps').textContent = isKr ? won(r.dps) : usd(r.dps);
+    el('rYield').textContent = pct2(r.yieldPct);
+    el('rInvest').textContent = won(r.investKrw);
+    el('rGrossLabel').textContent = isKr ? '세전 연 배당금' : '세전 연 배당금 (원화 환산)';
+    el('rTaxLabel').textContent = isKr ? '국내 원천징수 (15.4%)' : '미국 원천징수 ' + (Math.round(usRate * 100) / 100) + '% (+국내 추가)';
+    el('rGross').textContent = isKr ? won(r.grossKrw) : won(r.grossKrw) + ' (' + usd(r.grossUsd) + ')';
+    el('rTax').textContent = isKr ? won(r.taxKrw) : won(r.taxKrw) + ' (' + usd(r.taxUsd) + ')';
+    el('rNet').textContent = isKr ? won(r.netKrw) : won(r.netKrw) + ' (' + usd(r.netUsd) + ')';
+    el('rNetYield').textContent = pct2(r.netYield);
+    el('rMonthly').textContent = won(Math.round(r.netKrw / 12));
+
+    // 금융소득 2,000만원 점검
+    const g20 = r.grossKrw / 20000000 * 100;
+    const over = r.grossKrw > 20000000;
+    el('mGross').textContent = isKr ? won(r.grossKrw) : won(r.grossKrw) + ' (' + usd(r.grossUsd) + ')';
+    el('mPct').textContent = Math.round(g20) + '%';
+    const mf = el('mFill');
+    mf.style.width = Math.max(2, Math.min(100, g20)).toFixed(1) + '%';
+    mf.className = 'meter-fill' + (over ? ' warn' : '');
+    el('mLeft').textContent = over ? '기준 초과 ' + won(r.grossKrw - 20000000) : '2,000만원까지 ' + won(20000000 - r.grossKrw) + ' 여유';
+    el('mNote').textContent = over
+      ? '연 배당소득이 2,000만원을 넘어요. 이자소득과 합산해 초과분은 다음 해 5월 종합소득세 신고로 정산돼요. 미국 배당은 외국납부세액공제(소득세법 제57조)를 적용받아요.'
+      : '현재 연 배당소득 ' + won(r.grossKrw) + '은 2,000만원 이하예요. 다만 예·적금 이자 등 다른 금융소득과 합산해 판단하니 함께 확인하고, 2,000만원을 넘으면 종합과세 대상이 돼요.';
+
+    document.querySelectorAll('#examplesBody tr').forEach(tr => {
+      tr.classList.toggle('current', isKr && Number(tr.dataset.exDps) === r.dps && Number(tr.dataset.exPrice) === r.price);
+    });
+  }
+
+  // 입력 처리: 현재 시장의 dps/price에 저장
+  el('sharesInput').addEventListener('input', () => {
+    state.shares = String(num(el('sharesInput').value)); saveState('shares', state.shares);
+    const pos = el('sharesInput').selectionStart === el('sharesInput').value.length;
+    render();
+    if (pos) { try { el('sharesInput').setSelectionRange(el('sharesInput').value.length, el('sharesInput').value.length); } catch (_) {} }
+  });
+  el('sharesInput').addEventListener('blur', () => { el('sharesInput').value = comma(num(state.shares)); });
+  el('dpsInput').addEventListener('input', () => {
+    const key = state.market === 'kr' ? 'dpsKr' : 'dpsUs';
+    state[key] = state.market === 'kr' ? String(num(el('dpsInput').value)) : String(dec(el('dpsInput').value));
+    saveState(key, state[key]); render();
+  });
+  el('dpsInput').addEventListener('blur', () => {
+    const key = state.market === 'kr' ? 'dpsKr' : 'dpsUs';
+    el('dpsInput').value = state.market === 'kr' ? comma(num(state[key])) : String(dec(state[key]));
+  });
+  el('yieldInput').addEventListener('input', () => {
+    const key = state.market === 'kr' ? 'yieldKr' : 'yieldUs';
+    state[key] = String(dec(el('yieldInput').value)); saveState(key, state[key]); render();
+  });
+  el('yieldInput').addEventListener('blur', () => { el('yieldInput').value = String(dec(state.market === 'kr' ? state.yieldKr : state.yieldUs)); });
+  el('priceInput').addEventListener('input', () => {
+    const key = state.market === 'kr' ? 'priceKr' : 'priceUs';
+    state[key] = state.market === 'kr' ? String(num(el('priceInput').value)) : String(dec(el('priceInput').value));
+    saveState(key, state[key]); render();
+  });
+  el('priceInput').addEventListener('blur', () => {
+    const key = state.market === 'kr' ? 'priceKr' : 'priceUs';
+    el('priceInput').value = state.market === 'kr' ? comma(num(state[key])) : String(dec(state[key]));
+  });
+  el('fxInput').addEventListener('input', () => {
+    state.fx = String(num(el('fxInput').value)); saveState('fx', state.fx);
+    const pos = el('fxInput').selectionStart === el('fxInput').value.length;
+    render();
+    if (pos) { try { el('fxInput').setSelectionRange(el('fxInput').value.length, el('fxInput').value.length); } catch (_) {} }
+  });
+  el('fxInput').addEventListener('blur', () => { el('fxInput').value = comma(num(state.fx)); });
+  el('usRateInput').addEventListener('input', () => { state.usRate = String(dec(el('usRateInput').value)); saveState('usRate', state.usRate); render(); });
+  el('usRateInput').addEventListener('blur', () => { el('usRateInput').value = String(dec(state.usRate)); });
+
+  el('marketChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-market]'); if (!b) return;
+    state.market = b.dataset.market; saveState('market', state.market); render();
+  });
+  el('dpsModeChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-dpsmode]'); if (!b) return;
+    if (b.dataset.dpsmode === state.dpsMode) return;
+    const r = calc(state);
+    if (b.dataset.dpsmode === 'yield') {
+      const key = state.market === 'kr' ? 'yieldKr' : 'yieldUs';
+      state[key] = String(Math.round(r.yieldPct * 100) / 100); saveState(key, state[key]);
+    } else {
+      const key = state.market === 'kr' ? 'dpsKr' : 'dpsUs';
+      state[key] = state.market === 'kr' ? String(Math.round(r.dps)) : String(Math.round(r.dps * 100) / 100); saveState(key, state[key]);
+    }
+    state.dpsMode = b.dataset.dpsmode; saveState('dpsMode', state.dpsMode); render();
+  });
+  el('yieldPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-yield]'); if (!b) return;
+    const key = state.market === 'kr' ? 'yieldKr' : 'yieldUs';
+    state[key] = b.dataset.yield; saveState(key, state[key]); render();
+  });
+  el('sharesPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-shares]'); if (!b) return;
+    state.shares = b.dataset.shares; saveState('shares', state.shares); render();
+  });
+  el('fxPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-fx]'); if (!b) return;
+    state.fx = b.dataset.fx; saveState('fx', state.fx); render();
+  });
+  el('usRatePresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-usrate]'); if (!b) return;
+    state.usRate = b.dataset.usrate; saveState('usRate', state.usRate); render();
+  });
+  document.querySelectorAll('#examplesBody tr').forEach(tr => tr.addEventListener('click', () => {
+    state.market = 'kr'; state.dpsMode = 'dps'; state.dpsKr = tr.dataset.exDps; state.priceKr = tr.dataset.exPrice;
+    saveState('market', state.market); saveState('dpsMode', state.dpsMode); saveState('dpsKr', state.dpsKr); saveState('priceKr', state.priceKr);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  el('resetBtn').addEventListener('click', () => {
+    KEYS.forEach(k => { state[k] = DEFAULTS[k]; saveState(k, DEFAULTS[k]); });
+    render();
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

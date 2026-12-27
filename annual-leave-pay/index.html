@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 연차수당 계산기 | 통상시급 × 8시간 · 미사용 연차수당 바로 계산</title>
+<meta name="description" content="월 통상임금(또는 통상시급)과 주 소정근로시간, 미사용 연차 일수만 넣으면 통상시급·1일 통상임금·미사용 연차수당을 바로 계산합니다. 2027년 최저시급 10,700원(1일 85,600원) 기준과 근속연수별 법정 연차 일수(최대 25일)까지 함께 확인하세요.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dlghtjr286.github.io/money-calc/annual-leave-pay/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B34'/%3E%3Cpath d='M14 43l11-13 8 7 15-18' fill='none' stroke='%235EEAD4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활금융 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연차수당 계산기 | 통상시급 × 8시간 · 미사용 연차수당 바로 계산">
+<meta property="og:description" content="연차수당 = 1일 통상임금 × 미사용 일수. 2027년 최저시급 10,700원이면 1일 85,600원, 15일이면 1,284,000원. 월급여 ÷ 209시간으로 통상시급을 계산합니다.">
+<meta property="og:url" content="https://dlghtjr286.github.io/money-calc/annual-leave-pay/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://dlghtjr286.github.io/money-calc/annual-leave-pay/#app",
+      "name": "2027 연차수당 계산기",
+      "url": "https://dlghtjr286.github.io/money-calc/annual-leave-pay/",
+      "description": "2027년 최저임금 10,700원(고용노동부고시 제2026-60호)과 근로기준법 제60조를 바탕으로 월 통상임금·주 소정근로시간에서 통상시급과 1일 통상임금을 구하고, 미사용 연차 일수별 연차수당을 계산하는 무료 웹 도구입니다.",
+      "inLanguage": "ko-KR",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "월 통상임금 ÷ 209시간(주 40시간 기준) 또는 시급 직접 입력으로 통상시급 계산",
+        "주 소정근로시간·주 근무일수에 따른 1일 소정근로시간과 월 환산시간 자동 계산",
+        "1일 통상임금 × 미사용 연차 일수로 미사용 연차수당 계산",
+        "근속연수별 법정 연차 일수(1년 미만 최대 11일~21년 이상 25일)와 비교",
+        "2027년 최저시급 10,700원·2026년 10,320원 기준 점검과 예시 표"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "챙겨받는 지원금 가이드",
+        "url": "https://benefitguide-kr.tistory.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dlghtjr286.github.io/money-calc/annual-leave-pay/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연차수당은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연차수당 = 1일 통상임금 × 미사용 연차 일수예요. 월급제라면 통상시급 = 월 통상임금 ÷ 월 환산시간(주 40시간이면 209시간)이고, 1일 통상임금 = 통상시급 × 1일 소정근로시간(보통 8시간)이에요. 예를 들어 2027년 최저임금 월 환산액 2,236,300원이면 통상시급 10,700원, 1일 통상임금 85,600원이고 미사용 15일이면 1,284,000원이에요. 월급을 30일로 나누는 방식이 아니에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 최저임금 기준 연차수당은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 최저임금은 시간급 10,700원(고용노동부고시 제2026-60호)이고, 주 40시간 근무 기준 월 환산액은 2,236,300원(209시간)이에요. 1일 통상임금은 10,700원 × 8시간 = 85,600원이고, 미사용 연차 15일이면 1,284,000원(2026년 시급 10,320원 기준 1,238,400원보다 45,600원 많음)이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "209시간은 어떻게 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 소정근로 40시간에 유급 주휴 8시간을 더한 48시간에 월 평균 주 수(365 ÷ 7 ÷ 12 = 4.345주)를 곱하면 208.57시간이에요. 최저임금 월 환산액과 통상임금 산정에서는 이를 반올림한 209시간을 써요. 주 40시간보다 짧게 일하면 (주 소정근로시간 + 주휴시간) × 4.345주로 월 환산시간이 달라져요(예: 주 20시간이면 24 × 4.345 ≈ 104시간)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "통상임금에는 어떤 임금이 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본급과 직무·직책·근속수당처럼 소정근로의 대가로 정기적·일률적으로 지급하기로 정한 임금이 통상임금이에요. 대법원은 2024년 12월 19일 전원합의체 판결(2020다247190)에서 통상임금의 요건이던 ‘고정성’을 빼고, 재직 조건이나 근무일수 조건이 붙은 정기상여금도 통상임금에 해당할 수 있다고 봤어요. 반대로 연장·야간·휴일근로수당 같은 실근로 수당과 근무실적에 따라 지급되는 성과급은 통상임금이 아니에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연차수당을 받지 못하면 언제까지 청구할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연차수당은 임금이어서 근로기준법 제49조에 따라 3년의 소멸시효가 있어요. 시효는 연차휴가 사용기한이 끝나 미사용이 확정된 다음 날부터 진행돼요. 연차는 발생일부터 1년 안에 쓰지 않으면 소멸하지만, 사용자의 귀책사유로 못 쓴 경우에는 그렇지 않고, 회사가 사용촉진 절차를 밟으면 보상 의무가 없어질 수 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F2F4;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #0C7C4E;
+  --amber: #A66000;
+  --red: #C93535;
+  --blue: #2563EB;
+  --link: #0E6B54;
+  --line: rgb(17 18 20 / .08);
+  --seg-a: #FFFFFF;
+  --seg-b: #5EEAD4;
+  --seg-c: #FCD34D;
+  --seg-d: #F87171;
+  --radius-card: 20px;
+  --radius-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --link: #5EEAD4;
+    --line: rgb(255 255 255 / .10);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+main { display: block; }
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 10;
+  background: var(--key); color: var(--on-key);
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: top 120ms ease-out;
+}
+.skip-link:focus { top: 12px; }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+
+/* ===== Top hub header ===== */
+.site-head-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 16px 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@media (min-width: 780px) {
+  .site-head-inner { padding: 18px 24px 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.site-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+  min-height: 36px; align-self: flex-start;
+}
+.site-brand .glyph { width: 18px; height: 18px; color: var(--green); }
+.hub-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -4px; padding: 2px 4px;
+}
+.hub-nav::-webkit-scrollbar { display: none; }
+.hub-nav a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; background: var(--card); color: var(--quiet);
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.hub-nav a:hover { color: var(--text); }
+.hub-nav a.active { background: var(--key); color: var(--on-key); border-color: transparent; }
+
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) {
+  .wrap {
+    padding: 20px 24px calc(36px + env(safe-area-inset-bottom));
+    grid-template-columns: 1.05fr 0.95fr; align-items: start; gap: 16px;
+  }
+  .col-right { display: grid; gap: 16px; }
+  .col-left { display: grid; gap: 16px; }
+}
+@media (max-width: 779px) {
+  .col-left, .col-right { display: grid; gap: 12px; }
+}
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+.head h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.head p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+.icon-btn {
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+  cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out;
+}
+.icon-btn:active { transform: scale(.94); }
+
+/* Hero */
+.hero {
+  position: relative; isolation: isolate;
+  background-color: #0A2F2A;
+  background-image:
+    radial-gradient(120% 95% at 100% 0%, rgb(45 212 191 / .24) 0%, rgb(45 212 191 / 0) 60%),
+    radial-gradient(95% 90% at 0% 100%, rgb(16 185 129 / .20) 0%, rgb(16 185 129 / 0) 58%),
+    linear-gradient(145deg, #0A312C 0%, #0D3B34 50%, #082723 100%);
+  color: #FFFFFF; border-radius: var(--radius-card); padding: 22px 20px 20px;
+  overflow: hidden; display: grid; gap: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.track-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgb(0 0 0 / .26); color: #FFFFFF; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+}
+.dday-pill {
+  font-size: 12px; font-weight: 600; color: #FDE68A; background: rgb(0 0 0 / .26);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+}
+.hero-label { font-size: 13px; color: rgb(255 255 255 / .88); margin: 0; }
+.hero-total { font-size: 40px; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin: 4px 0 0; transition: opacity 160ms ease-out; }
+.hero-total .unit { font-size: 22px; font-weight: 600; color: rgb(255 255 255 / .88); margin-left: 2px; }
+.hero-gain { margin: 6px 0 0; font-size: 13px; color: #B8F5DC; font-weight: 500; }
+.stack-bar { height: 10px; background: rgb(255 255 255 / .18); border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+.stack-seg { height: 100%; border-radius: 999px; transition: width 200ms ease-out; }
+.seg-a { background: var(--seg-a); }
+.seg-b { background: var(--seg-b); }
+.seg-c { background: var(--seg-c); }
+.seg-d { background: var(--seg-d); }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hstat { background: rgb(255 255 255 / .10); border-radius: var(--radius-part); padding: 10px 11px; min-width: 0; }
+.hstat .lbl { display: flex; align-items: center; gap: 5px; font-size: 12px; color: rgb(255 255 255 / .88); }
+.dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.hstat .val { margin-top: 4px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-strip { display: none; padding: 10px 12px; border-radius: var(--radius-part); font-size: 13px; line-height: 1.5; }
+.hero-strip.show { display: block; }
+.hero-strip.ok { background: rgb(94 234 212 / .16); color: #E9FFFA; }
+.hero-strip.warn { background: rgb(248 113 113 / .22); color: #FFF1F1; }
+.hero-strip.info { background: rgb(255 255 255 / .12); color: #F0FFFC; }
+
+@media (max-width: 420px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats .hstat:last-child { grid-column: 1 / -1; }
+}
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 20px; display: grid; gap: 16px; }
+.card-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.group { display: grid; gap: 8px; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.group-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.group-val { font-size: 15px; font-weight: 700; color: var(--text); }
+.group-val .unit { font-size: 12px; font-weight: 500; color: var(--quiet); margin-left: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active { background: var(--key); color: var(--on-key); font-weight: 600; }
+.chips.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.chips.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.chips.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+.chips.grid2 .chip, .chips.grid3 .chip, .chips.grid4 .chip { border-radius: var(--radius-part); padding: 8px 6px; line-height: 1.25; text-align: center; }
+@media (max-width: 380px) { .chips.grid4 { grid-template-columns: repeat(4, 1fr); gap: 6px; } .chips.grid4 .chip { font-size: 13px; padding: 8px 2px; } }
+
+/* Inputs */
+.field { display: flex; align-items: center; gap: 8px; }
+.num-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 19px; font-weight: 700;
+  text-align: right; padding: 10px 14px; font-variant-numeric: tabular-nums;
+}
+.num-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-unit { flex: 0 0 auto; min-width: 30px; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font-family: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.preset:active { transform: scale(.97); }
+.preset.active { background: var(--key); color: var(--on-key); }
+details.more { border-radius: var(--radius-part); background: var(--fill); padding: 0 14px; }
+details.more summary { list-style: none; cursor: pointer; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: "+"; font-size: 18px; color: var(--quiet); line-height: 1; }
+details.more[open] summary::after { content: "\2212"; }
+details.more .more-body { display: grid; gap: 12px; padding: 4px 0 14px; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; cursor: pointer; margin: 0; }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 999px; background: var(--key); margin-top: -9px; box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
+input[type="range"]::-moz-range-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: var(--key); }
+
+/* Meters */
+.meter { height: 10px; border-radius: 999px; background: rgb(127 127 127 / .16); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 220ms ease-out; }
+.meter-fill.warn { background: var(--amber); }
+.meter-fill.off { background: var(--faint); }
+.meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: 13px; }
+.meter-head .m-lbl { color: var(--quiet); }
+.meter-head .m-val { font-weight: 700; white-space: nowrap; }
+.meter-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+
+/* Eligibility rows */
+.elig-list { display: grid; gap: 10px; }
+.elig-row { display: grid; gap: 7px; padding: 12px; border-radius: var(--radius-part); background: var(--fill); }
+.elig-row.ok { box-shadow: inset 0 0 0 2px var(--green); }
+.elig-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.elig-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.elig-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+.elig-tag.no { background: transparent; color: var(--quiet); box-shadow: inset 0 0 0 1px var(--line); }
+.elig-amt { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--quiet); }
+.elig-meta { font-size: 12px; color: var(--quiet); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.status-ok { color: var(--green); }
+.status-warn { color: var(--amber); }
+.status-no { color: var(--red); }
+.status-muted { color: var(--quiet); }
+
+/* KV lists */
+.kv-list { display: grid; gap: 10px; }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.kv .k { color: var(--quiet); }
+.kv .v { font-weight: 600; text-align: right; }
+.kv.total { border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; }
+.kv.total .v { font-weight: 800; }
+.formula { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+
+/* Link rows */
+.link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px;
+  padding: 8px 14px; border-radius: var(--radius-part); background: var(--fill); color: var(--text);
+  text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.4;
+  transition: transform 120ms ease-out;
+}
+.link-row:active { transform: scale(.98); }
+.link-row .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.links-stack { display: grid; gap: 8px; }
+.disclaimer { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.hidden { display: none !important; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+.badge.on { background: rgb(12 124 78 / .12); color: var(--green); }
+@media (prefers-color-scheme: dark) { .badge.on { background: rgb(52 211 153 / .16); } }
+
+/* Tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--fill); border-bottom: 0; }
+.data-table thead th:first-child { border-radius: var(--radius-part) 0 0 var(--radius-part); }
+.data-table thead th:last-child { border-radius: 0 var(--radius-part) var(--radius-part) 0; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tr[data-household] { cursor: pointer; }
+.data-table tr[data-household]:hover td { background: var(--fill); }
+.data-table tr.current td { font-weight: 700; color: var(--green); }
+.table-note { margin: 10px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.55; }
+
+/* SEO content */
+.content-wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 0 16px calc(4px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) { .content-wrap { padding: 0 24px 4px; gap: 16px; } }
+.article-card { background: var(--card); border-radius: var(--radius-card); padding: 20px 18px 22px; display: grid; gap: 0; }
+@media (min-width: 780px) { .article-card { padding: 24px 26px 26px; } }
+.section-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.section-sub { margin: 6px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+.faq-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.faq-item:first-of-type { margin-top: 18px; }
+.faq-q { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+.faq-q::before {
+  content: "Q"; flex-shrink: 0; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+  background: var(--fill); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1;
+}
+.faq-a { margin: 8px 0 0; padding-left: 30px; font-size: 14px; line-height: 1.75; color: var(--text); }
+@media (max-width: 420px) { .faq-a { padding-left: 0; } }
+.guide-list { display: grid; gap: 8px; margin-top: 14px; }
+.guide-link {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 11px 14px;
+  border-radius: var(--radius-part); background: var(--fill); color: var(--text); text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.guide-link:active { transform: scale(.99); }
+.guide-link:hover .guide-name { text-decoration: underline; text-underline-offset: 3px; }
+.guide-badge { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--green); background: var(--card); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.guide-badge.here { color: var(--on-key); background: var(--key); }
+.guide-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.guide-link .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.article-body { margin-top: 14px; display: grid; gap: 10px; }
+.article-body p { margin: 0; font-size: 14px; line-height: 1.75; }
+.article-body ol, .article-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.7; }
+.article-body strong { font-weight: 700; }
+.callout { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 13px; line-height: 1.65; color: var(--text); }
+
+/* Footer */
+.site-footer {
+  max-width: 960px; margin: 0 auto;
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  color: var(--quiet); font-size: 12.5px; line-height: 1.6; display: grid; gap: 18px;
+}
+@media (min-width: 780px) { .site-footer { padding: 20px 24px calc(48px + env(safe-area-inset-bottom)); } }
+.footer-block { display: grid; gap: 8px; }
+.footer-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.source-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.source-list li { position: relative; padding-left: 12px; }
+.source-list li::before { content: ""; position: absolute; left: 0; top: .68em; width: 4px; height: 4px; border-radius: 999px; background: var(--faint); }
+.source-list a { color: var(--link); text-decoration: none; text-underline-offset: 2px; }
+.source-list a:hover, .source-list a:focus-visible { text-decoration: underline; }
+.site-footer .disclaimer { font-size: 12.5px; line-height: 1.7; }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px;
+}
+.footer-bottom a { color: var(--link); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* ===== Batch 2 additions (tabs · date fields · split fields) ===== */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 48px; border-radius: var(--radius-part); font-family: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.tab:active { transform: scale(.98); }
+.tab.active { background: var(--key); color: var(--on-key); }
+.tab small { display: block; font-size: 11px; font-weight: 500; opacity: .72; margin-top: 1px; }
+.date-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 16px; font-weight: 600;
+  padding: 10px 12px; font-variant-numeric: tabular-nums;
+}
+.date-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .field-grid { grid-template-columns: 1fr; } }
+.mini-rows { display: grid; gap: 8px; }
+.mini-row { display: grid; gap: 5px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.mini-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.mini-name { font-weight: 600; }
+.mini-val { font-weight: 700; white-space: nowrap; }
+.mini-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.badge.warn { background: rgb(201 53 53 / .12); color: var(--red); }
+@media (prefers-color-scheme: dark) { .badge.warn { background: rgb(248 113 113 / .16); } }
+.data-table td.num, .data-table th.num { text-align: right; }
+.data-table td.txt, .data-table th.txt { text-align: left; white-space: normal; }
+.data-table tr.hl td { font-weight: 700; color: var(--green); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.switch-row .sw-txt { display: grid; gap: 2px; min-width: 0; }
+.switch-row .sw-title { font-size: 14px; font-weight: 600; }
+.switch-row .sw-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.switch {
+  appearance: none; border: 0; cursor: pointer; flex-shrink: 0; position: relative;
+  width: 52px; height: 30px; border-radius: 999px; background: rgb(127 127 127 / .35); transition: background 140ms ease-out;
+}
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform 140ms ease-out; }
+.switch[aria-checked="true"] { background: var(--green); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); }
+.formula small { display: block; font-size: 12px; font-weight: 500; color: var(--quiet); margin-top: 3px; line-height: 1.5; }
+.data-table .em { color: var(--green); font-weight: 700; }
+.data-table .dim { color: var(--quiet); font-weight: 400; }
+.data-table tr[data-annual], .data-table tr[data-ex-hour], #daysTable td[data-age][data-tenure] { cursor: pointer; }
+.data-table tr[data-annual]:hover td, .data-table tr[data-ex-hour]:hover td, #daysTable td[data-age][data-tenure]:hover { background: var(--fill); }
+#daysTable td[data-age][data-tenure].current { font-weight: 700; color: var(--green); background: var(--fill); }
+.data-table .hl td { font-weight: 700; }
+.tab { padding: 8px 10px; line-height: 1.3; }
+.tab small { line-height: 1.3; word-break: keep-all; }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-brand" href="../">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line></svg>
+      생활금융 계산기
+    </a>
+    <nav class="hub-nav" aria-label="계산기 14종 이동">
+      <a href="../">청년미래적금</a>
+      <a href="../median-income/">기준중위소득</a>
+      <a href="../us-stock-tax/">미국주식 양도세</a>
+      <a href="../card-deduction/">카드 소득공제</a>
+      <a href="../salary/">연봉 실수령액</a>
+      <a href="../weekly-allowance/">주휴수당</a>
+      <a href="../severance-unemployment/">퇴직금·실업급여</a>
+      <a href="../eitc/">근로장려금</a>
+      <a href="../annual-leave-pay/" class="active" aria-current="page">연차수당</a>
+      <a href="../dsr/">DSR</a>
+      <a href="../rent-vs-buy/">전세 vs 월세</a>
+      <a href="../savings/">예적금 이자</a>
+      <a href="../isa/">ISA</a>
+      <a href="../dividend/">배당금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="calculator">
+    <div class="col-left">
+      <div class="head">
+        <div>
+          <h1>2027 연차수당 계산기</h1>
+          <p>통상시급 × 8시간 · 미사용 연차 · 2027 최저시급 10,700원 기준</p>
+        </div>
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="기본값으로 초기화" title="기본값으로 초기화">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+      </div>
+
+      <section class="hero" aria-live="polite">
+        <div class="hero-top">
+          <span class="track-pill" id="heroPill">월 통상임금 2,236,300원 · 주 40시간</span>
+          <span class="dday-pill" id="ddayPill">2027년 최저시급 10,700원</span>
+        </div>
+        <div>
+          <p class="hero-label" id="heroLabel">예상 미사용 연차수당 (10일)</p>
+          <p class="hero-total" id="heroTotal">856,000<span class="unit">원</span></p>
+          <p class="hero-gain" id="heroGain">1일 통상임금 85,600원 × 10일</p>
+        </div>
+        <div class="hero-strip ok show" id="heroStrip"></div>
+        <div class="stack-bar" aria-hidden="true">
+          <div class="stack-seg seg-b" id="segUnused" style="width:66.7%"></div>
+          <div class="stack-seg seg-a" id="segLeft" style="width:33.3%"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-a"></span>통상시급</div>
+            <div class="val" id="statHourly">10,700원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-c"></span>1일 통상임금 (8시간)</div>
+            <div class="val" id="statDaily">85,600원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-b"></span>미사용 연차</div>
+            <div class="val" id="statUnused">10일</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">통상임금 입력</h2>
+          <p class="card-sub">급여명세서의 기본급과 매달 정기적으로 주는 수당을 더한 <strong>월 통상임금</strong>을 넣으면 209시간으로 나눠 통상시급을 구해요.</p>
+        </div>
+        <div class="chips grid2" id="wmodeChips" role="group" aria-label="통상임금 입력 방식">
+          <button class="chip active" type="button" data-wmode="monthly">월 통상임금으로 입력</button>
+          <button class="chip" type="button" data-wmode="hourly">통상시급으로 입력</button>
+        </div>
+        <div class="group" id="monthlyGroup">
+          <div class="group-head">
+            <label class="group-label" for="monthlyInput">월 통상임금</label>
+            <span class="group-val" id="monthlyVal">2,236,300<span class="unit">원</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="monthlyInput" type="text" inputmode="numeric" autocomplete="off" value="2,236,300" aria-label="월 통상임금 (원)">
+            <span class="field-unit">원</span>
+          </div>
+          <div class="presets" id="monthlyPresets">
+            <button class="preset active" type="button" data-monthly="2236300">2027 최저임금 2,236,300원</button>
+            <button class="preset" type="button" data-monthly="2156880">2026 최저임금 2,156,880원</button>
+            <button class="preset" type="button" data-monthly="3000000">월 300만원</button>
+            <button class="preset" type="button" data-monthly="4000000">월 400만원</button>
+          </div>
+        </div>
+        <div class="group hidden" id="hourlyGroup">
+          <div class="group-head">
+            <label class="group-label" for="hourlyInput">통상시급</label>
+            <span class="group-val" id="hourlyVal">10,700<span class="unit">원</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="hourlyInput" type="text" inputmode="numeric" autocomplete="off" value="10,700" aria-label="통상시급 (원)">
+            <span class="field-unit">원</span>
+          </div>
+          <div class="presets" id="hourlyPresets">
+            <button class="preset active" type="button" data-hourly="10700">2027 최저 10,700원</button>
+            <button class="preset" type="button" data-hourly="10320">2026 최저 10,320원</button>
+            <button class="preset" type="button" data-hourly="12000">12,000원</button>
+            <button class="preset" type="button" data-hourly="15000">15,000원</button>
+          </div>
+        </div>
+        <p class="note">통상시급 = 월 통상임금 ÷ 월 환산시간. 주 40시간(주 5일·1일 8시간)이면 월 환산시간이 209시간이에요. 식대·교통비·성과급은 회사의 통상임금 규정과 판례에 따라 빠질 수 있어요.</p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">근무 조건 (소정근로시간)</h2>
+          <p class="card-sub">근로계약서에 정한 1주 소정근로시간과 주 근무일수를 넣어 주세요. 1일 소정근로시간과 월 환산시간이 자동으로 바뀌어요.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <label class="group-label" for="weeklyHoursInput">주 소정근로시간</label>
+            <span class="group-val" id="weeklyHoursVal">40<span class="unit">시간</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="weeklyHoursInput" type="text" inputmode="numeric" autocomplete="off" value="40" aria-label="주 소정근로시간 (시간)">
+            <span class="field-unit">시간</span>
+          </div>
+          <input type="range" id="weeklyHoursRange" min="15" max="40" step="1" value="40" aria-label="주 소정근로시간 슬라이더 (시간)">
+        </div>
+        <div class="group">
+          <span class="group-label" id="daysLabel">주 근무일수</span>
+          <div class="chips grid4" id="daysChips" role="group" aria-labelledby="daysLabel">
+            <button class="chip" type="button" data-days="3">3일</button>
+            <button class="chip" type="button" data-days="4">4일</button>
+            <button class="chip active" type="button" data-days="5">5일</button>
+            <button class="chip" type="button" data-days="6">6일</button>
+          </div>
+        </div>
+        <p class="note" id="monthHoursNote">주 40시간 + 주휴 8시간 = 주 48시간 → 월 환산 209시간 · 1일 소정근로 8시간</p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">미사용 연차 일수</h2>
+          <p class="card-sub">사용기한이 지나 소멸했거나 퇴직하며 정산받을 연차 일수를 넣어 주세요.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <label class="group-label" for="unusedInput">미사용 연차</label>
+            <span class="group-val" id="unusedVal">10<span class="unit">일</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="unusedInput" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="미사용 연차 일수">
+            <span class="field-unit">일</span>
+          </div>
+          <input type="range" id="unusedRange" min="0" max="25" step="1" value="10" aria-label="미사용 연차 일수 슬라이더">
+          <div class="presets" id="unusedPresets">
+            <button class="preset" type="button" data-unused="1">1일</button>
+            <button class="preset" type="button" data-unused="3">3일</button>
+            <button class="preset" type="button" data-unused="5">5일</button>
+            <button class="preset" type="button" data-unused="8">8일</button>
+            <button class="preset active" type="button" data-unused="10">10일</button>
+            <button class="preset" type="button" data-unused="15">15일</button>
+            <button class="preset" type="button" data-unused="25">25일</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div>
+          <h2 class="card-title">연차수당 계산</h2>
+          <p class="card-sub">연차수당 = 1일 통상임금 × 미사용 연차 일수. 1일 통상임금 = 통상시급 × 1일 소정근로시간이에요.</p>
+        </div>
+        <div class="formula" id="formulaBox"></div>
+        <div class="kv-list">
+          <div class="kv"><span class="k">월 통상임금</span><span class="v" id="rMonthly">2,236,300원</span></div>
+          <div class="kv"><span class="k">월 환산시간</span><span class="v" id="rMonthHours">209시간</span></div>
+          <div class="kv"><span class="k">통상시급</span><span class="v" id="rHourly">10,700원</span></div>
+          <div class="kv"><span class="k">1일 소정근로시간</span><span class="v" id="rDayHours">8시간</span></div>
+          <div class="kv"><span class="k">1일 통상임금</span><span class="v" id="rDaily">85,600원</span></div>
+          <div class="kv"><span class="k">미사용 연차</span><span class="v" id="rUnused">10일</span></div>
+          <div class="kv total"><span class="k">미사용 연차수당</span><span class="v" id="rTotal">856,000원</span></div>
+          <div class="kv"><span class="k">법정 연차일수 (근속연수 기준)</span><span class="v" id="rLegal">15일</span></div>
+        </div>
+        <p class="note">원 미만은 버림으로 표시했어요. 통상임금은 휴가청구권이 있는 마지막 달의 통상임금을 기준으로 해요.</p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">법정 연차일수 점검</h2>
+          <p class="card-sub">근로기준법 제60조: 1년간 80% 이상 출근하면 15일, 3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일을 더해 최대 25일이에요.</p>
+        </div>
+        <div class="group">
+          <span class="group-label" id="tenureLabel">근속연수</span>
+          <div class="chips grid4" id="tenureChips" role="group" aria-labelledby="tenureLabel">
+            <button class="chip" type="button" data-tenure="0">1년 미만</button>
+            <button class="chip active" type="button" data-tenure="1">1년</button>
+            <button class="chip" type="button" data-tenure="3">3년</button>
+            <button class="chip" type="button" data-tenure="5">5년</button>
+            <button class="chip" type="button" data-tenure="7">7년</button>
+            <button class="chip" type="button" data-tenure="10">10년</button>
+            <button class="chip" type="button" data-tenure="15">15년</button>
+            <button class="chip" type="button" data-tenure="21">21년 이상</button>
+          </div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-head">
+            <span class="m-lbl">미사용 <strong id="mUnused">10일</strong> / 법정 <strong id="mLegal">15일</strong></span>
+            <span class="m-val" id="mPct">67%</span>
+          </div>
+          <div class="meter"><div class="meter-fill" id="mFill" style="width:66.7%"></div></div>
+          <div class="meter-meta">
+            <span id="mLeft">사용한 연차 5일</span>
+            <span>2027년 · 최대 25일</span>
+          </div>
+        </div>
+        <p class="note" id="mNote"></p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">2027년 최저임금 점검</h2>
+          <p class="card-sub">2027년 최저임금은 시간급 10,700원(고용노동부고시 제2026-60호). 1일 8시간 기준 85,600원이에요.</p>
+        </div>
+        <div class="formula" id="minWageBox"></div>
+        <p class="note" id="minWageNote"></p>
+      </section>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <section class="article-card" id="how" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">연차수당 계산법 — 3단계면 끝</h2>
+      <p class="section-sub">연차수당은 월급을 30일로 나누지 않아요. 월 통상임금에서 통상시급을 구하고, 1일 소정근로시간을 곱한 뒤 미사용 일수를 곱해요.</p>
+      <div class="article-body">
+        <ol>
+          <li><strong>통상시급 = 월 통상임금 ÷ 월 환산시간</strong> — 주 40시간(주 5일·1일 8시간)이면 209시간</li>
+          <li><strong>1일 통상임금 = 통상시급 × 1일 소정근로시간</strong> — 보통 8시간(7시간제면 7시간)</li>
+          <li><strong>미사용 연차수당 = 1일 통상임금 × 미사용 연차 일수</strong></li>
+        </ol>
+        <div class="callout">예: 월 통상임금 2,236,300원(2027년 최저임금 월 환산액) ÷ 209시간 = 통상시급 10,700원 → 1일 통상임금 10,700원 × 8시간 = 85,600원 → 미사용 15일이면 85,600원 × 15일 = <strong>1,284,000원</strong>.</div>
+        <p>209시간은 (주 소정근로 40시간 + 유급 주휴 8시간) × 365일 ÷ 7일 ÷ 12개월 ≈ 208.57시간을 반올림한 값이에요. 주 40시간보다 짧게 일하면 (주 소정근로시간 + 주휴시간) × 4.345주로 월 환산시간이 달라져요. 예를 들어 주 20시간이면 주휴 4시간을 더한 24시간 × 4.345 ≈ 104시간이에요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="examples" aria-labelledby="examples-title">
+      <h2 class="section-title" id="examples-title">2027년 최저임금 기준 미사용 일수별 연차수당</h2>
+      <p class="section-sub">시급 10,700원 · 1일 8시간(일 85,600원) 기준이에요. 표의 행을 누르면 위 계산기의 미사용 일수에 바로 적용돼요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="2027년 최저임금 기준 미사용 연차 일수별 연차수당">
+            <thead>
+              <tr><th scope="col" class="txt">미사용 연차</th><th scope="col" class="num">2027년 (1일 85,600원)</th><th scope="col" class="num">2026년 (1일 82,560원)</th><th scope="col" class="num">차이</th></tr>
+            </thead>
+            <tbody id="examplesBody">
+              <tr data-ex-unused="1"><td>1일</td><td class="num">85,600원</td><td class="num">82,560원</td><td class="num">+3,040원</td></tr>
+              <tr data-ex-unused="3"><td>3일</td><td class="num">256,800원</td><td class="num">247,680원</td><td class="num">+9,120원</td></tr>
+              <tr data-ex-unused="5"><td>5일</td><td class="num">428,000원</td><td class="num">412,800원</td><td class="num">+15,200원</td></tr>
+              <tr data-ex-unused="8"><td>8일</td><td class="num">684,800원</td><td class="num">660,480원</td><td class="num">+24,320원</td></tr>
+              <tr data-ex-unused="10"><td>10일</td><td class="num">856,000원</td><td class="num">825,600원</td><td class="num">+30,400원</td></tr>
+              <tr data-ex-unused="11"><td>11일 (1년 미만 최대)</td><td class="num">941,600원</td><td class="num">908,160원</td><td class="num">+33,440원</td></tr>
+              <tr data-ex-unused="15" class="hl"><td>15일 (1년 이상 기본)</td><td class="num">1,284,000원</td><td class="num">1,238,400원</td><td class="num">+45,600원</td></tr>
+              <tr data-ex-unused="20"><td>20일</td><td class="num">1,712,000원</td><td class="num">1,651,200원</td><td class="num">+60,800원</td></tr>
+              <tr data-ex-unused="25"><td>25일 (법정 상한)</td><td class="num">2,140,000원</td><td class="num">2,064,000원</td><td class="num">+76,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">2026년 최저임금은 시간급 10,320원(고용노동부고시 제2025-47호), 2027년보다 380원(3.7%) 낮아요. 실제 통상시급이 최저임금보다 높으면 내 통상임금으로 계산한 금액이 기준이 돼요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="accrual" aria-labelledby="accrual-title">
+      <h2 class="section-title" id="accrual-title">근속연수별 법정 연차 일수 (근로기준법 제60조)</h2>
+      <p class="section-sub">1년간 80% 이상 출근하면 다음 해에 15일이 생기고, 3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일씩 더해 최대 25일이에요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="근속연수별 법정 연차 일수">
+            <thead>
+              <tr><th scope="col" class="txt">계속 근로 기간</th><th scope="col" class="num">연차 일수</th><th scope="col" class="txt">계속 근로 기간</th><th scope="col" class="num">연차 일수</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1년 미만</td><td class="num">1개월 개근 시 1일 (최대 11일)</td><td>11년 이상 13년 미만</td><td class="num">20일</td></tr>
+              <tr><td>1년 이상 3년 미만</td><td class="num">15일</td><td>13년 이상 15년 미만</td><td class="num">21일</td></tr>
+              <tr><td>3년 이상 5년 미만</td><td class="num">16일</td><td>15년 이상 17년 미만</td><td class="num">22일</td></tr>
+              <tr><td>5년 이상 7년 미만</td><td class="num">17일</td><td>17년 이상 19년 미만</td><td class="num">23일</td></tr>
+              <tr><td>7년 이상 9년 미만</td><td class="num">18일</td><td>19년 이상 21년 미만</td><td class="num">24일</td></tr>
+              <tr><td>9년 이상 11년 미만</td><td class="num">19일</td><td>21년 이상</td><td class="num">25일 (상한)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">1년 미만 기간에 받은 연차(월 1일, 최대 11일)는 입사일로부터 1년이 끝날 때까지 쓰지 않으면 소멸해요. 1년 이상에게 발생한 연차는 발생일부터 1년간 사용할 수 있어요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="wage" aria-labelledby="wage-title">
+      <h2 class="section-title" id="wage-title">통상임금에 들어가는 임금, 빠지는 임금</h2>
+      <p class="section-sub">통상임금은 소정근로의 대가로 정기적·일률적으로 지급하기로 정한 임금이에요. 대법원은 2024년 12월 19일 전원합의체 판결(2020다247190)에서 ‘고정성’ 요건을 뺐어요.</p>
+      <div class="article-body">
+        <ul>
+          <li><strong>들어가는 것</strong>: 기본급, 직무·직책·근속수당처럼 매달 정해진 수당, 정기적·일률적으로 지급하기로 정한 정기상여금(재직 조건·근무일수 조건이 붙어도 포함될 수 있음), 근무실적과 무관하게 최소 지급분을 정한 성과급</li>
+          <li><strong>빠지는 것</strong>: 연장·야간·휴일근로수당 같은 실근로 수당, 근무실적에 따라 지급 여부가 달라지는 성과급, 일시적·변동적으로 지급되는 금품, 법정 주휴수당</li>
+          <li><strong>확인할 것</strong>: 식대·교통비 같은 복리후생비가 통상임금에서 빠지는지 회사 규정과 취업규칙</li>
+        </ul>
+        <div class="callout">식대 20만원의 차이: 2027년 최저임금 월 환산액 2,236,300원이 통상임금이면 2,236,300 ÷ 209 = 10,700원 → 1일 85,600원 → 15일 1,284,000원. 식대 20만원이 통상임금에서 빠지면 2,036,300 ÷ 209 ≈ 9,743원 → 1일 77,944원 → 15일 1,169,160원으로 114,840원 차이가 나요(참고 예시).</div>
+      </div>
+    </section>
+
+    <section class="article-card" id="expiry" aria-labelledby="expiry-title">
+      <h2 class="section-title" id="expiry-title">연차수당 지급 시점과 소멸시효 3년</h2>
+      <p class="section-sub">연차는 발생일부터 1년 안에 쓰지 않으면 소멸하지만, 그 대가로 미사용 연차수당 청구권이 생겨요. 연차수당도 임금이라 3년의 소멸시효가 있어요.</p>
+      <div class="article-body">
+        <ul>
+          <li>사용기한이 끝나 연차가 소멸한 <strong>다음 날</strong> 미사용 연차수당 청구권이 발생해요. 회사는 그때의 통상임금으로 지급해요.</li>
+          <li>퇴직할 때는 퇴직연도에 발생한 연차 중 미사용분을 <strong>퇴직일로부터 14일 이내</strong>에 정산해야 해요.</li>
+          <li>소멸시효는 연차수당 청구권이 발생한 날부터 <strong>3년</strong>(근로기준법 제49조)이에요.</li>
+          <li>회사가 연차 사용촉진 절차(사용기한 6개월 전 서면 촉구 → 2개월 전 서면 통보)를 밟았는데도 근로자가 쓰지 않았다면 회사는 보상할 의무가 없어요.</li>
+        </ul>
+        <p class="note">5인 미만 사업장에도 근로기준법 제60조 연차휴가 규정이 적용돼요(주 15시간 미만 초단시간 근로자는 제외).</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문 (FAQ)</h2>
+      <p class="section-sub">2027년 적용 최저임금 고시와 근로기준법 제60조, 고용노동부 상담 안내를 바탕으로 정리했어요. 실제 연차수당은 통상임금에 들어가는 임금 항목과 회사 규정에 따라 달라질 수 있어요.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q">연차수당은 어떻게 계산하나요?</h3>
+          <p class="faq-a">연차수당 = 1일 통상임금 × 미사용 연차 일수예요. 월급제라면 통상시급 = 월 통상임금 ÷ 월 환산시간(주 40시간이면 209시간)이고, 1일 통상임금 = 통상시급 × 1일 소정근로시간(보통 8시간)이에요. 예를 들어 2027년 최저임금 월 환산액 2,236,300원이면 통상시급 10,700원, 1일 통상임금 85,600원이고 미사용 15일이면 1,284,000원이에요. 월급을 30일로 나누는 방식이 아니에요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">2027년 최저임금 기준 연차수당은 얼마인가요?</h3>
+          <p class="faq-a">2027년 최저임금은 시간급 10,700원(고용노동부고시 제2026-60호)이고, 주 40시간 근무 기준 월 환산액은 2,236,300원(209시간)이에요. 1일 통상임금은 10,700원 × 8시간 = 85,600원이고, 미사용 연차 15일이면 1,284,000원(2026년 시급 10,320원 기준 1,238,400원보다 45,600원 많음)이에요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">209시간은 어떻게 나오나요?</h3>
+          <p class="faq-a">주 소정근로 40시간에 유급 주휴 8시간을 더한 48시간에 월 평균 주 수(365 ÷ 7 ÷ 12 = 4.345주)를 곱하면 208.57시간이에요. 최저임금 월 환산액과 통상임금 산정에서는 이를 반올림한 209시간을 써요. 주 40시간보다 짧게 일하면 (주 소정근로시간 + 주휴시간) × 4.345주로 월 환산시간이 달라져요(예: 주 20시간이면 24 × 4.345 ≈ 104시간).</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">통상임금에는 어떤 임금이 들어가나요?</h3>
+          <p class="faq-a">기본급과 직무·직책·근속수당처럼 소정근로의 대가로 정기적·일률적으로 지급하기로 정한 임금이 통상임금이에요. 대법원은 2024년 12월 19일 전원합의체 판결(2020다247190)에서 통상임금의 요건이던 ‘고정성’을 빼고, 재직 조건이나 근무일수 조건이 붙은 정기상여금도 통상임금에 해당할 수 있다고 봤어요. 반대로 연장·야간·휴일근로수당 같은 실근로 수당과 근무실적에 따라 지급되는 성과급은 통상임금이 아니에요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">연차수당을 받지 못하면 언제까지 청구할 수 있나요?</h3>
+          <p class="faq-a">연차수당은 임금이어서 근로기준법 제49조에 따라 3년의 소멸시효가 있어요. 시효는 연차휴가 사용기한이 끝나 미사용이 확정된 다음 날부터 진행돼요. 연차는 발생일부터 1년 안에 쓰지 않으면 소멸하지만, 사용자의 귀책사유로 못 쓴 경우에는 그렇지 않고, 회사가 사용촉진 절차를 밟으면 보상 의무가 없어질 수 있어요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="article-card" id="guides" aria-labelledby="guides-title">
+      <h2 class="section-title" id="guides-title">함께 보면 좋은 가이드</h2>
+      <p class="section-sub">정부지원금과 생활복지, 미국증시 데일리 소식을 운영 블로그에서 정리해 드려요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">챙겨받는 지원금 가이드 — 2027년 정부지원금·청년정책·생활복지 정리</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="https://slghtjr286.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">미국주식</span>
+          <span class="guide-name">서학개미 미국증시 데일리 — 매일 아침 미국 증시 마감 시황과 핵심 이슈</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+      <div class="links-stack" style="margin-top:12px">
+        <a class="link-row" href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener">
+          <span>최저임금위원회 — 2027년 적용 최저임금 고시 (시간급 10,700원)</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="link-row" href="https://1350.moel.go.kr" target="_blank" rel="noopener">
+          <span>고용노동부 상담센터 1350 — 연차수당·통상임금 상담</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="article-card" id="more-calcs" aria-labelledby="more-calcs-title">
+      <h2 class="section-title" id="more-calcs-title">생활금융 계산기 14종</h2>
+      <p class="section-sub">같은 디자인으로 만든 무료 계산기예요. 필요한 계산기를 눌러 바로 이동하세요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="../">
+          <span class="guide-badge">적금</span>
+          <span class="guide-name">2027 청년미래적금 계산기 — 정부기여금 6%·15%·25%와 만기 수령액</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../median-income/">
+          <span class="guide-badge">복지</span>
+          <span class="guide-name">2027 기준중위소득 &amp; 복지 자격 30초 체크기 — 생계·의료·주거·교육급여</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../us-stock-tax/">
+          <span class="guide-badge">세금</span>
+          <span class="guide-name">미국주식 양도소득세 계산기 — 250만원 공제 · 22% 세율 · 손익통산</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../card-deduction/">
+          <span class="guide-badge">연말정산</span>
+          <span class="guide-name">신용카드 vs 체크카드 소득공제 황금비율 계산기 — 25% 문턱·한도</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../salary/">
+          <span class="guide-badge">월급</span>
+          <span class="guide-name">2027 연봉 실수령액 계산기 — 국민연금 5.0%·간이세액표·2026년 비교</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../weekly-allowance/">
+          <span class="guide-badge">알바</span>
+          <span class="guide-name">2027 주휴수당 · 알바 급여 계산기 — 최저시급 10,700원·주 15시간</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../severance-unemployment/">
+          <span class="guide-badge">이직</span>
+          <span class="guide-name">2027 퇴직금 · 실업급여 계산기 — 평균임금·구직급여 68,480원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../eitc/">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">2027 근로장려금 · 자녀장려금 예상액 계산기 — 최대 360만원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../annual-leave-pay/" aria-current="page">
+          <span class="guide-badge here">지금 보는 중</span>
+          <span class="guide-name">2027 연차수당 계산기 — 통상시급 × 8시간 · 미사용 연차 · 최저시급 10,700원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../dsr/">
+          <span class="guide-badge">대출</span>
+          <span class="guide-name">2027 DSR 계산기 — 은행 40%·2금융 50% · 스트레스 금리 · 주담대 한도</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../rent-vs-buy/">
+          <span class="guide-badge">주거</span>
+          <span class="guide-name">2027 전세 vs 월세 비교 계산기 — 전세대출 이자·기회비용·월세 세액공제</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../savings/">
+          <span class="guide-badge">저축</span>
+          <span class="guide-name">2027 예적금 이자 계산기 — 단리·월복리 · 일반과세 15.4%·비과세·세금우대</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../isa/">
+          <span class="guide-badge">절세</span>
+          <span class="guide-name">2027 ISA 계산기 — 비과세 200만·400만원 · 초과 9.9% · 일반계좌 비교</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../dividend/">
+          <span class="guide-badge">배당</span>
+          <span class="guide-name">배당금 계산기 — 국내 15.4% · 미국 원천징수 15% · 배당수익률</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <section class="footer-block" aria-labelledby="sources-title">
+    <h2 class="footer-title" id="sources-title">참고 출처</h2>
+    <ul class="source-list">
+      <li><a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener">최저임금위원회 — 2027년 적용 최저임금 고시 (고용노동부고시 제2026-60호, 2026.8.5., 시간급 10,700원·월 환산액 2,236,300원)</a></li>
+      <li><a href="https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4774&amp;fileSeq=3" target="_blank" rel="noopener">고용노동부 — 2027년 적용 최저임금 고시 원문 (적용기간 2027.1.1.~2027.12.31., 업종 구분 없음)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=006000&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제60조(연차 유급휴가: 15일, 3년 이상 매 2년 1일 가산, 한도 25일)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=004900&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제49조(임금의 시효: 3년)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=000500&amp;lsNm=%EC%B5%9C%EC%A0%80%EC%9E%84%EA%B8%88%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 최저임금법 시행령 제5조(주 소정근로 40시간 기준 월 환산 기준시간 209시간)</a></li>
+      <li><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202504030520361780805" target="_blank" rel="noopener">고용노동부 빠른인터넷상담 — 연차휴가미사용수당: 휴가청구권이 있는 마지막 달의 통상임금으로 지급, 3년 소멸시효</a></li>
+      <li><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202511240911506610756" target="_blank" rel="noopener">고용노동부 빠른인터넷상담 — 근속연수별 연차유급휴가 일수(1년 미만 최대 11일, 1년 15일, 3년 16일 … 25일 한도)</a></li>
+      <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000010069&amp;page=20688&amp;type=ALL" target="_blank" rel="noopener">고용노동부 상담센터 1350 — 연차수당은 사용기한 다음 날 발생, 퇴직 시 퇴직일로부터 14일 이내 지급</a></li>
+      <li><a href="https://www.law.go.kr/precInfoP.do?precSeq=600537" target="_blank" rel="noopener">국가법령정보센터 — 대법원 2024.12.19. 선고 2020다247190 전원합의체 판결 (통상임금의 ‘고정성’ 폐기)</a></li>
+      <li><a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800283" target="_blank" rel="noopener">고용노동부 — 2027년 최저임금 (시급 10,700원 × 209시간 = 2,236,300원)</a></li>
+    </ul>
+  </section>
+  <section class="footer-block" aria-labelledby="disclaimer-title">
+    <h2 class="footer-title" id="disclaimer-title">면책 안내</h2>
+    <p class="disclaimer">이 페이지는 고용노동부 2027년 적용 최저임금 고시(제2026-60호), 근로기준법·최저임금법령과 고용노동부 상담 안내, 대법원 판례를 바탕으로 운영자가 직접 만든 참고용 계산기이며, 고용노동부의 공식 페이지가 아닙니다. 실제 연차수당은 통상임금에 포함되는 임금 항목, 1일 소정근로시간, 미사용 일수와 회사(취업규칙·단체협약)의 정함에 따라 달라질 수 있어요. 원 미만은 버림으로 표시했어요. 기준일: 2026년 12월 27일.</p>
+  </section>
+  <div class="footer-bottom">
+    <span>© 2026 <a href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">챙겨받는 지원금 가이드</a></span>
+    <span>계산 결과는 참고용이며 법적 효력이 없습니다.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const MIN_WAGE_2027 = 10700;
+  const MIN_WAGE_2026 = 10320;
+  const DAYS_2027 = 8;
+
+  if (typeof document === 'undefined') { return; }
+
+  const DEFAULTS = { wmode: 'monthly', monthly: '2236300', hourly: '10700', weeklyHours: '40', days: '5', unused: '10', tenure: '1' };
+  const KEYS = Object.keys(DEFAULTS);
+  function readState(key) {
+    try { const v = localStorage.getItem('al_' + key); return v !== null ? v : DEFAULTS[key]; } catch (_) { return DEFAULTS[key]; }
+  }
+  function saveState(key, val) { try { localStorage.setItem('al_' + key, String(val)); } catch (_) {} }
+
+  const state = {};
+  KEYS.forEach(k => { state[k] = readState(k); });
+  if (state.wmode !== 'monthly' && state.wmode !== 'hourly') state.wmode = DEFAULTS.wmode;
+  if (!(Number(state.monthly) > 0)) state.monthly = DEFAULTS.monthly;
+  if (!(Number(state.hourly) > 0)) state.hourly = DEFAULTS.hourly;
+  if (!(Number(state.weeklyHours) >= 15 && Number(state.weeklyHours) <= 40)) state.weeklyHours = DEFAULTS.weeklyHours;
+  if (!(Number(state.days) >= 1 && Number(state.days) <= 7)) state.days = DEFAULTS.days;
+  if (!(Number(state.unused) >= 0 && Number(state.unused) <= 25)) state.unused = DEFAULTS.unused;
+  if (!(Number(state.tenure) >= 0)) state.tenure = DEFAULTS.tenure;
+
+  const el = id => document.getElementById(id);
+  const num = v => { const n = Number(String(v).replace(/[^0-9]/g, '')); return isFinite(n) ? n : 0; };
+  const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const won = n => comma(n) + '원';
+  const hrs = h => (Math.round(h * 100) / 100).toString() + '시간';
+
+  function legalDaysOf(years) {
+    if (years < 1) return 11;
+    return Math.min(25, 15 + Math.floor((years - 1) / 2));
+  }
+
+  function calc(monthlyWage, hourlyIn, wmode, weeklyHours, weeklyDays, unused, years) {
+    const wh = Math.min(40, Math.max(15, weeklyHours));
+    const holidayHours = wh / 40 * 8;
+    const monthHours = Math.round((wh + holidayHours) * 365 / 7 / 12);
+    const dayHours = Math.round((wh / Math.max(1, weeklyDays)) * 100) / 100;
+    const hourly = wmode === 'monthly' ? Math.floor(monthlyWage / monthHours) : Math.floor(hourlyIn);
+    const daily = Math.floor(hourly * dayHours);
+    const total = daily * unused;
+    const legal = legalDaysOf(years);
+    const monthlyShown = wmode === 'monthly' ? monthlyWage : hourly * monthHours;
+    return { wh, holidayHours, monthHours, dayHours, hourly, daily, total, legal, monthlyShown };
+  }
+
+  function render() {
+    const monthlyWage = num(state.monthly);
+    const hourlyIn = num(state.hourly);
+    const weeklyHours = Number(state.weeklyHours) || 40;
+    const weeklyDays = Number(state.days) || 5;
+    const unused = Number(state.unused) || 0;
+    const years = Number(state.tenure) || 0;
+    const r = calc(monthlyWage, hourlyIn, state.wmode, weeklyHours, weeklyDays, unused, years);
+
+    el('heroPill').textContent = (state.wmode === 'monthly' ? '월 통상임금 ' + comma(monthlyWage) + '원' : '통상시급 ' + comma(r.hourly) + '원') + ' · 주 ' + hrs(r.wh);
+    el('ddayPill').textContent = r.hourly < MIN_WAGE_2027 ? '2027년 최저시급 10,700원 미달' : '2027년 최저시급 10,700원';
+    el('heroLabel').textContent = '예상 미사용 연차수당 (' + unused + '일)';
+    el('heroTotal').innerHTML = comma(r.total) + '<span class="unit">원</span>';
+    el('heroGain').textContent = '1일 통상임금 ' + won(r.daily) + ' × ' + unused + '일 · 통상시급 ' + won(r.hourly);
+
+    const strip = el('heroStrip');
+    if (r.hourly < MIN_WAGE_2027) {
+      strip.className = 'hero-strip warn show';
+      strip.textContent = '통상시급이 2027년 최저임금 10,700원보다 ' + comma(MIN_WAGE_2027 - r.hourly) + '원 낮아요. 실제 통상임금이 최저임금 이상인지 급여명세서와 통상임금 규정을 확인하세요.';
+    } else if (unused > r.legal) {
+      strip.className = 'hero-strip warn show';
+      strip.textContent = '미사용 연차 ' + unused + '일이 근속연수 기준 법정 연차일수 ' + r.legal + '일보다 ' + (unused - r.legal) + '일 많아요. 이전 연도에서 이월됐거나 회사가 더 준 연차인지 확인해 보세요.';
+    } else if (unused === 0) {
+      strip.className = 'hero-strip info show';
+      strip.textContent = '미사용 연차가 0일이면 연차수당은 0원이에요. 미사용 일수를 1일 이상으로 올리면 1일 통상임금 ' + won(r.daily) + ' 기준으로 계산해 드려요.';
+    } else {
+      strip.className = 'hero-strip ok show';
+      strip.textContent = '통상시급 ' + won(r.hourly) + ' × ' + hrs(r.dayHours) + ' = 1일 통상임금 ' + won(r.daily) + ' → ' + unused + '일이면 ' + won(r.total) + '. 사용기한이 지난 다음 날 미사용 연차수당 청구권이 생겨요.';
+    }
+
+    const base = Math.max(r.legal, unused) || 1;
+    el('segUnused').style.width = (unused / base * 100).toFixed(1) + '%';
+    el('segLeft').style.width = (Math.max(0, r.legal - unused) / base * 100).toFixed(1) + '%';
+
+    el('statHourly').textContent = won(r.hourly);
+    el('statDaily').textContent = won(r.daily);
+    el('statUnused').textContent = unused + '일';
+
+    // 입력 동기화
+    document.querySelectorAll('[data-wmode]').forEach(b => b.classList.toggle('active', b.dataset.wmode === state.wmode));
+    el('monthlyGroup').classList.toggle('hidden', state.wmode !== 'monthly');
+    el('hourlyGroup').classList.toggle('hidden', state.wmode !== 'hourly');
+    el('monthlyVal').innerHTML = comma(monthlyWage) + '<span class="unit">원</span>';
+    const mi = el('monthlyInput');
+    if (document.activeElement !== mi) mi.value = comma(monthlyWage);
+    document.querySelectorAll('[data-monthly]').forEach(b => b.classList.toggle('active', Number(b.dataset.monthly) === monthlyWage));
+    el('hourlyVal').innerHTML = comma(r.hourly) + '<span class="unit">원</span>';
+    const hi = el('hourlyInput');
+    if (document.activeElement !== hi) hi.value = comma(state.wmode === 'hourly' ? hourlyIn : r.hourly);
+    document.querySelectorAll('[data-hourly]').forEach(b => b.classList.toggle('active', Number(b.dataset.hourly) === (state.wmode === 'hourly' ? hourlyIn : r.hourly)));
+
+    el('weeklyHoursVal').innerHTML = comma(r.wh) + '<span class="unit">시간</span>';
+    const wi = el('weeklyHoursInput');
+    if (document.activeElement !== wi) wi.value = String(r.wh);
+    el('weeklyHoursRange').value = String(Math.max(15, Math.min(40, r.wh)));
+    document.querySelectorAll('[data-days]').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === weeklyDays));
+    el('monthHoursNote').textContent = '주 ' + hrs(r.wh) + ' + 주휴 ' + hrs(r.holidayHours) + ' = 주 ' + hrs(r.wh + r.holidayHours) + ' → 월 환산 ' + r.monthHours + '시간 · 1일 소정근로 ' + hrs(r.dayHours);
+
+    el('unusedVal').innerHTML = comma(unused) + '<span class="unit">일</span>';
+    const ui = el('unusedInput');
+    if (document.activeElement !== ui) ui.value = String(unused);
+    el('unusedRange').value = String(Math.max(0, Math.min(25, unused)));
+    document.querySelectorAll('[data-unused]').forEach(b => b.classList.toggle('active', Number(b.dataset.unused) === unused));
+    document.querySelectorAll('[data-tenure]').forEach(b => b.classList.toggle('active', Number(b.dataset.tenure) === years));
+
+    // 결과
+    el('formulaBox').innerHTML = '통상시급 = ' + comma(r.monthlyShown) + '원 ÷ ' + r.monthHours + '시간 = <strong>' + won(r.hourly) + '</strong><small>1일 통상임금 = ' + comma(r.hourly) + '원 × ' + hrs(r.dayHours) + ' = ' + won(r.daily) + '</small><small>연차수당 = ' + comma(r.daily) + '원 × ' + unused + '일 = <strong>' + won(r.total) + '</strong></small>';
+    el('rMonthly').textContent = won(Math.round(r.monthlyShown));
+    el('rMonthHours').textContent = r.monthHours + '시간';
+    el('rHourly').textContent = won(r.hourly);
+    el('rDayHours').textContent = hrs(r.dayHours);
+    el('rDaily').textContent = won(r.daily);
+    el('rUnused').textContent = unused + '일';
+    el('rTotal').textContent = won(r.total);
+    el('rLegal').textContent = years < 1 ? '최대 11일 (1년 미만)' : r.legal + '일';
+
+    // 법정 연차일수 점검
+    const pct = Math.min(100, r.legal > 0 ? unused / r.legal * 100 : 0);
+    el('mUnused').textContent = unused + '일';
+    el('mLegal').textContent = r.legal + '일';
+    el('mPct').textContent = Math.round(r.legal > 0 ? unused / r.legal * 100 : 0) + '%';
+    const fill = el('mFill');
+    fill.style.width = Math.max(2, pct).toFixed(1) + '%';
+    fill.className = 'meter-fill' + (unused > r.legal ? ' warn' : (unused === 0 ? ' off' : ''));
+    el('mLeft').textContent = unused > r.legal ? '법정 연차일수보다 ' + (unused - r.legal) + '일 많음' : '남은 연차 ' + Math.max(0, r.legal - unused) + '일';
+    el('mNote').textContent = years < 1
+      ? '계속 근로 1년 미만이면 1개월 개근할 때마다 1일씩, 최초 1년 동안 최대 11일의 연차가 생겨요. 이 연차는 입사일로부터 1년이 끝날 때까지 쓰지 않으면 소멸해요.'
+      : '근속 ' + years + '년 차 기준 법정 연차는 ' + r.legal + '일이에요. 3년 이상이면 최초 1년을 초과하는 2년마다 1일씩 더해지고 25일이 상한이에요. 회사가 이보다 더 준 연차는 취업규칙·근로계약에 따라 정산돼요.';
+
+    // 최저임금 점검
+    const diff = r.hourly - MIN_WAGE_2027;
+    if (diff === 0) {
+      el('minWageBox').innerHTML = '통상시급 ' + comma(r.hourly) + '원 = 2027년 최저임금 <strong>10,700원</strong><small>2026년 10,320원보다 380원(3.7%) 올랐어요. 1일 8시간 기준 85,600원.</small>';
+    } else if (diff > 0) {
+      el('minWageBox').innerHTML = '2027년 최저임금보다 <strong>+' + comma(diff) + '원</strong> 높아요<small>통상시급 ' + comma(r.hourly) + '원 · 최저임금 10,700원(1일 85,600원)</small>';
+    } else {
+      el('minWageBox').innerHTML = '2027년 최저임금보다 <strong>' + comma(-diff) + '원 낮아요</strong><small>통상시급 ' + comma(r.hourly) + '원 · 최저임금 10,700원(1일 85,600원)</small>';
+    }
+    el('minWageNote').textContent = diff < 0
+      ? '통상시급이 2027년 최저임금 10,700원보다 낮으면 최저임금법 위반이에요. 최저임금은 2027년 1월 1일부터 12월 31일까지 일한 시간에 적용되고, 수습 3개월 이내(1년 이상 근로계약, 단순노무직 제외)만 10%까지 감액할 수 있어요.'
+      : '연차수당은 최저임금이 아니라 내 통상임금(또는 취업규칙에서 정한 평균임금)으로 계산해요. 2027년 최저임금은 2026년 10,320원보다 380원(3.7%) 올랐고, 1일 8시간 기준 85,600원이에요.';
+
+    document.querySelectorAll('#examplesBody tr').forEach(tr => {
+      tr.classList.toggle('current', Number(tr.dataset.exUnused) === unused);
+    });
+  }
+
+  function bindNum(id, key, after) {
+    el(id).addEventListener('input', () => {
+      state[key] = String(num(el(id).value)); saveState(key, state[key]);
+      const pos = el(id).selectionStart === el(id).value.length;
+      render();
+      if (pos) { try { el(id).setSelectionRange(el(id).value.length, el(id).value.length); } catch (_) {} }
+    });
+    el(id).addEventListener('blur', () => { el(id).value = comma(num(state[key])); if (after) after(); });
+  }
+
+  bindNum('monthlyInput', 'monthly');
+  bindNum('hourlyInput', 'hourly');
+  el('weeklyHoursInput').addEventListener('input', () => {
+    state.weeklyHours = String(Math.max(15, Math.min(40, num(el('weeklyHoursInput').value) || 15))); saveState('weeklyHours', state.weeklyHours);
+    render();
+  });
+  el('weeklyHoursInput').addEventListener('blur', () => { el('weeklyHoursInput').value = String(state.weeklyHours); });
+  el('weeklyHoursRange').addEventListener('input', e => { state.weeklyHours = String(Number(e.target.value)); saveState('weeklyHours', state.weeklyHours); render(); });
+  el('daysChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-days]'); if (!b) return;
+    state.days = b.dataset.days; saveState('days', state.days); render();
+  });
+  el('wmodeChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-wmode]'); if (!b) return;
+    if (b.dataset.wmode === state.wmode) return;
+    const r = calc(num(state.monthly), num(state.hourly), state.wmode, Number(state.weeklyHours) || 40, Number(state.days) || 5, Number(state.unused) || 0, Number(state.tenure) || 0);
+    if (b.dataset.wmode === 'hourly') state.hourly = String(r.hourly);
+    else state.monthly = String(r.monthlyShown);
+    state.wmode = b.dataset.wmode;
+    saveState('wmode', state.wmode); saveState('hourly', state.hourly); saveState('monthly', state.monthly);
+    render();
+  });
+  el('monthlyPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-monthly]'); if (!b) return;
+    state.monthly = b.dataset.monthly; saveState('monthly', state.monthly); render();
+  });
+  el('hourlyPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-hourly]'); if (!b) return;
+    state.hourly = b.dataset.hourly; saveState('hourly', state.hourly); render();
+  });
+  el('unusedInput').addEventListener('input', () => {
+    state.unused = String(Math.max(0, Math.min(25, num(el('unusedInput').value)))); saveState('unused', state.unused); render();
+  });
+  el('unusedInput').addEventListener('blur', () => { el('unusedInput').value = String(state.unused); });
+  el('unusedRange').addEventListener('input', e => { state.unused = String(Number(e.target.value)); saveState('unused', state.unused); render(); });
+  el('unusedPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-unused]'); if (!b) return;
+    state.unused = b.dataset.unused; saveState('unused', state.unused); render();
+  });
+  el('tenureChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-tenure]'); if (!b) return;
+    state.tenure = b.dataset.tenure; saveState('tenure', state.tenure); render();
+  });
+  document.querySelectorAll('#examplesBody tr').forEach(tr => tr.addEventListener('click', () => {
+    state.unused = tr.dataset.exUnused; saveState('unused', state.unused);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  el('resetBtn').addEventListener('click', () => {
+    KEYS.forEach(k => { state[k] = DEFAULTS[k]; saveState(k, DEFAULTS[k]); });
+    render();
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

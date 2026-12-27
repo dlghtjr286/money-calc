@@ -25,7 +25,7 @@
 7. 없는 URL을 지어내지 않는다. 공개 HTTP **200**으로 확인된 URL만 등록한다.
 8. 티스토리 기존 글 본문은 수정하지 않는다. **블로그 → 계산기 방향 링크는 새 글을 쓸 때만** 넣는다(문구 예: `계산기로 내 조건 바로 계산해 보기`). 계산기 → 블로그 방향 링크는 각 계산기 페이지의 "함께 보면 좋은 가이드"(`<section id="guides">`) 섹션에만 추가한다.
 
-## 1. 계산기 목록 (총 8종)
+## 1. 계산기 목록 (총 14종)
 
 ### 1-1. 1차 라이브 4종
 
@@ -46,6 +46,19 @@
 | `weekly-allowance` | `/weekly-allowance/` | 주휴수당 계산기 | https://dlghtjr286.github.io/money-calc/weekly-allowance/ | 라이브 (2026-12-27) | 2027 최저임금·알바 주휴수당·시급 글 |
 | `severance-unemployment` | `/severance-unemployment/` | 퇴직금·실업급여 계산기 | https://dlghtjr286.github.io/money-calc/severance-unemployment/ | 라이브 (2026-12-27) | 퇴직금·실업급여(구직급여) 조건·금액 글 |
 | `eitc` | `/eitc/` | 근로장려금 계산기 | https://dlghtjr286.github.io/money-calc/eitc/ | 라이브 (2026-12-27) | 근로장려금·자녀장려금 신청·지급 글 |
+
+### 1-3. 3차 라이브 6종 (2026-12-27 통합)
+
+`work/calc_batch3/`에서 제작한 6종을 `work/money_calc_site/`에 통합해 2026-12-27 라이브했습니다. 14종 공통 내비게이션(`.hub-nav`)·더보기 목록(`#more-calcs`)과 사이트맵에 반영됨.
+
+| ID | 경로 | 계산기 | 공개 URL | 상태 | 주로 어울리는 글 |
+|---|---|---|---|---|---|
+| `annual-leave-pay` | `/annual-leave-pay/` | 2027 연차수당 계산기 | https://dlghtjr286.github.io/money-calc/annual-leave-pay/ | 라이브 (2026-12-27) | 2027 연차수당·미사용 연차·통상임금 글 |
+| `dsr` | `/dsr/` | 2027 DSR 계산기 | https://dlghtjr286.github.io/money-calc/dsr/ | 라이브 (2026-12-27) | 2027 DSR·가계대출 규제·스트레스 DSR 글 |
+| `rent-vs-buy` | `/rent-vs-buy/` | 2027 전세 vs 월세 비교 계산기 | https://dlghtjr286.github.io/money-calc/rent-vs-buy/ | 라이브 (2026-12-27) | 전세 vs 월세·월세 세액공제·전월세 전환율 글 |
+| `savings` | `/savings/` | 2027 예적금 이자 계산기 | https://dlghtjr286.github.io/money-calc/savings/ | 라이브 (2026-12-27) | 예적금 이자·세금우대·비과세 저축 글 |
+| `isa` | `/isa/` | 2027 ISA 계산기 | https://dlghtjr286.github.io/money-calc/isa/ | 라이브 (2026-12-27) | ISA·생산적금융 ISA·비과세 계좌 글 |
+| `dividend` | `/dividend/` | 배당금 계산기 | https://dlghtjr286.github.io/money-calc/dividend/ | 라이브 (2026-12-27) | 배당금·배당소득세·미국 배당 원천징수 글 |
 
 ## 2. 계산기 페이지 ↔ 블로그 글 연결 현황 (정규 표 — 기계적으로 읽는 표)
 
@@ -68,6 +81,12 @@
 | `weekly-allowance` | `/weekly-allowance/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
 | `severance-unemployment` | `/severance-unemployment/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
 | `eitc` | `/eitc/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `annual-leave-pay` | `/annual-leave-pay/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `dsr` | `/dsr/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `rent-vs-buy` | `/rent-vs-buy/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `savings` | `/savings/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `isa` | `/isa/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `dividend` | `/dividend/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
 
 ### 2-1. 새 행을 추가할 때 (블로그 자동 포스팅이 발행 후 하는 일)
 
@@ -113,6 +132,12 @@
 | 실업급여·퇴직금 | 2호 | `/severance-unemployment/` | 계산기 라이브 후 |
 | 2027 최저임금·알바 주휴수당·시급 | 2호 | `/weekly-allowance/` | 계산기 라이브 후 |
 | 2027 연봉 실수령액·세후 월급·4대보험 공제 | 2호 | `/salary/` | 계산기 라이브 후 |
+| 2027 연차수당·미사용 연차 | 2호 | `/annual-leave-pay/` | 계산기 라이브 후 |
+| 2027 DSR·가계대출 규제 | 1호 또는 2호 | `/dsr/` | 계산기 라이브 후 |
+| 전세 vs 월세·월세 세액공제 | 2호 | `/rent-vs-buy/` | 계산기 라이브 후 |
+| 예적금 이자·세금우대 | 2호 | `/savings/` | 계산기 라이브 후 |
+| ISA·생산적금융 ISA | 1호/2호 | `/isa/` | 계산기 라이브 후 |
+| 배당금·배당소득세 | 1호 | `/dividend/` | 계산기 라이브 후 |
 
 ## 5. 새 글·새 계산기 점검 기준 (동기화 작업용)
 
@@ -132,3 +157,4 @@
 |---|---|
 | 2026-12-27 | 최초 작성. 라이브 4종 + 예정 4종 매핑, 계산기 페이지 ↔ 블로그 글 현황, 블로그 글별 어울리는 계산기(2호 `/1`~`/4`, 1호 `/1`~`/5`·`/9`·`/10`), "관련 있는 것만 연결" 원칙 명시. `/` 페이지에 2호 `/4` 글 링크(비교·갈아타기) 주석 해제·배포 |
 | 2026-12-27 | 2차 4종(`salary`, `weekly-allowance`, `severance-unemployment`, `eitc`) 통합 배포 — 상태 `라이브 (2026-12-27)`로 갱신, 8종 `.hub-nav`·`#more-calcs`·`sitemap.xml` 반영 |
+| 2026-12-27 | 3차 6종(`annual-leave-pay`, `dsr`, `rent-vs-buy`, `savings`, `isa`, `dividend`) 통합 배포 — 총 14종, 상태 `라이브 (2026-12-27)`로 갱신, 14종 `.hub-nav`·`#more-calcs`·`sitemap.xml` 반영, §2·§4 행 추가 |
