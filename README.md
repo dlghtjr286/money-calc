@@ -14,8 +14,9 @@
 - `index.html` — 청년미래적금 계산기 (사이트 홈)
 - `median-income/index.html`, `us-stock-tax/index.html`, `card-deduction/index.html` — 나머지 3종
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
+- `LINK_REGISTRY.md` — 계산기 ↔ 티스토리 블로그 1호·2호 연동 단일 기준(레지스트리). 새 글·새 계산기를 연결할 때 이 문서를 먼저 갱신합니다.
 
-서버·빌드 없이 파일만 그대로 GitHub Pages(`main` 브랜치 `/` 루트)로 서빙됩니다.
+서버·빌드 없이 파일만 그대로 GitHub Pages(`gh-pages` 브랜치 루트)로 서빙됩니다. 라이브 반영은 `git push origin main main:gh-pages`.
 계산 결과는 공개 자료를 바탕으로 한 참고용이며, 공식 기관 안내가 아닙니다.
 
 © 2026 챙겨받는 지원금 가이드 · 서학개미 미국증시 데일리
