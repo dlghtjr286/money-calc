@@ -27,7 +27,7 @@
 
 ## 1. 계산기 목록 (총 8종)
 
-### 1-1. 라이브 4종
+### 1-1. 1차 라이브 4종
 
 | ID | 경로 | 계산기 | 공개 URL | 상태 |
 |---|---|---|---|---|
@@ -36,16 +36,16 @@
 | `us-stock-tax` | `/us-stock-tax/` | 미국주식 양도소득세(250만원 공제) 계산기 | https://dlghtjr286.github.io/money-calc/us-stock-tax/ | 라이브 |
 | `card-deduction` | `/card-deduction/` | 신용카드 vs 체크카드 소득공제 황금비율 계산기 | https://dlghtjr286.github.io/money-calc/card-deduction/ | 라이브 |
 
-### 1-2. 2차 제작 중 4종 (아직 미라이브)
+### 1-2. 2차 라이브 4종 (2026-12-27 통합)
 
-`work/calc_batch2/`에서 제작 중이며, 추후 `work/money_calc_site/`에 통합 예정입니다. 제목·경로는 **가칭**(통합 시 바뀔 수 있음). 라이브가 되기 전에는 블로그 글에서 이 URL로 링크하지 않습니다.
+`work/calc_batch2/`에서 제작한 4종을 `work/money_calc_site/`에 통합해 2026-12-27 라이브했습니다. 8종 공통 내비게이션(`.hub-nav`)과 사이트맵에 반영됨.
 
-| ID | 경로(예정) | 계산기(가칭) | 공개 URL(예정) | 상태 | 주로 어울리는 글 |
+| ID | 경로 | 계산기 | 공개 URL | 상태 | 주로 어울리는 글 |
 |---|---|---|---|---|---|
-| `salary` | `/salary/` | 연봉 실수령액 계산기 | https://dlghtjr286.github.io/money-calc/salary/ | 예정(미라이브) | 2027 연봉 실수령액·세후 월급·4대보험 공제 글 |
-| `weekly-allowance` | `/weekly-allowance/` | 주휴수당 계산기 | https://dlghtjr286.github.io/money-calc/weekly-allowance/ | 예정(미라이브) | 2027 최저임금·알바 주휴수당·시급 글 |
-| `severance-unemployment` | `/severance-unemployment/` | 퇴직금·실업급여 계산기 | https://dlghtjr286.github.io/money-calc/severance-unemployment/ | 예정(미라이브) | 퇴직금·실업급여(구직급여) 조건·금액 글 |
-| `eitc` | `/eitc/` | 근로장려금 계산기 | https://dlghtjr286.github.io/money-calc/eitc/ | 예정(미라이브) | 근로장려금·자녀장려금 신청·지급 글 |
+| `salary` | `/salary/` | 연봉 실수령액 계산기 | https://dlghtjr286.github.io/money-calc/salary/ | 라이브 (2026-12-27) | 2027 연봉 실수령액·세후 월급·4대보험 공제 글 |
+| `weekly-allowance` | `/weekly-allowance/` | 주휴수당 계산기 | https://dlghtjr286.github.io/money-calc/weekly-allowance/ | 라이브 (2026-12-27) | 2027 최저임금·알바 주휴수당·시급 글 |
+| `severance-unemployment` | `/severance-unemployment/` | 퇴직금·실업급여 계산기 | https://dlghtjr286.github.io/money-calc/severance-unemployment/ | 라이브 (2026-12-27) | 퇴직금·실업급여(구직급여) 조건·금액 글 |
+| `eitc` | `/eitc/` | 근로장려금 계산기 | https://dlghtjr286.github.io/money-calc/eitc/ | 라이브 (2026-12-27) | 근로장려금·자녀장려금 신청·지급 글 |
 
 ## 2. 계산기 페이지 ↔ 블로그 글 연결 현황 (정규 표 — 기계적으로 읽는 표)
 
@@ -64,10 +64,10 @@
 | `us-stock-tax` | `/us-stock-tax/` | 1호 | https://slghtjr286.tistory.com/9 | 미국증시 휴장일, 2027년 FOMC·CPI·PCE 일정 총정리 (한국시간) | 반영됨(2026-12-27) | 기존 게재(참고 일정). 양도세 직접 관련 글은 아니므로 **신규 연결 기준으로 삼지 않음 — 기존 링크만 유지** |
 | `us-stock-tax` | `/us-stock-tax/` | 1호 | https://slghtjr286.tistory.com/10 | PCE CPI 차이 총정리: 연준이 PCE를 더 중시하는 이유와 발표 시간 | 반영됨(2026-12-27) | 기존 게재(거시지표 참고). 위와 같음 — 기존 링크만 유지 |
 | `card-deduction` | `/card-deduction/` | — | (아직 없음) | — | — | 관련 글(연말정산·카드 소득공제)이 발행되면 그때 연결. 현재는 블로그 홈 링크만 있음 |
-| `salary` | `/salary/` | — | (아직 없음) | — | — | 계산기 미라이브 |
-| `weekly-allowance` | `/weekly-allowance/` | — | (아직 없음) | — | — | 계산기 미라이브 |
-| `severance-unemployment` | `/severance-unemployment/` | — | (아직 없음) | — | — | 계산기 미라이브 |
-| `eitc` | `/eitc/` | — | (아직 없음) | — | — | 계산기 미라이브 |
+| `salary` | `/salary/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `weekly-allowance` | `/weekly-allowance/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `severance-unemployment` | `/severance-unemployment/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
+| `eitc` | `/eitc/` | — | (아직 없음) | — | — | 계산기 라이브 (2026-12-27). 관련 글 발행 시 연결 |
 
 ### 2-1. 새 행을 추가할 때 (블로그 자동 포스팅이 발행 후 하는 일)
 
@@ -131,3 +131,4 @@
 | 날짜 | 변경 |
 |---|---|
 | 2026-12-27 | 최초 작성. 라이브 4종 + 예정 4종 매핑, 계산기 페이지 ↔ 블로그 글 현황, 블로그 글별 어울리는 계산기(2호 `/1`~`/4`, 1호 `/1`~`/5`·`/9`·`/10`), "관련 있는 것만 연결" 원칙 명시. `/` 페이지에 2호 `/4` 글 링크(비교·갈아타기) 주석 해제·배포 |
+| 2026-12-27 | 2차 4종(`salary`, `weekly-allowance`, `severance-unemployment`, `eitc`) 통합 배포 — 상태 `라이브 (2026-12-27)`로 갱신, 8종 `.hub-nav`·`#more-calcs`·`sitemap.xml` 반영 |

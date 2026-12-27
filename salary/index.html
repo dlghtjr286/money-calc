@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 연봉 실수령액 계산기 | 4대보험·소득세 공제 후 월급 바로 계산</title>
+<meta name="description" content="2027년 1월 급여부터 국민연금 5.0%·장기요양 건보료의 13.90%로 오릅니다. 연봉(또는 월급)과 비과세 식대, 부양가족 수만 넣으면 4대보험·근로소득세·지방소득세 공제 후 월 실수령액과 2026년 대비 줄어드는 금액까지 바로 계산합니다.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dlghtjr286.github.io/money-calc/salary/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B34'/%3E%3Cpath d='M14 43l11-13 8 7 15-18' fill='none' stroke='%235EEAD4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활금융 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연봉 실수령액 계산기 | 4대보험·소득세 공제 후 월급 바로 계산">
+<meta property="og:description" content="2027년 국민연금 10%(근로자 5.0%)·장기요양 13.90% 반영. 연봉 6,000만원이면 월 실수령액이 2026년보다 13,310원 줄어요.">
+<meta property="og:url" content="https://dlghtjr286.github.io/money-calc/salary/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://dlghtjr286.github.io/money-calc/salary/#app",
+      "name": "2027 연봉 실수령액 계산기",
+      "url": "https://dlghtjr286.github.io/money-calc/salary/",
+      "description": "2027년 1월 급여 기준(국민연금 10%·건강보험 7.19% 동결·장기요양 0.9994%·고용보험 1.8%)과 소득세법 시행령 별표 2 근로소득 간이세액표로 연봉·월급의 4대보험료, 소득세, 지방소득세, 월 실수령액을 계산하고 2026년과 비교하는 무료 웹 도구입니다.",
+      "inLanguage": "ko-KR",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "연봉·월급 입력 전환과 비과세 식대(월 20만원) 반영",
+        "국민연금(근로자 5.0%·기준소득월액 41만~659만원)·건강보험(3.595%)·장기요양(건보료의 13.90%)·고용보험(0.9%) 계산",
+        "근로소득 간이세액표(2026.2.27. 개정) 급여 구간·부양가족 1~6명·20세 이하 자녀 공제 반영",
+        "2026년 대비 2027년 월 실수령액 차이 비교",
+        "고용보험 1.0% 개정안(시행령 공포 전) 반영 토글"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "챙겨받는 지원금 가이드",
+        "url": "https://benefitguide-kr.tistory.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dlghtjr286.github.io/money-calc/salary/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 연봉 실수령액은 2026년보다 왜 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 급여부터 국민연금 보험료율이 9.5%에서 10.0%로 올라 근로자 몫이 4.75%에서 5.0%가 되고, 장기요양보험료율도 건강보험료의 13.14%에서 13.90%로 오르기 때문이에요. 건강보험료율(7.19%)과 고용보험료율(실업급여 1.8%)은 그대로이고, 소득세도 2026년 2월 27일 개정 간이세액표를 그대로 쓰기 때문에 실수령액 감소분은 대부분 국민연금 인상분이에요. 연봉 6,000만원(비과세 식대 월 20만원, 부양가족 1명)이면 월 실수령액이 13,310원 줄어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 국민연금·건강보험료율은 각각 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금은 10.0%(근로자 5.0%·사업주 5.0%)로 2026년 9.5%에서 0.5%포인트 올라요. 국민연금법 개정(법률 제20903호)에 따라 2033년 13%까지 매년 0.5%포인트씩 인상돼요. 건강보험료율은 7.19%(근로자 3.595%)로 동결됐고, 장기요양보험료는 건강보험료의 13.90%(소득 대비 0.9994%)로 올라요. 계산에 쓰는 국민연금 기준소득월액은 41만원~659만원(2026년 7월~2027년 6월 적용)이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고용보험료율은 2027년에 2.0%로 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 시행을 목표로 실업급여 보험료율을 1.8%에서 2.0%(근로자 0.9%→1.0%)로 올리는 시행령 개정안이 2026년 9월 22일 입법예고됐지만, 2026년 12월 27일 기준으로 아직 공포되지 않았어요. 그래서 이 계산기는 확정된 현행 0.9%를 기본으로 하고, 기준 설정에서 개정안 1.0%를 켜서 비교할 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비과세 식대 20만원과 부양가족 수는 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "식대는 월 20만원까지 비과세라서, 세전 월급에서 식대(최대 20만원)를 뺀 금액으로 4대보험료와 소득세를 계산해요. 부양가족 수는 본인을 포함한 공제대상가족 수(1~6명)로 넣고, 그중 8세 이상 20세 이하 자녀가 있으면 간이세액표 금액에서 1명 20,830원, 2명 45,830원, 3명 이상은 45,830원에 2명 초과 1명당 33,330원을 더해 뺀 금액을 소득세로 원천징수해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득세는 어느 간이세액표로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년용 근로소득 간이세액표는 2026년 12월 27일 기준 아직 공포되지 않았어요. 보통 매년 2월 말에 개정되어 3월 급여부터 적용되므로, 2027년 1~2월 급여는 2026년 2월 27일 개정된 소득세법 시행령 별표 2 간이세액표를 그대로 적용해요. 이 계산기는 그 표의 646개 급여 구간 금액을 그대로 넣어 계산하고, 2027년 3월 이후 새 표가 나오면 금액이 조금 달라질 수 있어요. 1년 세금은 연말정산에서 정산돼요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F2F4;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #0C7C4E;
+  --amber: #A66000;
+  --red: #C93535;
+  --blue: #2563EB;
+  --link: #0E6B54;
+  --line: rgb(17 18 20 / .08);
+  --seg-a: #FFFFFF;
+  --seg-b: #5EEAD4;
+  --seg-c: #FCD34D;
+  --seg-d: #F87171;
+  --radius-card: 20px;
+  --radius-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --link: #5EEAD4;
+    --line: rgb(255 255 255 / .10);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+main { display: block; }
+.skip-link {
+  position: absolute; left: 12px; top: -64px; z-index: 10;
+  background: var(--key); color: var(--on-key);
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: top 120ms ease-out;
+}
+.skip-link:focus { top: 12px; }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+
+/* ===== Top hub header ===== */
+.site-head-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 16px 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@media (min-width: 780px) {
+  .site-head-inner { padding: 18px 24px 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.site-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+  min-height: 36px; align-self: flex-start;
+}
+.site-brand .glyph { width: 18px; height: 18px; color: var(--green); }
+.hub-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -4px; padding: 2px 4px;
+}
+.hub-nav::-webkit-scrollbar { display: none; }
+.hub-nav a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; background: var(--card); color: var(--quiet);
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.hub-nav a:hover { color: var(--text); }
+.hub-nav a.active { background: var(--key); color: var(--on-key); border-color: transparent; }
+
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) {
+  .wrap {
+    padding: 20px 24px calc(36px + env(safe-area-inset-bottom));
+    grid-template-columns: 1.05fr 0.95fr; align-items: start; gap: 16px;
+  }
+  .col-right { display: grid; gap: 16px; }
+  .col-left { display: grid; gap: 16px; }
+}
+@media (max-width: 779px) {
+  .col-left, .col-right { display: grid; gap: 12px; }
+}
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
+.head h1 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.head p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+.icon-btn {
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+  cursor: pointer; flex-shrink: 0; transition: transform 120ms ease-out;
+}
+.icon-btn:active { transform: scale(.94); }
+
+/* Hero */
+.hero {
+  position: relative; isolation: isolate;
+  background-color: #0A2F2A;
+  background-image:
+    radial-gradient(120% 95% at 100% 0%, rgb(45 212 191 / .24) 0%, rgb(45 212 191 / 0) 60%),
+    radial-gradient(95% 90% at 0% 100%, rgb(16 185 129 / .20) 0%, rgb(16 185 129 / 0) 58%),
+    linear-gradient(145deg, #0A312C 0%, #0D3B34 50%, #082723 100%);
+  color: #FFFFFF; border-radius: var(--radius-card); padding: 22px 20px 20px;
+  overflow: hidden; display: grid; gap: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.track-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgb(0 0 0 / .26); color: #FFFFFF; padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+}
+.dday-pill {
+  font-size: 12px; font-weight: 600; color: #FDE68A; background: rgb(0 0 0 / .26);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+}
+.hero-label { font-size: 13px; color: rgb(255 255 255 / .88); margin: 0; }
+.hero-total { font-size: 40px; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin: 4px 0 0; transition: opacity 160ms ease-out; }
+.hero-total .unit { font-size: 22px; font-weight: 600; color: rgb(255 255 255 / .88); margin-left: 2px; }
+.hero-gain { margin: 6px 0 0; font-size: 13px; color: #B8F5DC; font-weight: 500; }
+.stack-bar { height: 10px; background: rgb(255 255 255 / .18); border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+.stack-seg { height: 100%; border-radius: 999px; transition: width 200ms ease-out; }
+.seg-a { background: var(--seg-a); }
+.seg-b { background: var(--seg-b); }
+.seg-c { background: var(--seg-c); }
+.seg-d { background: var(--seg-d); }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hstat { background: rgb(255 255 255 / .10); border-radius: var(--radius-part); padding: 10px 11px; min-width: 0; }
+.hstat .lbl { display: flex; align-items: center; gap: 5px; font-size: 12px; color: rgb(255 255 255 / .88); }
+.dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.hstat .val { margin-top: 4px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-strip { display: none; padding: 10px 12px; border-radius: var(--radius-part); font-size: 13px; line-height: 1.5; }
+.hero-strip.show { display: block; }
+.hero-strip.ok { background: rgb(94 234 212 / .16); color: #E9FFFA; }
+.hero-strip.warn { background: rgb(248 113 113 / .22); color: #FFF1F1; }
+.hero-strip.info { background: rgb(255 255 255 / .12); color: #F0FFFC; }
+
+@media (max-width: 420px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats .hstat:last-child { grid-column: 1 / -1; }
+}
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius-card); padding: 18px 18px 20px; display: grid; gap: 16px; }
+.card-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.group { display: grid; gap: 8px; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.group-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.group-val { font-size: 15px; font-weight: 700; color: var(--text); }
+.group-val .unit { font-size: 12px; font-weight: 500; color: var(--quiet); margin-left: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active { background: var(--key); color: var(--on-key); font-weight: 600; }
+.chips.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.chips.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.chips.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+.chips.grid2 .chip, .chips.grid3 .chip, .chips.grid4 .chip { border-radius: var(--radius-part); padding: 8px 6px; line-height: 1.25; text-align: center; }
+@media (max-width: 380px) { .chips.grid4 { grid-template-columns: repeat(4, 1fr); gap: 6px; } .chips.grid4 .chip { font-size: 13px; padding: 8px 2px; } }
+
+/* Inputs */
+.field { display: flex; align-items: center; gap: 8px; }
+.num-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 19px; font-weight: 700;
+  text-align: right; padding: 10px 14px; font-variant-numeric: tabular-nums;
+}
+.num-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-unit { flex: 0 0 auto; min-width: 30px; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font-family: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.preset:active { transform: scale(.97); }
+.preset.active { background: var(--key); color: var(--on-key); }
+details.more { border-radius: var(--radius-part); background: var(--fill); padding: 0 14px; }
+details.more summary { list-style: none; cursor: pointer; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: "+"; font-size: 18px; color: var(--quiet); line-height: 1; }
+details.more[open] summary::after { content: "\2212"; }
+details.more .more-body { display: grid; gap: 12px; padding: 4px 0 14px; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; cursor: pointer; margin: 0; }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 999px; background: var(--key); margin-top: -9px; box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
+input[type="range"]::-moz-range-track { height: 6px; background: var(--fill); border-radius: 999px; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: var(--key); }
+
+/* Meters */
+.meter { height: 10px; border-radius: 999px; background: rgb(127 127 127 / .16); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 220ms ease-out; }
+.meter-fill.warn { background: var(--amber); }
+.meter-fill.off { background: var(--faint); }
+.meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: 13px; }
+.meter-head .m-lbl { color: var(--quiet); }
+.meter-head .m-val { font-weight: 700; white-space: nowrap; }
+.meter-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+
+/* Eligibility rows */
+.elig-list { display: grid; gap: 10px; }
+.elig-row { display: grid; gap: 7px; padding: 12px; border-radius: var(--radius-part); background: var(--fill); }
+.elig-row.ok { box-shadow: inset 0 0 0 2px var(--green); }
+.elig-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.elig-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.elig-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+.elig-tag.no { background: transparent; color: var(--quiet); box-shadow: inset 0 0 0 1px var(--line); }
+.elig-amt { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--quiet); }
+.elig-meta { font-size: 12px; color: var(--quiet); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.status-ok { color: var(--green); }
+.status-warn { color: var(--amber); }
+.status-no { color: var(--red); }
+.status-muted { color: var(--quiet); }
+
+/* KV lists */
+.kv-list { display: grid; gap: 10px; }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.kv .k { color: var(--quiet); }
+.kv .v { font-weight: 600; text-align: right; }
+.kv.total { border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; }
+.kv.total .v { font-weight: 800; }
+.formula { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+
+/* Link rows */
+.link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px;
+  padding: 8px 14px; border-radius: var(--radius-part); background: var(--fill); color: var(--text);
+  text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.4;
+  transition: transform 120ms ease-out;
+}
+.link-row:active { transform: scale(.98); }
+.link-row .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.links-stack { display: grid; gap: 8px; }
+.disclaimer { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+.hidden { display: none !important; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+.badge.on { background: rgb(12 124 78 / .12); color: var(--green); }
+@media (prefers-color-scheme: dark) { .badge.on { background: rgb(52 211 153 / .16); } }
+
+/* Tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 9px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--fill); border-bottom: 0; }
+.data-table thead th:first-child { border-radius: var(--radius-part) 0 0 var(--radius-part); }
+.data-table thead th:last-child { border-radius: 0 var(--radius-part) var(--radius-part) 0; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tr[data-household] { cursor: pointer; }
+.data-table tr[data-household]:hover td { background: var(--fill); }
+.data-table tr.current td { font-weight: 700; color: var(--green); }
+.table-note { margin: 10px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.55; }
+
+/* SEO content */
+.content-wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 0 16px calc(4px + env(safe-area-inset-bottom));
+  display: grid; gap: 12px;
+}
+@media (min-width: 780px) { .content-wrap { padding: 0 24px 4px; gap: 16px; } }
+.article-card { background: var(--card); border-radius: var(--radius-card); padding: 20px 18px 22px; display: grid; gap: 0; }
+@media (min-width: 780px) { .article-card { padding: 24px 26px 26px; } }
+.section-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; text-wrap: balance; }
+.section-sub { margin: 6px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+.faq-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.faq-item:first-of-type { margin-top: 18px; }
+.faq-q { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+.faq-q::before {
+  content: "Q"; flex-shrink: 0; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+  background: var(--fill); color: var(--green); font-size: 12px; font-weight: 800; line-height: 1;
+}
+.faq-a { margin: 8px 0 0; padding-left: 30px; font-size: 14px; line-height: 1.75; color: var(--text); }
+@media (max-width: 420px) { .faq-a { padding-left: 0; } }
+.guide-list { display: grid; gap: 8px; margin-top: 14px; }
+.guide-link {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 11px 14px;
+  border-radius: var(--radius-part); background: var(--fill); color: var(--text); text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.guide-link:active { transform: scale(.99); }
+.guide-link:hover .guide-name { text-decoration: underline; text-underline-offset: 3px; }
+.guide-badge { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--green); background: var(--card); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.guide-badge.here { color: var(--on-key); background: var(--key); }
+.guide-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.guide-link .glyph { color: var(--quiet); width: 18px; height: 18px; }
+.article-body { margin-top: 14px; display: grid; gap: 10px; }
+.article-body p { margin: 0; font-size: 14px; line-height: 1.75; }
+.article-body ol, .article-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.7; }
+.article-body strong { font-weight: 700; }
+.callout { background: var(--fill); border-radius: var(--radius-part); padding: 12px 14px; font-size: 13px; line-height: 1.65; color: var(--text); }
+
+/* Footer */
+.site-footer {
+  max-width: 960px; margin: 0 auto;
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  color: var(--quiet); font-size: 12.5px; line-height: 1.6; display: grid; gap: 18px;
+}
+@media (min-width: 780px) { .site-footer { padding: 20px 24px calc(48px + env(safe-area-inset-bottom)); } }
+.footer-block { display: grid; gap: 8px; }
+.footer-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.source-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.source-list li { position: relative; padding-left: 12px; }
+.source-list li::before { content: ""; position: absolute; left: 0; top: .68em; width: 4px; height: 4px; border-radius: 999px; background: var(--faint); }
+.source-list a { color: var(--link); text-decoration: none; text-underline-offset: 2px; }
+.source-list a:hover, .source-list a:focus-visible { text-decoration: underline; }
+.site-footer .disclaimer { font-size: 12.5px; line-height: 1.7; }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px;
+}
+.footer-bottom a { color: var(--link); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* ===== Batch 2 additions (tabs · date fields · split fields) ===== */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  min-height: 48px; border-radius: var(--radius-part); font-family: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.tab:active { transform: scale(.98); }
+.tab.active { background: var(--key); color: var(--on-key); }
+.tab small { display: block; font-size: 11px; font-weight: 500; opacity: .72; margin-top: 1px; }
+.date-input {
+  flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-part);
+  background: var(--fill); color: var(--text); font: inherit; font-size: 16px; font-weight: 600;
+  padding: 10px 12px; font-variant-numeric: tabular-nums;
+}
+.date-input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .field-grid { grid-template-columns: 1fr; } }
+.mini-rows { display: grid; gap: 8px; }
+.mini-row { display: grid; gap: 5px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.mini-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.mini-name { font-weight: 600; }
+.mini-val { font-weight: 700; white-space: nowrap; }
+.mini-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.badge.warn { background: rgb(201 53 53 / .12); color: var(--red); }
+@media (prefers-color-scheme: dark) { .badge.warn { background: rgb(248 113 113 / .16); } }
+.data-table td.num, .data-table th.num { text-align: right; }
+.data-table td.txt, .data-table th.txt { text-align: left; white-space: normal; }
+.data-table tr.hl td { font-weight: 700; color: var(--green); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: var(--radius-part); background: var(--fill); }
+.switch-row .sw-txt { display: grid; gap: 2px; min-width: 0; }
+.switch-row .sw-title { font-size: 14px; font-weight: 600; }
+.switch-row .sw-sub { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.switch {
+  appearance: none; border: 0; cursor: pointer; flex-shrink: 0; position: relative;
+  width: 52px; height: 30px; border-radius: 999px; background: rgb(127 127 127 / .35); transition: background 140ms ease-out;
+}
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform 140ms ease-out; }
+.switch[aria-checked="true"] { background: var(--green); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); }
+.formula small { display: block; font-size: 12px; font-weight: 500; color: var(--quiet); margin-top: 3px; line-height: 1.5; }
+.data-table .em { color: var(--green); font-weight: 700; }
+.data-table .dim { color: var(--quiet); font-weight: 400; }
+.data-table tr[data-annual], .data-table tr[data-ex-hour], #daysTable td[data-age][data-tenure] { cursor: pointer; }
+.data-table tr[data-annual]:hover td, .data-table tr[data-ex-hour]:hover td, #daysTable td[data-age][data-tenure]:hover { background: var(--fill); }
+#daysTable td[data-age][data-tenure].current { font-weight: 700; color: var(--green); background: var(--fill); }
+.data-table .hl td { font-weight: 700; }
+.tab { padding: 8px 10px; line-height: 1.3; }
+.tab small { line-height: 1.3; word-break: keep-all; }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-brand" href="../">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line></svg>
+      생활금융 계산기
+    </a>
+    <nav class="hub-nav" aria-label="계산기 8종 이동">
+      <a href="../">청년미래적금</a>
+      <a href="../median-income/">기준중위소득</a>
+      <a href="../us-stock-tax/">미국주식 양도세</a>
+      <a href="../card-deduction/">카드 소득공제</a>
+      <a href="../salary/" class="active" aria-current="page">연봉 실수령액</a>
+      <a href="../weekly-allowance/">주휴수당</a>
+      <a href="../severance-unemployment/">퇴직금·실업급여</a>
+      <a href="../eitc/">근로장려금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="calculator">
+    <div class="col-left">
+      <div class="head">
+        <div>
+          <h1>2027 연봉 실수령액 계산기</h1>
+          <p>국민연금 5.0% · 장기요양 13.90% · 간이세액표 반영</p>
+        </div>
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="기본값으로 초기화" title="기본값으로 초기화">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+      </div>
+
+      <section class="hero" aria-live="polite">
+        <div class="hero-top">
+          <span class="track-pill" id="heroPill">연봉 6,000만원 · 식대 월 20만원</span>
+          <span class="dday-pill" id="ddayPill">2027년 1월 급여 기준</span>
+        </div>
+        <div>
+          <p class="hero-label" id="heroLabel">월 실수령액 (세전 500만원)</p>
+          <p class="hero-total" id="heroTotal">418.2<span class="unit">만원</span></p>
+          <p class="hero-gain" id="heroGain">공제 합계 월 817,900원 · 연 실수령 50,185,200원</p>
+        </div>
+        <div class="hero-strip info show" id="heroStrip"></div>
+        <div class="stack-bar" aria-hidden="true">
+          <div class="stack-seg seg-a" id="segNet" style="width:83.6%"></div>
+          <div class="stack-seg seg-b" id="segIns" style="width:9.6%"></div>
+          <div class="stack-seg seg-c" id="segTax" style="width:6.1%"></div>
+          <div class="stack-seg seg-d" id="segLocal" style="width:0.6%"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-b"></span>4대보험 합계 (월)</div>
+            <div class="val" id="statIns">479,740원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-c"></span>소득세+지방소득세 (월)</div>
+            <div class="val" id="statTax">338,160원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-a"></span>2026년 대비 월 실수령</div>
+            <div class="val" id="statDiff">-13,310원</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">내 급여 조건</h2>
+          <p class="card-sub">2027년 1월 급여부터 적용되는 4대보험 요율과 2026년 2월 27일 개정 간이세액표 기준이에요.</p>
+        </div>
+        <div class="group">
+          <span class="group-label" id="modeLabel">입력 방식</span>
+          <div class="chips grid2" id="modeChips" role="group" aria-labelledby="modeLabel">
+            <button class="chip active" type="button" data-mode="annual">연봉 (세전 · 연)</button>
+            <button class="chip" type="button" data-mode="monthly">월급 (세전 · 월)</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <label class="group-label" id="amountLabel" for="amountInput">연봉 (세전)</label>
+            <span class="group-val" id="amountVal">6,000<span class="unit">만원</span></span>
+          </div>
+          <div class="field">
+            <input class="num-input" id="amountInput" type="text" inputmode="numeric" autocomplete="off" value="6,000" aria-label="연봉 또는 월급 (만원)">
+            <span class="field-unit">만원</span>
+          </div>
+          <input type="range" id="amountRange" min="2000" max="30000" step="100" value="6000" aria-label="연봉 슬라이더 (만원)">
+          <div class="presets" id="amountPresets">
+            <button class="preset" type="button" data-amount="3000">3,000만</button>
+            <button class="preset" type="button" data-amount="4000">4,000만</button>
+            <button class="preset" type="button" data-amount="5000">5,000만</button>
+            <button class="preset" type="button" data-amount="6000">6,000만</button>
+            <button class="preset" type="button" data-amount="7000">7,000만</button>
+            <button class="preset" type="button" data-amount="8000">8,000만</button>
+            <button class="preset" type="button" data-amount="10000">1억</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">비과세 식대 (월)</span>
+            <span class="group-val" id="mealVal">200,000<span class="unit">원</span></span>
+          </div>
+          <div class="chips grid3" id="mealChips" role="group" aria-label="비과세 식대 (월)">
+            <button class="chip" type="button" data-meal="0">없음</button>
+            <button class="chip" type="button" data-meal="100000">10만원</button>
+            <button class="chip active" type="button" data-meal="200000">20만원</button>
+          </div>
+          <p class="note">식대는 월 20만원까지 비과세예요. 세전 월급에서 식대를 뺀 금액으로 4대보험료와 소득세를 계산해요.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">부양가족 수 (본인 포함)</span>
+            <span class="group-val" id="familyVal">1명</span>
+          </div>
+          <div class="chips grid4" id="familyChips" role="group" aria-label="부양가족 수 (본인 포함)">
+            <button class="chip active" type="button" data-family="1">1명</button>
+            <button class="chip" type="button" data-family="2">2명</button>
+            <button class="chip" type="button" data-family="3">3명</button>
+            <button class="chip" type="button" data-family="4">4명</button>
+            <button class="chip" type="button" data-family="5">5명</button>
+            <button class="chip" type="button" data-family="6">6명</button>
+          </div>
+          <p class="note">간이세액표의 ‘공제대상가족 수’예요. 본인·배우자·부양가족(자녀 포함)을 모두 셉니다.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">그중 20세 이하 자녀 수</span>
+            <span class="group-val" id="childCreditVal">공제 0원</span>
+          </div>
+          <div class="chips grid4" id="childChips" role="group" aria-label="20세 이하 자녀 수">
+            <button class="chip active" type="button" data-child="0">0명</button>
+            <button class="chip" type="button" data-child="1">1명</button>
+            <button class="chip" type="button" data-child="2">2명</button>
+            <button class="chip" type="button" data-child="3">3명</button>
+            <button class="chip" type="button" data-child="4">4명</button>
+            <button class="chip" type="button" data-child="5">5명</button>
+          </div>
+          <p class="note">8세 이상 20세 이하 자녀가 있으면 간이세액표 세액에서 1명 20,830원, 2명 45,830원, 3명 이상은 45,830원 + 1명당 33,330원을 뺀 금액을 원천징수해요. 부양가족 수보다 많게 넣을 수는 없어요.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">2026년 vs 2027년 실수령 비교</h2>
+          <p class="card-sub">연봉이 그대로여도 2027년 1월부터 국민연금·장기요양 요율이 올라 실수령액이 조금 줄어요.</p>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span class="k">국민연금 (4.75% → 5.0%)</span><span class="v" id="cPension">228,000 → 240,000원</span></div>
+          <div class="kv"><span class="k">건강보험 (3.595% 동결)</span><span class="v" id="cHealth">172,560 → 172,560원</span></div>
+          <div class="kv"><span class="k">장기요양 (건보료의 13.14% → 13.90%)</span><span class="v" id="cLtc">22,670 → 23,980원</span></div>
+          <div class="kv"><span class="k">고용보험 (0.9%)</span><span class="v" id="cEmp">43,200 → 43,200원</span></div>
+          <div class="kv"><span class="k">4대보험 합계</span><span class="v" id="cIns">466,430 → 479,740원</span></div>
+          <div class="kv"><span class="k">소득세·지방소득세</span><span class="v" id="cTax">338,160 → 338,160원</span></div>
+          <div class="kv"><span class="k">월 실수령액</span><span class="v" id="cNet">4,195,410 → 4,182,100원</span></div>
+          <div class="kv total"><span class="k">2026년 대비 차이</span><span class="v" id="cDiff">-13,310원 (연 -159,720원)</span></div>
+        </div>
+        <p class="note" id="cNote"></p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">기준 설정</h2>
+          <p class="card-sub">확정된 요율을 기본으로 하고, 아직 공포 전인 개정안은 직접 켜서 비교할 수 있어요.</p>
+        </div>
+        <div class="switch-row">
+          <span class="sw-txt">
+            <span class="sw-title">고용보험 1.0% 개정안 반영</span>
+            <span class="sw-sub">실업급여 보험료율 1.8%→2.0% 개정안(2026.9.22. 입법예고). 2026.12.27. 기준 공포 전이라 기본은 현행 근로자 0.9%예요.</span>
+          </span>
+          <button class="switch" id="empSwitch" type="button" role="switch" aria-checked="false" aria-label="고용보험 1.0% 개정안 반영"></button>
+        </div>
+        <p class="note">소득세는 회사가 원천징수 비율을 80%·100%·120% 중 고르는 제도가 있어요. 이 계산기는 기본 100% 기준이며, 나중에 연말정산에서 실제 세금이 정산돼요.</p>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div>
+          <h2 class="card-title">월 공제 내역</h2>
+          <p class="card-sub">세전 월급에서 빠지는 돈을 항목별로 보여드려요. 10원 미만은 버리고 계산했어요.</p>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span class="k">세전 월급</span><span class="v" id="dGrossMonth">5,000,000원</span></div>
+          <div class="kv"><span class="k">국민연금 <span class="badge" id="badgePension">5.0%</span></span><span class="v" id="dPension">240,000원</span></div>
+          <div class="kv"><span class="k">건강보험 <span class="badge">3.595%</span></span><span class="v" id="dHealth">172,560원</span></div>
+          <div class="kv"><span class="k">장기요양 <span class="badge" id="badgeLtc">건보료의 13.90%</span></span><span class="v" id="dLtc">23,980원</span></div>
+          <div class="kv"><span class="k">고용보험 <span class="badge" id="badgeEmp">0.9%</span></span><span class="v" id="dEmp">43,200원</span></div>
+          <div class="kv"><span class="k">근로소득세 (간이세액표)</span><span class="v" id="dIncomeTax">307,420원</span></div>
+          <div class="kv"><span class="k">지방소득세 (소득세의 10%)</span><span class="v" id="dLocal">30,740원</span></div>
+          <div class="kv total"><span class="k">공제 합계</span><span class="v" id="dTotal">817,900원</span></div>
+          <div class="kv total"><span class="k">월 실수령액</span><span class="v" id="dNet">4,182,100원</span></div>
+          <div class="kv"><span class="k">연 실수령액 (×12)</span><span class="v" id="dNetYear">50,185,200원</span></div>
+        </div>
+        <p class="note">실제 급여명세서는 회사의 반올림·끝수 처리 방식에 따라 몇십 원 차이가 날 수 있어요.</p>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">과세 기준과 계산에 쓰인 값</h2>
+          <p class="card-sub">4대보험료와 소득세는 비과세 식대를 뺀 ‘과세 월급’을 기준으로 계산해요.</p>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span class="k">비과세 식대 (월)</span><span class="v" id="bMeal">200,000원</span></div>
+          <div class="kv"><span class="k">과세 월급 (세전 − 식대)</span><span class="v" id="bTaxable">4,800,000원</span></div>
+          <div class="kv"><span class="k">과세 연급여 (×12)</span><span class="v" id="bAnnual">57,600,000원</span></div>
+          <div class="kv"><span class="k">국민연금 기준소득월액</span><span class="v" id="bBasis">4,800,000원</span></div>
+          <div class="kv"><span class="k">공제대상가족 수</span><span class="v" id="bFamily">1명</span></div>
+          <div class="kv"><span class="k">20세 이하 자녀 세액 차감</span><span class="v" id="bChildCredit">0원</span></div>
+        </div>
+        <div class="formula" id="formulaBox"></div>
+        <p class="note">국민연금은 기준소득월액(천원 미만 버림)을 하한 41만원~상한 659만원으로 맞춘 뒤 5.0%를 곱해요(2026년 7월~2027년 6월 적용). 2027년 7월부터 상·하한이 바뀔 수 있어요.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <section class="article-card" id="rates" aria-labelledby="rates-title">
+      <h2 class="section-title" id="rates-title">2027년 4대보험 요율 — 2026년과 비교</h2>
+      <p class="section-sub">보험마다 요율을 정하는 곳이 달라서, 2027년 1월 1일 기준으로 확정된 것과 공포 전인 것을 나눠 정리했어요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="2026년과 2027년 4대보험 요율 비교">
+            <thead>
+              <tr><th scope="col" class="txt">보험</th><th scope="col" class="num">2026년</th><th scope="col" class="num">2027년</th><th scope="col" class="txt">근로자 부담</th><th scope="col" class="txt">상태 (2026.12.27.)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>국민연금</td><td class="num">9.5%</td><td class="num em">10.0%</td><td>4.75% → <strong>5.0%</strong></td><td class="txt">확정 — 국민연금법 부칙, 2033년 13%까지 매년 0.5%p 인상</td></tr>
+              <tr><td>건강보험</td><td class="num">7.19%</td><td class="num">7.19%</td><td>3.595% (동결)</td><td class="txt">확정 — 건강보험정책심의위원회 의결(2026.9.8.)</td></tr>
+              <tr><td>장기요양</td><td class="num">건보료의 13.14%<br>(소득 대비 0.9448%)</td><td class="num em">건보료의 13.90%<br>(소득 대비 0.9994%)</td><td>0.4997%</td><td class="txt">확정 — 장기요양위원회 의결(2026.10.30.), 국무회의 의결(2026.12.22.)</td></tr>
+              <tr><td>고용보험 (실업급여)</td><td class="num">1.8%</td><td class="num">1.8%<br>(개정안 2.0%)</td><td>0.9%<br>(개정안 1.0%)</td><td class="txt">현행 유지 — 2.0% 시행령 개정안 입법예고(2026.9.22.), 공포 전</td></tr>
+              <tr><td>고용안정·직업능력개발</td><td class="num">0.25~0.85%</td><td class="num">0.25~0.85%</td><td>없음 (사업주만)</td><td class="txt">현행 유지</td></tr>
+              <tr><td>산재보험</td><td class="num">업종별</td><td class="num">업종별</td><td>없음 (사업주만)</td><td class="txt">고용노동부 고시</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">장기요양보험료 = 건강보험료 × (0.9994 ÷ 7.19). 국민연금 기준소득월액은 2026년 7월~2027년 6월 41만원~659만원이에요. 2027년 7월부터 적용할 상·하한은 보건복지부가 2027년 3월까지 고시해요.</p>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="2026년과 2027년 최저임금">
+            <thead>
+              <tr><th scope="col" class="txt">구분</th><th scope="col" class="num">2026년</th><th scope="col" class="num">2027년</th><th scope="col" class="num">인상</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>시간급 최저임금</td><td class="num">10,320원</td><td class="num em">10,700원</td><td class="num">+380원 (3.7%)</td></tr>
+              <tr><td>월 환산액 (209시간)</td><td class="num">2,156,880원</td><td class="num em">2,236,300원</td><td class="num">+79,420원</td></tr>
+              <tr><td>최저임금 월급의 2027년 실수령액</td><td class="num">2,015,930원</td><td class="num em">2,010,280원</td><td class="num">-5,650원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">최저임금 월 환산액은 주 40시간·유급주휴 8시간을 포함한 209시간 기준이에요(고용노동부고시 제2026-60호). 실수령액은 비과세 식대 월 20만원·부양가족 1명 기준이에요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="salary-table" aria-labelledby="salary-table-title">
+      <h2 class="section-title" id="salary-table-title">2027년 연봉별 월 실수령액 표</h2>
+      <p class="section-sub">비과세 식대 월 20만원, 부양가족 1명(본인), 20세 이하 자녀 없음, 고용보험 0.9% 기준이에요. 표의 연봉 행을 누르면 위 계산기에 바로 적용돼요.</p>
+      <div class="article-body">
+        <div class="table-scroll">
+          <table class="data-table" aria-label="연봉별 2027년 월 실수령액과 2026년 차이">
+            <thead>
+              <tr><th scope="col" class="txt">연봉</th><th scope="col" class="num">세전 월급</th><th scope="col" class="num">4대보험 (월)</th><th scope="col" class="num">소득세+지방세 (월)</th><th scope="col" class="num">월 실수령액 (2027)</th><th scope="col" class="num">2026년 대비</th></tr>
+            </thead>
+            <tbody id="salaryTableBody">
+              <tr data-annual="30000000"><td>3,000만원</td><td class="num">2,500,000</td><td class="num">229,870</td><td class="num">32,070</td><td class="num">2,238,060</td><td class="num">-6,380</td></tr>
+              <tr data-annual="35000000"><td>3,500만원</td><td class="num">2,916,666</td><td class="num">271,470</td><td class="num">54,010</td><td class="num">2,591,186</td><td class="num">-7,530</td></tr>
+              <tr data-annual="40000000"><td>4,000만원</td><td class="num">3,333,333</td><td class="num">313,130</td><td class="num">93,080</td><td class="num">2,927,123</td><td class="num">-8,690</td></tr>
+              <tr data-annual="45000000"><td>4,500만원</td><td class="num">3,750,000</td><td class="num">354,790</td><td class="num">145,320</td><td class="num">3,249,890</td><td class="num">-9,850</td></tr>
+              <tr data-annual="50000000"><td>5,000만원</td><td class="num">4,166,666</td><td class="num">396,410</td><td class="num">209,680</td><td class="num">3,560,576</td><td class="num">-11,010</td></tr>
+              <tr data-annual="55000000"><td>5,500만원</td><td class="num">4,583,333</td><td class="num">438,070</td><td class="num">271,350</td><td class="num">3,873,913</td><td class="num">-12,160</td></tr>
+              <tr data-annual="60000000" class="hl"><td>6,000만원</td><td class="num">5,000,000</td><td class="num">479,740</td><td class="num">338,160</td><td class="num">4,182,100</td><td class="num">-13,310</td></tr>
+              <tr data-annual="70000000"><td>7,000만원</td><td class="num">5,833,333</td><td class="num">562,990</td><td class="num">464,660</td><td class="num">4,805,683</td><td class="num">-15,620</td></tr>
+              <tr data-annual="80000000"><td>8,000만원</td><td class="num">6,666,666</td><td class="num">646,270</td><td class="num">671,250</td><td class="num">5,349,146</td><td class="num">-17,940</td></tr>
+              <tr data-annual="90000000"><td>9,000만원</td><td class="num">7,500,000</td><td class="num">694,100</td><td class="num">880,810</td><td class="num">5,925,090</td><td class="num">-18,470</td></tr>
+              <tr data-annual="100000000"><td>10,000만원</td><td class="num">8,333,333</td><td class="num">735,720</td><td class="num">1,085,390</td><td class="num">6,512,223</td><td class="num">-18,700</td></tr>
+              <tr data-annual="120000000"><td>12,000만원</td><td class="num">10,000,000</td><td class="num">818,980</td><td class="num">1,586,820</td><td class="num">7,594,200</td><td class="num">-19,160</td></tr>
+              <tr data-annual="150000000"><td>15,000만원</td><td class="num">12,500,000</td><td class="num">943,830</td><td class="num">2,553,430</td><td class="num">9,002,740</td><td class="num">-19,840</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">단위: 원. 10원 미만 버림. 소득세는 2026년 2월 27일 개정 간이세액표(2027년 1~2월 급여 적용) 기준이고, 2027년 3월부터 새 표가 적용되면 달라질 수 있어요. 2026년과의 차이는 국민연금 4.75%→5.0%, 장기요양 13.14%→13.90%만 반영했어요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="howto" aria-labelledby="howto-title">
+      <h2 class="section-title" id="howto-title">월 실수령액, 이렇게 계산했어요</h2>
+      <p class="section-sub">급여명세서의 공제 줄과 같은 순서예요.</p>
+      <div class="article-body">
+        <ol>
+          <li><strong>과세 월급</strong> = 세전 월급 − 비과세 식대(월 최대 20만원)</li>
+          <li><strong>국민연금</strong> = 기준소득월액(과세 월급, 천원 미만 버림, 41만~659만원으로 제한) × 5.0%</li>
+          <li><strong>건강보험</strong> = 과세 월급 × 3.595%, <strong>장기요양</strong> = 건강보험료 × 0.9994 ÷ 7.19</li>
+          <li><strong>고용보험</strong> = 과세 월급 × 0.9% (개정안 반영 시 1.0%)</li>
+          <li><strong>근로소득세</strong> = 간이세액표 금액(과세 월급 구간·공제대상가족 수) − 20세 이하 자녀 세액 차감</li>
+          <li><strong>지방소득세</strong> = 근로소득세 × 10%</li>
+          <li><strong>월 실수령액</strong> = 세전 월급 − (4대보험 + 근로소득세 + 지방소득세)</li>
+        </ol>
+        <div class="callout">간이세액표는 매달 미리 떼는 세금이에요. 신용카드·의료비·연금저축 같은 공제는 2028년 2월 연말정산에서 정산돼요.</div>
+        <p class="note">2027년 소득분부터 부양가족 기본공제 소득요건이 연 소득금액 300만원(근로소득만 있으면 총급여 750만원) 이하로 완화돼요(소득세법 개정, 2026.12.22. 공포). 다만 매달 떼는 간이세액표 금액은 공제대상가족 수로만 정해지므로, 부양가족 가구원의 소득은 연말정산에서 확인하면 돼요.</p>
+      </div>
+    </section>
+
+    <section class="article-card" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문 (FAQ)</h2>
+      <p class="section-sub">2027년 1월 급여 기준 4대보험 요율과 소득세법 시행령 별표 2 간이세액표를 바탕으로 정리했어요. 실제 원천징수액은 회사의 급여 처리와 연말정산 결과를 확인하세요.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q">2027년 연봉 실수령액은 2026년보다 왜 줄어드나요?</h3>
+          <p class="faq-a">2027년 1월 급여부터 국민연금 보험료율이 9.5%에서 10.0%로 올라 근로자 몫이 4.75%에서 5.0%가 되고, 장기요양보험료율도 건강보험료의 13.14%에서 13.90%로 오르기 때문이에요. 건강보험료율(7.19%)과 고용보험료율(실업급여 1.8%)은 그대로이고, 소득세도 2026년 2월 27일 개정 간이세액표를 그대로 쓰기 때문에 실수령액 감소분은 대부분 국민연금 인상분이에요. 연봉 6,000만원(비과세 식대 월 20만원, 부양가족 1명)이면 월 실수령액이 13,310원 줄어요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">2027년 국민연금·건강보험료율은 각각 얼마인가요?</h3>
+          <p class="faq-a">국민연금은 10.0%(근로자 5.0%·사업주 5.0%)로 2026년 9.5%에서 0.5%포인트 올라요. 국민연금법 개정(법률 제20903호)에 따라 2033년 13%까지 매년 0.5%포인트씩 인상돼요. 건강보험료율은 7.19%(근로자 3.595%)로 동결됐고, 장기요양보험료는 건강보험료의 13.90%(소득 대비 0.9994%)로 올라요. 계산에 쓰는 국민연금 기준소득월액은 41만원~659만원(2026년 7월~2027년 6월 적용)이에요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">고용보험료율은 2027년에 2.0%로 오르나요?</h3>
+          <p class="faq-a">2027년 1월 1일 시행을 목표로 실업급여 보험료율을 1.8%에서 2.0%(근로자 0.9%→1.0%)로 올리는 시행령 개정안이 2026년 9월 22일 입법예고됐지만, 2026년 12월 27일 기준으로 아직 공포되지 않았어요. 그래서 이 계산기는 확정된 현행 0.9%를 기본으로 하고, 기준 설정에서 개정안 1.0%를 켜서 비교할 수 있어요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">비과세 식대 20만원과 부양가족 수는 어떻게 반영되나요?</h3>
+          <p class="faq-a">식대는 월 20만원까지 비과세라서, 세전 월급에서 식대(최대 20만원)를 뺀 금액으로 4대보험료와 소득세를 계산해요. 부양가족 수는 본인을 포함한 공제대상가족 수(1~6명)로 넣고, 그중 8세 이상 20세 이하 자녀가 있으면 간이세액표 금액에서 1명 20,830원, 2명 45,830원, 3명 이상은 45,830원에 2명 초과 1명당 33,330원을 더해 뺀 금액을 소득세로 원천징수해요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">소득세는 어느 간이세액표로 계산하나요?</h3>
+          <p class="faq-a">2027년용 근로소득 간이세액표는 2026년 12월 27일 기준 아직 공포되지 않았어요. 보통 매년 2월 말에 개정되어 3월 급여부터 적용되므로, 2027년 1~2월 급여는 2026년 2월 27일 개정된 소득세법 시행령 별표 2 간이세액표를 그대로 적용해요. 이 계산기는 그 표의 646개 급여 구간 금액을 그대로 넣어 계산하고, 2027년 3월 이후 새 표가 나오면 금액이 조금 달라질 수 있어요. 1년 세금은 연말정산에서 정산돼요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="article-card" id="guides" aria-labelledby="guides-title">
+      <h2 class="section-title" id="guides-title">함께 보면 좋은 가이드</h2>
+      <p class="section-sub">정부지원금과 생활복지, 미국증시 데일리 소식을 운영 블로그에서 정리해 드려요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">챙겨받는 지원금 가이드 — 2027년 정부지원금·청년정책·생활복지 정리</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="https://slghtjr286.tistory.com/" target="_blank" rel="noopener">
+          <span class="guide-badge">미국주식</span>
+          <span class="guide-name">서학개미 미국증시 데일리 — 매일 아침 미국 증시 마감 시황과 핵심 이슈</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+      <div class="links-stack" style="margin-top:12px">
+        <a class="link-row" href="https://www.4insure.or.kr/pbiz/feii/inscIntroView.do" target="_blank" rel="noopener">
+          <span>4대사회보험 정보연계센터 — 4대보험 요율 안내</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="link-row" href="https://www.hometax.go.kr" target="_blank" rel="noopener">
+          <span>국세청 홈택스 — 근로소득 간이세액표 조회 · 연말정산 간소화</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="article-card" id="more-calcs" aria-labelledby="more-calcs-title">
+      <h2 class="section-title" id="more-calcs-title">생활금융 계산기 8종</h2>
+      <p class="section-sub">같은 디자인으로 만든 무료 계산기예요. 필요한 계산기를 눌러 바로 이동하세요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="../">
+          <span class="guide-badge">적금</span>
+          <span class="guide-name">2027 청년미래적금 계산기 — 정부기여금 6%·15%·25%와 만기 수령액</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../median-income/">
+          <span class="guide-badge">복지</span>
+          <span class="guide-name">2027 기준중위소득 &amp; 복지 자격 30초 체크기 — 생계·의료·주거·교육급여</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../us-stock-tax/">
+          <span class="guide-badge">세금</span>
+          <span class="guide-name">미국주식 양도소득세 계산기 — 250만원 공제 · 22% 세율 · 손익통산</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../card-deduction/">
+          <span class="guide-badge">연말정산</span>
+          <span class="guide-name">신용카드 vs 체크카드 소득공제 황금비율 계산기 — 25% 문턱·한도</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../salary/" aria-current="page">
+          <span class="guide-badge here">지금 보는 중</span>
+          <span class="guide-name">2027 연봉 실수령액 계산기 — 국민연금 5.0%·간이세액표·2026년 비교</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../weekly-allowance/">
+          <span class="guide-badge">알바</span>
+          <span class="guide-name">2027 주휴수당 · 알바 급여 계산기 — 최저시급 10,700원·주 15시간</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../severance-unemployment/">
+          <span class="guide-badge">이직</span>
+          <span class="guide-name">2027 퇴직금 · 실업급여 계산기 — 평균임금·구직급여 68,480원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="../eitc/">
+          <span class="guide-badge">지원금</span>
+          <span class="guide-name">2027 근로장려금 · 자녀장려금 예상액 계산기 — 최대 360만원</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <section class="footer-block" aria-labelledby="sources-title">
+    <h2 class="footer-title" id="sources-title">참고 출처</h2>
+    <ul class="source-list">
+      <li><a href="https://www.4insure.or.kr/pbiz/feii/inscIntroView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 국민연금 보험료율(2026년 9.5% → 2027년 10%, 2033년 13%까지 매년 0.5%p 인상)·기준소득월액 41만~659만원(2026.7.~2027.6.)·고용보험료율</a></li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162006783" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 시행령 [별표 2] 근로소득 간이세액표 (개정 2026. 2. 27.)</a></li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862" target="_blank" rel="noopener">국세청 — 근로소득 원천징수방법(근로소득 간이세액표·자녀 세액 차감)</a></li>
+      <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener">국세청 — 근로소득 세액공제(근로소득세액공제·자녀세액공제)·기본세율</a></li>
+      <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — 건강보험정책심의위원회 2027년 건강보험료율 7.19% 동결 의결(2026.9.8.)·장기요양보험법 시행령 개정(2026.12.22. 국무회의 의결, 소득 대비 0.9994%)</a></li>
+      <li><a href="https://www.longtermcare.or.kr" target="_blank" rel="noopener">노인장기요양보험 — 2027년 장기요양보험료율(건강보험료의 13.90%) 안내</a></li>
+      <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=001200&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98+%EB%B0%8F+%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98+%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조 (실업급여 보험료율 1천분의 18, 2026.12.27. 기준)</a></li>
+      <li><a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener">최저임금위원회 — 2027년 적용 최저임금 고시 (고용노동부고시 제2026-60호, 시간급 10,700원·월 환산 2,236,300원)</a></li>
+      <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 — 고용보험 제도개편 방안 및 보험료징수법 시행령 개정안 입법예고 (공고 제2026-450호, 2026.9.22., 실업급여 1.8%→2.0%)</a></li>
+    </ul>
+  </section>
+  <section class="footer-block" aria-labelledby="disclaimer-title">
+    <h2 class="footer-title" id="disclaimer-title">면책 안내</h2>
+    <p class="disclaimer">이 페이지는 국민연금법·국민건강보험법·노인장기요양보험법·고용보험법령, 소득세법 시행령 별표 2 근로소득 간이세액표와 각 기관 공개 자료를 바탕으로 운영자가 직접 만든 참고용 계산기이며, 정부나 국세청의 공식 페이지가 아닙니다. 실제 원천징수액은 회사(원천징수 의무자)가 적용하는 간이세액표·원천징수 비율(80·100·120%)과 연말정산 결과에 따라 달라질 수 있어요. 2027년용 간이세액표는 아직 공표 전이고, 고용보험료율 2.0% 개정안과 국민연금 기준소득월액(2027년 7월 이후)은 확정 시 달라질 수 있어요. 기준일: 2026년 12월 27일.</p>
+  </section>
+  <div class="footer-bottom">
+    <span>© 2026 <a href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">챙겨받는 지원금 가이드</a></span>
+    <span>계산 결과는 참고용이며 실제 급여명세서와 다를 수 있습니다.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 소득세법 시행령 [별표 2] 근로소득 간이세액표 (개정 2026.2.27.) ----------
+     각 행: 월급여 구간 아래끝(천원), 공제대상가족 1~6명 세액(원).
+     위쪽 끝 = 다음 행의 아래끝(마지막 행은 10,000천원). */
+  const TAX_TABLE_RAW = "1060,1040,0,0,0,0,0;1065,1110,0,0,0,0,0;1070,1180,0,0,0,0,0;1075,1250,0,0,0,0,0;1080,1320,0,0,0,0,0;1085,1390,0,0,0,0,0;1090,1460,0,0,0,0,0;1095,1530,0,0,0,0,0;1100,1600,0,0,0,0,0;1105,1670,0,0,0,0,0;1110,1740,0,0,0,0,0;1115,1810,0,0,0,0,0;1120,1880,0,0,0,0,0;1125,1950,0,0,0,0,0;1130,2020,0,0,0,0,0;1135,2090,0,0,0,0,0;1140,2160,0,0,0,0,0;1145,2230,0,0,0,0,0;1150,2300,0,0,0,0,0;1155,2370,0,0,0,0,0;1160,2440,0,0,0,0,0;1165,2500,0,0,0,0,0;1170,2570,0,0,0,0,0;1175,2640,0,0,0,0,0;1180,2710,0,0,0,0,0;1185,2780,0,0,0,0,0;1190,2850,0,0,0,0,0;1195,2920,0,0,0,0,0;1200,2990,0,0,0,0,0;1205,3060,0,0,0,0,0;1210,3130,0,0,0,0,0;1215,3200,0,0,0,0,0;1220,3270,0,0,0,0,0;1225,3340,0,0,0,0,0;1230,3410,0,0,0,0,0;1235,3480,0,0,0,0,0;1240,3550,0,0,0,0,0;1245,3620,0,0,0,0,0;1250,3700,0,0,0,0,0;1255,3810,0,0,0,0,0;1260,3910,0,0,0,0,0;1265,4010,0,0,0,0,0;1270,4120,0,0,0,0,0;1275,4220,0,0,0,0,0;1280,4320,0,0,0,0,0;1285,4430,0,0,0,0,0;1290,4530,0,0,0,0,0;1295,4630,0,0,0,0,0;1300,4740,0,0,0,0,0;1305,4840,0,0,0,0,0;1310,4940,0,0,0,0,0;1315,5050,0,0,0,0,0;1320,5150,0,0,0,0,0;1325,5250,0,0,0,0,0;1330,5360,0,0,0,0,0;1335,5460,0,0,0,0,0;1340,5560,1060,0,0,0,0;1345,5670,1170,0,0,0,0;1350,5770,1270,0,0,0,0;1355,5870,1370,0,0,0,0;1360,5980,1480,0,0,0,0;1365,6080,1580,0,0,0,0;1370,6180,1680,0,0,0,0;1375,6290,1790,0,0,0,0;1380,6390,1890,0,0,0,0;1385,6490,1990,0,0,0,0;1390,6600,2100,0,0,0,0;1395,6700,2200,0,0,0,0;1400,6800,2300,0,0,0,0;1405,6910,2410,0,0,0,0;1410,7010,2510,0,0,0,0;1415,7110,2610,0,0,0,0;1420,7210,2710,0,0,0,0;1425,7320,2820,0,0,0,0;1430,7420,2920,0,0,0,0;1435,7520,3020,0,0,0,0;1440,7630,3130,0,0,0,0;1445,7730,3230,0,0,0,0;1450,7830,3330,0,0,0,0;1455,7940,3440,0,0,0,0;1460,8040,3540,0,0,0,0;1465,8140,3640,0,0,0,0;1470,8250,3750,0,0,0,0;1475,8350,3850,0,0,0,0;1480,8450,3950,0,0,0,0;1485,8560,4060,0,0,0,0;1490,8660,4160,0,0,0,0;1495,8760,4260,0,0,0,0;1500,8920,4420,0,0,0,0;1510,9120,4620,0,0,0,0;1520,9330,4830,0,0,0,0;1530,9540,5040,0,0,0,0;1540,9740,5240,0,0,0,0;1550,9950,5450,0,0,0,0;1560,10160,5660,0,0,0,0;1570,10360,5860,0,0,0,0;1580,10570,6070,0,0,0,0;1590,10780,6280,0,0,0,0;1600,10980,6480,0,0,0,0;1610,11190,6690,0,0,0,0;1620,11400,6900,0,0,0,0;1630,11600,7100,0,0,0,0;1640,11810,7310,0,0,0,0;1650,12020,7520,0,0,0,0;1660,12220,7720,0,0,0,0;1670,12430,7930,0,0,0,0;1680,12640,8140,0,0,0,0;1690,12840,8340,0,0,0,0;1700,13050,8550,0,0,0,0;1710,13260,8760,0,0,0,0;1720,13460,8960,1040,0,0,0;1730,13670,9170,1240,0,0,0;1740,13880,9380,1440,0,0,0;1750,14080,9580,1640,0,0,0;1760,14290,9790,1830,0,0,0;1770,14500,10000,2030,0,0,0;1780,14700,10200,2230,0,0,0;1790,14910,10410,2430,0,0,0;1800,15110,10610,2630,0,0,0;1810,15320,10820,2830,0,0,0;1820,15530,11030,3020,0,0,0;1830,15730,11230,3220,0,0,0;1840,15940,11440,3420,0,0,0;1850,16150,11650,3620,0,0,0;1860,16350,11850,3820,0,0,0;1870,16560,12060,4020,0,0,0;1880,16770,12270,4220,0,0,0;1890,16970,12470,4410,1040,0,0;1900,17180,12680,4610,1240,0,0;1910,17390,12890,4810,1440,0,0;1920,17590,13090,5010,1630,0,0;1930,17800,13300,5210,1830,0,0;1940,18010,13510,5410,2030,0,0;1950,18210,13710,5600,2230,0,0;1960,18420,13920,5800,2430,0,0;1970,18630,14130,6000,2630,0,0;1980,18880,14330,6200,2820,0,0;1990,19200,14540,6400,3020,0,0;2000,19520,14750,6600,3220,0,0;2010,19850,14950,6800,3420,0,0;2020,20170,15160,6990,3620,0,0;2030,20490,15370,7190,3820,0,0;2040,20810,15570,7390,4020,0,0;2050,21130,15780,7590,4210,0,0;2060,21450,15990,7790,4410,1040,0;2070,21770,16190,7990,4610,1240,0;2080,22090,16400,8180,4810,1430,0;2090,22420,16600,8380,5010,1630,0;2100,22740,16810,8580,5210,1830,0;2110,23060,17020,8780,5400,2030,0;2120,23380,17220,8980,5600,2230,0;2130,23700,17430,9180,5800,2430,0;2140,24020,17640,9380,6000,2630,0;2150,24340,17840,9570,6200,2820,0;2160,24660,18050,9770,6400,3020,0;2170,24990,18260,9970,6600,3220,0;2180,25310,18460,10170,6790,3420,0;2190,25630,18670,10370,6990,3620,0;2200,25950,18950,10570,7190,3820,0;2210,26270,19270,10760,7390,4010,0;2220,26590,19590,10960,7590,4210,0;2230,26910,19910,11160,7790,4410,1040;2240,27240,20240,11360,7980,4610,1230;2250,27560,20560,11560,8180,4810,1430;2260,27880,20880,11760,8380,5010,1630;2270,28200,21200,11960,8580,5210,1830;2280,28520,21520,12150,8780,5400,2030;2290,28840,21840,12350,8980,5600,2230;2300,29160,22160,12550,9180,5800,2430;2310,29480,22480,12750,9370,6000,2620;2320,29810,22810,12950,9570,6200,2820;2330,30130,23130,13150,9770,6400,3020;2340,30450,23450,13340,9970,6590,3220;2350,30770,23770,13540,10170,6790,3420;2360,31090,24090,13740,10370,6990,3620;2370,31410,24410,13940,10560,7190,3810;2380,31730,24730,14140,10760,7390,4010;2390,32050,25050,14340,10960,7590,4210;2400,32380,25380,14530,11160,7780,4410;2410,32700,25700,14730,11360,7980,4610;2420,33020,26020,14930,11560,8180,4810;2430,33340,26340,15130,11760,8380,5010;2440,33660,26660,15330,11950,8580,5200;2450,33980,26980,15530,12150,8780,5400;2460,34300,27300,15730,12350,8980,5600;2470,34630,27630,15920,12550,9170,5800;2480,34950,27950,16120,12750,9370,6000;2490,35270,28270,16320,12950,9570,6200;2500,35600,28600,16530,13150,9780,6400;2510,35940,28940,16740,13360,9990,6610;2520,36280,29280,16950,13580,10200,6830;2530,36630,29630,17160,13790,10410,7040;2540,36970,29970,17370,14000,10620,7250;2550,37310,30310,17590,14210,10840,7460;2560,37650,30650,17800,14420,11050,7670;2570,38000,31000,18010,14630,11260,7880;2580,38340,31340,18220,14850,11470,8100;2590,38830,31680,18430,15060,11680,8310;2600,39690,32020,18650,15270,11900,8520;2610,40540,32360,18920,15480,12110,8730;2620,41400,32710,19250,15690,12320,8940;2630,42260,33050,19580,15910,12530,9160;2640,43110,33390,19910,16120,12740,9370;2650,43970,33730,20240,16330,12960,9580;2660,44820,34080,20570,16540,13170,9790;2670,45680,34420,20900,16750,13380,10000;2680,46540,34760,21230,16970,13590,10220;2690,47390,35100,21560,17180,13800,10430;2700,48250,35450,21890,17390,14020,10640;2710,49100,35790,22220,17600,14230,10850;2720,49960,36130,22550,17810,14440,11060;2730,50810,36470,22880,18030,14650,11280;2740,51670,36810,23210,18240,14860,11490;2750,52530,37160,23540,18450,15070,11700;2760,53380,37500,23870,18660,15290,11910;2770,54240,37840,24200,18950,15500,12120;2780,55090,38180,24520,19270,15710,12340;2790,55950,38530,24850,19600,15920,12550;2800,56800,39300,25180,19930,16130,12760;2810,57660,40160,25510,20260,16350,12970;2820,58520,41020,25840,20590,16560,13180;2830,59370,41870,26170,20920,16770,13400;2840,60230,42730,26500,21250,16980,13610;2850,61080,43580,26830,21580,17190,13820;2860,61940,44440,27160,21910,17410,14030;2870,62790,45290,27490,22240,17620,14240;2880,63650,46150,27820,22570,17830,14460;2890,64510,47010,28150,22900,18040,14670;2900,65360,47860,28480,23230,18250,14880;2910,66220,48720,28810,23560,18470,15090;2920,67070,49570,29140,23890,18680,15300;2930,67930,50430,29470,24220,18970,15510;2940,68780,51280,29800,24550,19300,15730;2950,69640,52140,30130,24880,19630,15940;2960,70500,53000,30460,25210,19960,16150;2970,71350,53850,30790,25540,20290,16360;2980,72210,54710,31120,25870,20620,16570;2990,73060,55560,31450,26200,20950,16790;3000,74350,56850,31940,26690,21440,17100;3020,76060,58560,32600,27350,22100,17530;3040,77770,60270,33260,28010,22760,17950;3060,79480,61980,33920,28670,23420,18380;3080,81190,63690,34580,29330,24080,18830;3100,82900,65400,35240,29990,24740,19490;3120,84620,67120,35900,30650,25400,20150;3140,86330,68830,36560,31310,26060,20810;3160,88040,70540,37220,31970,26720,21470;3180,89750,72250,37880,32630,27380,22130;3200,91460,73960,38540,33290,28040,22790;3220,93170,75670,40120,33950,28700,23450;3240,95430,77380,41770,34610,29360,24110;3260,97880,79100,43420,35270,30020,24770;3280,100320,80810,45070,35920,30670,25420;3300,102770,82520,46720,36580,31330,26080;3320,105210,84230,48370,37240,31990,26740;3340,107660,85940,49940,37870,32620,27370;3360,110100,87650,51510,38500,33250,28000;3380,112550,89370,53070,39950,33880,28630;3400,114990,91080,54640,41510,34500,29250;3420,117440,92790,56200,43080,35130,29880;3440,119880,94880,57770,44640,35750,30500;3460,122330,97330,59330,46210,36380,31130;3480,124770,99770,60900,47770,37010,31760;3500,127220,102220,62460,49340,37630,32380;3520,129660,104660,64030,50900,38260,33010;3540,132110,107110,65590,52460,39340,33630;3560,134550,109550,67150,54030,40900,34260;3580,137000,112000,68720,55590,42470,34880;3600,139440,114440,70280,57160,44030,35510;3620,141890,116890,71850,58720,45600,36140;3640,144330,119330,73410,60290,47160,36760;3660,146780,121780,74980,61850,48730,37390;3680,149220,124220,76540,63420,50290,38010;3700,151670,126670,78110,64980,51860,38730;3720,154110,129110,79670,66550,53420,40300;3740,156560,131560,81230,68110,54980,41860;3760,163920,136090,84260,71130,58010,44880;3780,166590,138740,85970,72850,59720,46600;3800,169260,141400,87680,74560,61430,48310;3820,171930,144050,89390,76270,63140,50020;3840,174600,146710,91100,77980,64850,51730;3860,177270,149360,92820,79690,66570,53440;3880,179940,152020,94920,81400,68280,55150;3900,182610,154670,97370,83110,69990,56860;3920,185280,157330,99810,84830,71700,58580;3940,187950,159980,102260,86540,73410,60290;3960,190620,162640,104700,88250,75120,62000;3980,193290,165290,107150,89960,76840,63710;4000,195960,167950,109590,91670,78550,65420;4020,198630,170600,112040,93380,80260,67130;4040,201300,173260,114480,95730,81970,68840;4060,203970,175910,116930,98180,83680,70560;4080,206640,178570,119370,100620,85390,72270;4100,209310,181220,121820,103070,87100,73980;4120,211980,183880,124260,105510,88820,75690;4140,214650,186530,126710,107960,90530,77400;4160,217320,189190,129150,110400,92240,79110;4180,219990,191840,131600,112850,94100,80830;4200,222660,194500,134040,115290,96540,82540;4220,225330,197150,136490,117740,98990,84250;4240,228000,199810,138930,120180,101430,85960;4260,230670,202460,141380,122630,103880,87670;4280,233340,205120,143820,125070,106320,89380;4300,236010,207770,146270,127520,108770,91090;4320,238680,210430,148710,129960,111210,92810;4340,241350,213080,151160,132410,113660,94910;4360,244020,215740,153600,134850,116100,97350;4380,246690,218390,156050,137300,118550,99800;4400,249360,221050,158490,139740,120990,102240;4420,252030,223700,160940,142190,123440,104690;4440,254700,226360,163380,144630,125880,107130;4460,257370,229010,165830,147080,128330,109580;4480,260040,231670,168270,149520,130770,112020;4500,262840,234460,170850,152100,133350,114600;4520,265650,237250,173430,154680,135930,117180;4540,268450,240040,176010,157260,138510,119760;4560,271260,242830,178590,159840,141090,122340;4580,276560,248120,183670,164920,146170,127420;4600,279370,250910,186250,167500,148750,130000;4620,282170,253700,188830,170080,151330,132580;4640,284980,256490,191410,172660,153910,135160;4660,287780,259280,193990,175240,156490,137740;4680,290590,262070,196570,177820,159070,140320;4700,293390,264860,199150,180400,161650,142900;4720,296200,267650,201730,182980,164230,145480;4740,299000,270440,204310,185560,166810,148060;4760,301810,273230,206890,188140,169390,150640;4780,304610,276020,209470,190720,171970,153220;4800,307420,278810,212050,193300,174550,155800;4820,310220,281600,214630,195880,177130,158380;4840,313030,284390,217210,198460,179710,160960;4860,315830,287180,219790,201040,182290,163540;4880,318640,289970,222370,203620,184870,166120;4900,321440,292760,224950,206200,187450,168700;4920,324250,295550,227530,208780,190030,171280;4940,327050,298340,230110,211360,192610,173860;4960,329860,301130,232690,213940,195190,176440;4980,332660,303920,235270,216520,197770,179020;5000,335470,306710,237850,219100,200350,181600;5020,338270,309500,240430,221680,202930,184180;5040,341080,312290,243010,224260,205510,186760;5060,343880,315080,245590,226840,208090,189340;5080,346690,317870,248170,229420,210670,191920;5100,349490,320660,250750,232000,213250,194500;5120,352300,323450,253330,234580,215830,197080;5140,355100,326240,255910,237160,218410,199660;5160,357910,329030,258490,239740,220990,202240;5180,360710,331820,261070,242320,223570,204820;5200,363520,334610,263650,244900,226150,207400;5220,366320,337400,266230,247480,228730,209980;5240,369130,340190,268810,250060,231310,212560;5260,371930,342980,271390,252640,233890,215140;5280,374740,345770,273970,255220,236470,217720;5300,377540,348560,276550,257800,239050,220300;5320,380350,351350,279130,260380,241630,222880;5340,383150,354140,281710,262960,244210,225460;5360,385960,356930,284290,265540,246790,228040;5380,388760,359720,286870,268120,249370,230620;5400,391570,362510,289450,270700,251950,233200;5420,394370,365300,292030,273280,254530,235780;5440,397180,368090,294610,275860,257110,238360;5460,399980,370880,297190,278440,259690,240940;5480,402790,373670,299770,281020,262270,243520;5500,405590,376460,302350,283600,264850,246100;5520,408400,379250,304930,286180,267430,248680;5540,411200,382040,307510,288760,270010,251260;5560,414010,384830,310090,291340,272590,253840;5580,416810,387620,312670,293920,275170,256420;5600,419620,390410,315250,296500,277750,259000;5620,422420,393200,317830,299080,280330,261580;5640,425230,395990,320410,301660,282910,264160;5660,428030,398780,322990,304240,285490,266740;5680,430840,401570,325570,306820,288070,269320;5700,433640,404360,328150,309400,290650,271900;5720,436450,407150,330730,311980,293230,274480;5740,439250,409940,333310,314560,295810,277060;5760,442060,412730,335890,317140,298390,279640;5780,444860,415520,338470,319720,300970,282220;5800,447670,418310,341050,322300,303550,284800;5820,450470,421100,343630,324880,306130,287380;5840,470380,441000,372100,353350,334600,315850;5860,475720,446320,377240,358490,339740,320990;5880,478690,449140,379880,361130,342380,323630;5900,483220,451960,382520,363770,345020,326270;5920,487760,454780,385160,366410,347660,328910;5940,492300,457600,387800,369050,350300,331550;5960,496830,460420,390440,371690,352940,334190;5980,501370,463240,393080,374330,355580,336830;6000,505900,466060,395720,376970,358220,339470;6020,510440,468880,398360,379610,360860,342110;6040,514980,471700,401000,382250,363500,344750;6060,519510,474520,403640,384890,366140,347390;6080,524050,477340,406280,387530,368780,350030;6100,528580,481250,408920,390170,371420,352670;6120,533120,485760,411560,392810,374060,355310;6140,537660,490280,414200,395450,376700,357950;6160,542190,494790,416840,398090,379340,360590;6180,546730,499300,419480,400730,381980,363230;6200,551260,503810,422120,403370,384620,365870;6220,555800,508320,424760,406010,387260,368510;6240,560340,512840,427400,408650,389900,371150;6260,564870,517350,430040,411290,392540,373790;6280,569410,521860,432680,413930,395180,376430;6300,573940,526370,435320,416570,397820,379070;6320,578480,530880,437960,419210,400460,381710;6340,583020,535400,440600,421850,403100,384350;6360,587550,539910,443240,424490,405740,386990;6380,592090,544420,445880,427130,408380,389630;6400,596620,548930,448520,429770,411020,392270;6420,601160,553440,451160,432410,413660,394910;6440,605700,557960,453800,435050,416300,397550;6460,610230,562470,456440,437690,418940,400190;6480,614770,566980,459080,440330,421580,402830;6500,619300,571490,461720,442970,424220,405470;6520,623840,576000,464360,445610,426860,408110;6540,628380,580520,467000,448250,429500,410750;6560,632910,585030,469640,450890,432140,413390;6580,637450,589540,472280,453530,434780,416030;6600,641980,594050,474920,456170,437420,418670;6620,646520,598560,477560,458810,440060,421310;6640,651060,603080,481320,461450,442700,423950;6660,655590,607590,485540,464090,445340,426590;6680,660130,612100,489760,466730,447980,429230;6700,664660,616610,493990,469370,450620,431870;6720,669200,621120,498210,472010,453260,434510;6740,673740,625640,502440,474650,455900,437150;6760,678270,630150,506660,477290,458540,439790;6780,682810,634660,510880,480880,461180,442430;6800,687340,639170,515110,485110,463820,445070;6820,691880,643680,519330,489330,466460,447710;6840,696420,648200,523560,493560,469100,450350;6860,700950,652710,527780,497780,471740,452990;6880,705490,657220,532000,502000,474380,455630;6900,710020,661730,536230,506230,477020,458270;6920,714560,666240,540450,510450,480450,460910;6940,719100,670760,544680,514680,484680,463550;6960,723630,675270,548900,518900,488900,466190;6980,728170,679780,553120,523120,493120,468830;7000,732700,684290,557350,527350,497350,471470;7020,737240,688800,561570,531570,501570,474110;7040,741780,693320,565800,535800,505800,476750;7060,746310,697830,570020,540020,510020,480020;7080,750850,702340,574240,544240,514240,484240;7100,755380,706850,578470,548470,518470,488470;7120,759920,711360,582690,552690,522690,492690;7140,764460,715880,586920,556920,526920,496920;7160,768990,720390,591140,561140,531140,501140;7180,773530,724900,595360,565360,535360,505360;7200,778060,729410,599590,569590,539590,509590;7220,782600,733920,603810,573810,543810,513810;7240,787140,738440,608040,578040,548040,518040;7260,791670,742950,612260,582260,552260,522260;7280,796210,747460,616480,586480,556480,526480;7300,800740,751970,620710,590710,560710,530710;7320,805280,756480,624930,594930,564930,534930;7340,809820,761000,629160,599160,569160,539160;7360,814350,765510,633380,603380,573380,543380;7380,818890,770020,637600,607600,577600,547600;7400,823420,774530,641830,611830,581830,551830;7420,827960,779040,646050,616050,586050,556050;7440,832500,783560,650280,620280,590280,560280;7460,837030,788070,654500,624500,594500,564500;7480,841570,792580,658720,628720,598720,568720;7500,846100,797090,662950,632950,602950,572950;7520,850640,801600,667170,637170,607170,577170;7540,855180,806120,671400,641400,611400,581400;7560,859710,810630,675620,645620,615620,585620;7580,864250,815140,679840,649840,619840,589840;7600,868780,819650,684070,654070,624070,594070;7620,873320,824160,688290,658290,628290,598290;7640,877860,828680,692520,662520,632520,602520;7660,882390,833190,696740,666740,636740,606740;7680,886930,837700,700960,670960,640960,610960;7700,891460,842210,705190,675190,645190,615190;7720,896000,846720,709410,679410,649410,619410;7740,900540,851240,713640,683640,653640,623640;7760,905070,855750,717860,687860,657860,627860;7780,909610,860260,722080,692080,662080,632080;7800,914140,864770,726310,696310,666310,636310;7820,918680,869280,730530,700530,670530,640530;7840,923220,873800,734760,704760,674760,644760;7860,927750,878310,738980,708980,678980,648980;7880,932290,882820,743200,713200,683200,653200;7900,936820,887330,747430,717430,687430,657430;7920,941360,891840,751650,721650,691650,661650;7940,945900,896360,755880,725880,695880,665880;7960,950430,900870,760100,730100,700100,670100;7980,954970,905380,764320,734320,704320,674320;8000,959500,909890,768550,738550,708550,678550;8020,964040,914400,772770,742770,712770,682770;8040,968580,918920,777000,747000,717000,687000;8060,973110,923430,781220,751220,721220,691220;8080,977650,927940,785440,755440,725440,695440;8100,982180,932450,789670,759670,729670,699670;8120,986720,936960,793890,763890,733890,703890;8140,991260,941480,798120,768120,738120,708120;8160,995790,945990,802340,772340,742340,712340;8180,1000330,950500,806560,776560,746560,716560;8200,1004860,955010,810790,780790,750790,720790;8220,1009400,959520,815010,785010,755010,725010;8240,1013940,964040,819240,789240,759240,729240;8260,1018470,968550,823460,793460,763460,733460;8280,1023010,973060,827680,797680,767680,737680;8300,1027540,977570,831910,801910,771910,741910;8320,1032080,982080,836130,806130,776130,746130;8340,1036740,986720,840480,810480,780480,750480;8360,1041420,991370,844840,814840,784840,754840;8380,1046100,996030,849210,819210,789210,759210;8400,1050780,1000680,853580,823580,793580,763580;8420,1055460,1005340,857950,827950,797950,767950;8440,1060140,1010000,862320,832320,802320,772320;8460,1064820,1014650,866680,836680,806680,776680;8480,1069500,1019310,871050,841050,811050,781050;8500,1074180,1023960,875420,845420,815420,785420;8520,1078860,1028620,879790,849790,819790,789790;8540,1083540,1033280,884160,854160,824160,794160;8560,1088220,1037930,888520,858520,828520,798520;8580,1092900,1042590,892890,862890,832890,802890;8600,1097580,1047240,897260,867260,837260,807260;8620,1102260,1051900,901630,871630,841630,811630;8640,1106940,1056560,906000,876000,846000,816000;8660,1111620,1061210,910360,880360,850360,820360;8680,1116300,1065870,914730,884730,854730,824730;8700,1120980,1070520,919100,889100,859100,829100;8720,1125660,1075180,923470,893470,863470,833470;8740,1130340,1079840,927840,897840,867840,837840;8760,1135020,1084490,932200,902200,872200,842200;8780,1139700,1089150,936570,906570,876570,846570;8800,1144380,1093800,940940,910940,880940,850940;8820,1149060,1098460,945310,915310,885310,855310;8840,1153740,1103120,949680,919680,889680,859680;8860,1158420,1107770,954040,924040,894040,864040;8880,1163100,1112430,958410,928410,898410,868410;8900,1167780,1117080,962780,932780,902780,872780;8920,1172460,1121740,967150,937150,907150,877150;8940,1177140,1126400,971520,941520,911520,881520;8960,1181820,1131050,975880,945880,915880,885880;8980,1186500,1135710,980250,950250,920250,890250;9000,1191180,1140360,984620,954620,924620,894620;9020,1195860,1145020,988990,958990,928990,898990;9040,1200540,1149680,993360,963360,933360,903360;9060,1205220,1154330,997720,967720,937720,907720;9080,1209900,1158990,1002090,972090,942090,912090;9100,1214580,1163640,1006460,976460,946460,916460;9120,1219260,1168300,1010830,980830,950830,920830;9140,1223940,1172960,1015200,985200,955200,925200;9160,1228620,1177610,1019560,989560,959560,929560;9180,1233300,1182270,1023930,993930,963930,933930;9200,1237980,1186920,1028300,998300,968300,938300;9220,1244640,1191580,1032670,1002670,972670,942670;9240,1251470,1196240,1037040,1007040,977040,947040;9260,1258290,1200890,1041400,1011400,981400,951400;9280,1265120,1205550,1045770,1015770,985770,955770;9300,1271940,1210200,1050140,1020140,990140,960140;9320,1278770,1214860,1054510,1024510,994510,964510;9340,1285590,1219520,1058880,1028880,998880,968880;9360,1292420,1224170,1063240,1033240,1003240,973240;9380,1299240,1228830,1067610,1037610,1007610,977610;9400,1306070,1233480,1071980,1041980,1011980,981980;9420,1312890,1238140,1076350,1046350,1016350,986350;9440,1319720,1244840,1080720,1050720,1020720,990720;9460,1326540,1251630,1085080,1055080,1025080,995080;9480,1333370,1258420,1089450,1059450,1029450,999450;9500,1340190,1265210,1093820,1063820,1033820,1003820;9520,1347020,1272000,1098190,1068190,1038190,1008190;9540,1353840,1278790,1102560,1072560,1042560,1012560;9560,1360670,1285580,1106920,1076920,1046920,1016920;9580,1367490,1292370,1111290,1081290,1051290,1021290;9600,1374320,1299160,1115660,1085660,1055660,1025660;9620,1381140,1305950,1120030,1090030,1060030,1030030;9640,1387970,1312740,1124400,1094400,1064400,1034400;9660,1394790,1319530,1128760,1098760,1068760,1038760;9680,1401620,1326320,1133130,1103130,1073130,1043130;9700,1408440,1333110,1137500,1107500,1077500,1047500;9720,1415270,1339900,1141870,1111870,1081870,1051870;9740,1422090,1346690,1146240,1116240,1086240,1056240;9760,1428920,1353480,1150600,1120600,1090600,1060600;9780,1435740,1360270,1154970,1124970,1094970,1064970;9800,1442570,1367060,1159340,1129340,1099340,1069340;9820,1449390,1373850,1163710,1133710,1103710,1073710;9840,1456220,1380640,1168080,1138080,1108080,1078080;9860,1463040,1387430,1172440,1142440,1112440,1082440;9880,1469870,1394220,1176810,1146810,1116810,1086810;9900,1476690,1401010,1181180,1151180,1121180,1091180;9920,1483520,1407800,1185550,1155550,1125550,1095550;9940,1490340,1414590,1189920,1159920,1129920,1099920;9960,1497170,1421380,1194280,1164280,1134280,1104280;9980,1503990,1428170,1198650,1168650,1138650,1108650";
+  const TAX_AT_10000 = [1507400,1431570,1200840,1170840,1140840,1110840];
+  let TAX_ROWS = null;
+  function taxRows() {
+    if (!TAX_ROWS) {
+      TAX_ROWS = TAX_TABLE_RAW.split(';').map(function (r) { return r.split(',').map(Number); });
+    }
+    return TAX_ROWS;
+  }
+
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  function above10Million(pay) {
+    if (pay <= 14000000) return 25000 + Math.floor(((pay - 10000000) * 343) / 1000);
+    if (pay <= 28000000) return 1397000 + Math.floor(((pay - 14000000) * 3724) / 10000);
+    if (pay <= 30000000) return 6610600 + Math.floor(((pay - 28000000) * 392) / 1000);
+    if (pay <= 45000000) return 7394600 + Math.floor(((pay - 30000000) * 40) / 100);
+    if (pay <= 87000000) return 13394600 + Math.floor(((pay - 45000000) * 42) / 100);
+    return 31034600 + Math.floor(((pay - 87000000) * 45) / 100);
+  }
+
+  function childCredit(children) {
+    if (children <= 0) return 0;
+    if (children === 1) return 20830;
+    if (children === 2) return 45830;
+    return 45830 + (children - 2) * 33330;
+  }
+
+  // 과세 월급(원) → 간이세액표 세액(원). 6명 초과 가족은 6명 값으로 계산해요.
+  function tableTax(monthlyTaxable, family, children) {
+    if (monthlyTaxable < 770000) return 0;
+    let base = 0;
+    if (monthlyTaxable < 10000000) {
+      const thousand = Math.floor(monthlyTaxable / 1000);
+      const rows = taxRows();
+      let lo = 0, hi = rows.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (rows[mid][0] <= thousand) lo = mid; else hi = mid - 1;
+      }
+      base = rows[lo][Math.min(family, 6)];
+    } else {
+      base = TAX_AT_10000[Math.min(family, 6) - 1];
+      if (monthlyTaxable > 10000000) base = floor10(base + above10Million(monthlyTaxable));
+    }
+    return Math.max(0, base - childCredit(children));
+  }
+
+  function calc(annual, meal, family, child, year, empAlt) {
+    const monthlyGross = Math.floor(annual / 12);
+    const mealUse = Math.min(meal, 200000);
+    const taxable = Math.max(0, monthlyGross - mealUse);
+    const r = year === 2027
+      ? { p: 0.05, ltc: 0.9994, emp: empAlt ? 0.01 : 0.009 }
+      : { p: 0.0475, ltc: 0.9448, emp: 0.009 };
+    const basis = Math.min(6590000, Math.max(410000, Math.floor(taxable / 1000) * 1000));
+    const pension = monthlyGross > 0 ? floor10(basis * r.p) : 0;
+    const health = monthlyGross > 0 ? floor10(taxable * 0.03595) : 0;
+    const ltc = monthlyGross > 0 ? floor10(health * r.ltc / 7.19) : 0;
+    const emp = monthlyGross > 0 ? floor10(taxable * r.emp) : 0;
+    const ins = pension + health + ltc + emp;
+    const incomeTax = monthlyGross > 0 ? floor10(tableTax(taxable, family, child)) : 0;
+    const local = floor10(incomeTax * 0.1);
+    const ded = ins + incomeTax + local;
+    return {
+      monthlyGross: monthlyGross, mealUse: mealUse, taxable: taxable, basis: basis,
+      pension: pension, health: health, ltc: ltc, emp: emp, ins: ins,
+      incomeTax: incomeTax, local: local, ded: ded, net: monthlyGross - ded
+    };
+  }
+
+  if (typeof document === 'undefined') { return; }
+
+  /* ---------- 상태 ---------- */
+  const DEFAULTS = { mode: 'annual', amount: '6000', annual: '6000', meal: '200000', family: '1', child: '0', empAlt: '0' };
+  const KEYS = Object.keys(DEFAULTS);
+  function readState(key) {
+    try { const v = localStorage.getItem('sal_' + key); return v !== null ? v : DEFAULTS[key]; } catch (_) { return DEFAULTS[key]; }
+  }
+  function saveState(key, val) { try { localStorage.setItem('sal_' + key, String(val)); } catch (_) {} }
+
+  const state = {};
+  KEYS.forEach(k => { state[k] = readState(k); });
+  if (state.mode !== 'annual' && state.mode !== 'monthly') state.mode = DEFAULTS.mode;
+  if (!(Number(state.amount) >= 0)) state.amount = DEFAULTS.amount;
+  if (!(Number(state.annual) >= 0)) state.annual = DEFAULTS.annual;
+  if (state.mode === 'annual') state.annual = state.amount;
+  if (!(Number(state.family) >= 1 && Number(state.family) <= 6)) state.family = DEFAULTS.family;
+  if (!(Number(state.child) >= 0 && Number(state.child) <= 5)) state.child = DEFAULTS.child;
+  if (Number(state.child) > Number(state.family) - 1) state.child = String(Number(state.family) - 1);
+  if (Number(state.meal) !== 0 && Number(state.meal) !== 100000 && Number(state.meal) !== 200000) state.meal = DEFAULTS.meal;
+  if (state.empAlt !== '0' && state.empAlt !== '1') state.empAlt = DEFAULTS.empAlt;
+
+  const el = id => document.getElementById(id);
+  const num = v => { const n = Number(String(v).replace(/[^0-9]/g, '')); return isFinite(n) ? n : 0; };
+  const comma = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const won = n => comma(n) + '원';
+  const signWon = n => (n > 0 ? '+' : n < 0 ? '-' : '') + comma(Math.abs(n)) + '원';
+
+  const PRESETS = {
+    annual: [[3000, '3,000만'], [4000, '4,000만'], [5000, '5,000만'], [6000, '6,000만'], [7000, '7,000만'], [8000, '8,000만'], [10000, '1억']],
+    monthly: [[250, '250만'], [300, '300만'], [350, '350만'], [400, '400만'], [500, '500만'], [600, '600만'], [800, '800만']]
+  };
+  const RANGE = {
+    annual: { min: 2000, max: 30000, step: 100, aria: '연봉 슬라이더 (만원)' },
+    monthly: { min: 200, max: 2500, step: 10, aria: '월급 슬라이더 (만원)' }
+  };
+
+  function render() {
+    const mode = state.mode;
+    const amountMan = num(state.amount);
+    const meal = Number(state.meal);
+    const family = Number(state.family);
+    const child = Math.min(Number(state.child), family - 1);
+    const empAlt = state.empAlt === '1';
+
+    const annual = mode === 'annual' ? amountMan * 10000 : amountMan * 10000 * 12;
+    const r27 = calc(annual, meal, family, child, 2027, empAlt);
+    const r26 = calc(annual, meal, family, child, 2026, false);
+    const diff = r27.net - r26.net;
+
+    // 헤드라인
+    el('heroPill').textContent = (mode === 'annual' ? '연봉 ' : '월급 ') + comma(amountMan) + '만원 · ' + (meal > 0 ? '식대 월 ' + (meal / 10000) + '만원' : '식대 없음');
+    el('ddayPill').textContent = '2027년 1월 급여 기준';
+    el('heroLabel').textContent = '월 실수령액 (세전 ' + comma(r27.monthlyGross) + '원)';
+    el('heroTotal').innerHTML = (Math.round(r27.net / 1000) / 10).toFixed(1) + '<span class="unit">만원</span>';
+    el('heroGain').textContent = '공제 합계 월 ' + won(r27.ded) + ' (세전의 ' + (r27.monthlyGross > 0 ? (r27.ded / r27.monthlyGross * 100).toFixed(1) : '0.0') + '%) · 연 실수령 ' + won(r27.net * 12);
+
+    const strip = el('heroStrip');
+    if (empAlt) {
+      strip.className = 'hero-strip warn show';
+      strip.textContent = '고용보험 1.0% 개정안(실업급여 2.0%)을 반영했어요. 2026.12.27. 기준 시행령이 공포 전이라 실제 1월 급여명세서는 0.9%일 수 있어요.';
+    } else if (diff < 0) {
+      strip.className = 'hero-strip info show';
+      strip.textContent = '2027년 1월 급여부터 국민연금 5.0%(2026년 4.75%)·장기요양 건보료의 13.90%(2026년 13.14%)가 적용돼요. 같은 연봉이면 2026년보다 월 ' + comma(-diff) + '원 줄어요.';
+    } else {
+      strip.className = 'hero-strip ok show';
+      strip.textContent = '2027년 요율로 계산했어요. 이 조건에서는 2026년과 월 실수령액 차이가 없어요.';
+    }
+
+    const gross = r27.monthlyGross || 1;
+    el('segNet').style.width = Math.max(0, r27.net / gross * 100).toFixed(1) + '%';
+    el('segIns').style.width = (r27.ins / gross * 100).toFixed(1) + '%';
+    el('segTax').style.width = (r27.incomeTax / gross * 100).toFixed(1) + '%';
+    el('segLocal').style.width = (r27.local / gross * 100).toFixed(1) + '%';
+
+    el('statIns').textContent = won(r27.ins);
+    el('statTax').textContent = won(r27.incomeTax + r27.local);
+    el('statDiff').textContent = signWon(diff);
+
+    // 입력 동기화
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    el('amountLabel').textContent = mode === 'annual' ? '연봉 (세전)' : '월급 (세전)';
+    el('amountVal').innerHTML = comma(amountMan) + '<span class="unit">만원</span>';
+    const inp = el('amountInput');
+    if (document.activeElement !== inp) inp.value = comma(amountMan);
+    const rg = el('amountRange');
+    const cfg = RANGE[mode];
+    rg.min = cfg.min; rg.max = cfg.max; rg.step = cfg.step; rg.setAttribute('aria-label', cfg.aria);
+    rg.value = String(Math.max(cfg.min, Math.min(cfg.max, amountMan)));
+    el('amountPresets').innerHTML = PRESETS[mode].map(p =>
+      '<button class="preset' + (p[0] === amountMan ? ' active' : '') + '" type="button" data-amount="' + p[0] + '">' + p[1] + '</button>'
+    ).join('');
+    el('mealVal').innerHTML = comma(meal) + '<span class="unit">원</span>';
+    document.querySelectorAll('[data-meal]').forEach(b => b.classList.toggle('active', Number(b.dataset.meal) === meal));
+    document.querySelectorAll('[data-family]').forEach(b => b.classList.toggle('active', Number(b.dataset.family) === family));
+    document.querySelectorAll('[data-child]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.child) === child);
+      b.disabled = Number(b.dataset.child) > family - 1;
+      b.style.opacity = Number(b.dataset.child) > family - 1 ? '.4' : '';
+    });
+    el('familyVal').textContent = family + '명';
+    el('childCreditVal').textContent = '공제 ' + won(childCredit(child));
+    el('empSwitch').setAttribute('aria-checked', empAlt ? 'true' : 'false');
+
+    // 2026 vs 2027
+    const pair = (a, b) => a === b ? won(b) + ' (동일)' : won(a) + ' → ' + won(b);
+    el('cPension').textContent = pair(r26.pension, r27.pension);
+    el('cHealth').textContent = pair(r26.health, r27.health);
+    el('cLtc').textContent = pair(r26.ltc, r27.ltc);
+    el('cEmp').textContent = pair(r26.emp, r27.emp);
+    el('cIns').textContent = pair(r26.ins, r27.ins);
+    el('cTax').textContent = pair(r26.incomeTax + r26.local, r27.incomeTax + r27.local);
+    el('cNet').textContent = won(r26.net) + ' → ' + won(r27.net);
+    el('cDiff').textContent = signWon(diff) + ' (연 ' + signWon(diff * 12) + ')';
+
+    const penDiff = r27.pension - r26.pension;
+    const ltcDiff = r27.ltc - r26.ltc;
+    el('cNote').textContent = diff === 0
+      ? '이 조건에서는 2026년과 2027년의 월 실수령액이 같아요.'
+      : (diff < 0 ? '연봉 그대로면 2027년 월 실수령액이 ' + comma(-diff) + '원 줄어요. ' : '2027년 월 실수령액이 ' + comma(diff) + '원 늘어요. ')
+        + '국민연금 ' + signWon(penDiff) + ', 장기요양 ' + signWon(ltcDiff) + (empAlt ? ', 고용보험(개정안) ' + signWon(r27.emp - r26.emp) : '')
+        + ' 때문이에요. 건강보험료율과 소득세(간이세액표)는 2026년과 같아요.';
+
+    // 공제 내역
+    el('dGrossMonth').textContent = won(r27.monthlyGross);
+    el('dPension').textContent = won(r27.pension);
+    el('dHealth').textContent = won(r27.health);
+    el('dLtc').textContent = won(r27.ltc);
+    el('dEmp').textContent = won(r27.emp);
+    el('dIncomeTax').textContent = won(r27.incomeTax);
+    el('dLocal').textContent = won(r27.local);
+    el('dTotal').textContent = won(r27.ded);
+    el('dNet').textContent = won(r27.net);
+    el('dNetYear').textContent = won(r27.net * 12);
+    el('badgePension').textContent = '5.0%';
+    el('badgeLtc').textContent = '건보료의 13.90%';
+    el('badgeEmp').textContent = empAlt ? '1.0% (개정안)' : '0.9%';
+
+    // 과세 기준
+    el('bMeal').textContent = won(r27.mealUse);
+    el('bTaxable').textContent = won(r27.taxable);
+    el('bAnnual').textContent = won(r27.taxable * 12);
+    el('bBasis').textContent = won(r27.basis) + (r27.basis === 6590000 ? ' (상한)' : (r27.basis === 410000 ? ' (하한)' : ''));
+    el('bFamily').textContent = family + '명';
+    el('bChildCredit').textContent = won(childCredit(child));
+
+    el('formulaBox').innerHTML = '세전 ' + won(r27.monthlyGross) + ' − 공제 ' + won(r27.ded) + ' = 월 실수령 <strong>' + won(r27.net) + '</strong>'
+      + '<small>국민연금 ' + comma(r27.pension) + ' + 건강보험 ' + comma(r27.health) + ' + 장기요양 ' + comma(r27.ltc) + ' + 고용보험 ' + comma(r27.emp)
+      + ' + 소득세 ' + comma(r27.incomeTax) + ' + 지방소득세 ' + comma(r27.local) + '</small>';
+
+    document.querySelectorAll('tr[data-annual]').forEach(tr => tr.classList.toggle('current', Number(tr.dataset.annual) === annual));
+  }
+
+  // Bind
+  el('modeChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (!b) return;
+    if (state.mode === b.dataset.mode) return;
+    // 같은 세전 금액 감각을 유지하도록 단위만 바꿔요: 연봉(만원) ↔ 월급(만원)
+    state.mode = b.dataset.mode;
+    if (state.mode === 'monthly') state.amount = String(Math.max(0, Math.round(Number(state.annual) / 12)));
+    else state.amount = state.annual;
+    saveState('mode', state.mode); saveState('amount', state.amount);
+    render();
+  });
+  el('amountPresets').addEventListener('click', e => {
+    const b = e.target.closest('[data-amount]');
+    if (!b) return;
+    state.amount = b.dataset.amount; saveState('amount', state.amount);
+    state.annual = state.mode === 'annual' ? state.amount : String(num(state.amount) * 12); saveState('annual', state.annual);
+    render();
+  });
+  el('amountInput').addEventListener('input', () => {
+    state.amount = String(num(el('amountInput').value));
+    saveState('amount', state.amount);
+    state.annual = state.mode === 'annual' ? state.amount : String(num(state.amount) * 12); saveState('annual', state.annual);
+    const pos = el('amountInput').selectionStart === el('amountInput').value.length;
+    render();
+    if (pos) { try { el('amountInput').setSelectionRange(el('amountInput').value.length, el('amountInput').value.length); } catch (_) {} }
+  });
+  el('amountInput').addEventListener('blur', () => { el('amountInput').value = comma(num(state.amount)); });
+  el('amountRange').addEventListener('input', e => {
+    state.amount = String(Number(e.target.value)); saveState('amount', state.amount);
+    state.annual = state.mode === 'annual' ? state.amount : String(num(state.amount) * 12); saveState('annual', state.annual);
+    render();
+  });
+  el('mealChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-meal]');
+    if (!b) return;
+    state.meal = b.dataset.meal; saveState('meal', state.meal); render();
+  });
+  el('familyChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-family]');
+    if (!b) return;
+    state.family = b.dataset.family;
+    if (Number(state.child) > Number(state.family) - 1) state.child = String(Number(state.family) - 1);
+    saveState('family', state.family); saveState('child', state.child); render();
+  });
+  el('childChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-child]');
+    if (!b || b.disabled) return;
+    if (Number(b.dataset.child) > Number(state.family) - 1) return;
+    state.child = b.dataset.child; saveState('child', state.child); render();
+  });
+  el('empSwitch').addEventListener('click', () => {
+    state.empAlt = state.empAlt === '1' ? '0' : '1'; saveState('empAlt', state.empAlt); render();
+  });
+  document.querySelectorAll('tr[data-annual]').forEach(tr => tr.addEventListener('click', () => {
+    state.mode = 'annual';
+    state.amount = String(Number(tr.dataset.annual) / 10000);
+    state.annual = state.amount;
+    saveState('mode', state.mode); saveState('amount', state.amount); saveState('annual', state.annual);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+  el('resetBtn').addEventListener('click', () => {
+    KEYS.forEach(k => { state[k] = DEFAULTS[k]; saveState(k, DEFAULTS[k]); });
+    render();
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
