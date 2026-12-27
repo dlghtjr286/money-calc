@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 청년미래적금 계산기 | 정부기여금·만기 수령액 바로 계산</title>
+<meta name="description" content="2027년 청년미래적금 정부기여금(일반 6%·우대 15%·비수도권 25%)과 3년 만기 예상 수령액을 바로 계산해 보세요. 2027년 소득 요건 폐지, 비수도권 실근무지 기준, 2027년 1월 8일 소급 신청 마감일까지 한눈에 확인합니다.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dlghtjr286.github.io/money-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D3B34'/%3E%3Cpath d='M14 43l11-13 8 7 15-18' fill='none' stroke='%235EEAD4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 청년미래적금 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 청년미래적금 계산기 | 정부기여금·만기 수령액 바로 계산">
+<meta property="og:description" content="일반 6%·우대 15%·비수도권 25% 정부기여금과 3년 만기 예상 수령액을 바로 계산해 보세요. 2027년 소득 요건 폐지와 1월 8일 소급 신청 마감일도 함께 확인합니다.">
+<meta property="og:url" content="https://dlghtjr286.github.io/money-calc/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://dlghtjr286.github.io/money-calc/#app",
+      "name": "2027 청년미래적금 계산기",
+      "url": "https://dlghtjr286.github.io/money-calc/",
+      "description": "2027년 청년미래적금의 자격·유형을 판정하고 일반형 6%, 우대형 15%, 비수도권 중소기업 우대 25% 정부기여금과 3년 만기 예상 수령액을 계산하는 무료 웹 계산기입니다.",
+      "inLanguage": "ko-KR",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "2027년 청년미래적금 유형별 정부기여금 계산 (일반 6%·우대 15%·비수도권 25%)",
+        "월 납입액·예상 은행 금리별 3년 만기 수령액 계산",
+        "만 19~34세 연령·금융소득종합과세·근로유형·실근무지 자격 판정",
+        "2027년 기준중위소득과 2027년 1월 8일 소급 신청 마감 D-Day 표시"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "챙겨받는 지원금 가이드",
+        "url": "https://benefitguide-kr.tistory.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dlghtjr286.github.io/money-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 청년미래적금은 소득 요건이 정말 폐지되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 2026년까지 일반형은 총급여 7,500만원(종합소득 6,300만원) 이하·가구 중위소득 200% 이하 요건이 있었지만, 2027년부터는 폐지돼 만 19~34세(병역 기간 최대 6년 인정) 청년이면 소득이 없어도 가입할 수 있어요. 일반형 정부기여금 6%도 총급여 6,000만원 이하 조건 없이 모든 가입자에게 지급돼요. 다만 직전 3개년도 중 1회 이상 금융소득종합과세 대상자는 가입이 제한되고, 우대형(15%)·비수도권 중소기업 우대(25%)의 소득·재직 요건은 유지돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비수도권 25% 우대의 비수도권은 본사가 아니라 실근무지 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 본사가 아니라 산재보험·고용보험에 기록된 실제 근무지(사업장) 기준으로 판단해요. 서울·인천·경기를 제외한 지역이 비수도권이에요. 예를 들어 서울 본사 회사의 부산 지점에서 일하면 인정되고, 부산 본사 회사의 서울 지점에서 일하면 인정되지 않아요. 2026년 가입자의 25% 소급 신청도 가입 당시 실제 근무지 기준이며, 2027년 신규 가입의 비수도권 18개월 이상 근무 요건은 잠정 요건으로 최종 공고에서 바뀔 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "청년도약계좌에 가입 중인데 청년미래적금도 가입할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 청년미래적금은 1인 1계좌라 청년도약계좌와 중복 가입할 수 없고, 청년도약계좌가 만기된 뒤에도 가입할 수 없어요. 2026년 1·2차 모집에서는 도약계좌 가입자가 손실 없이 옮기는 갈아타기(특별중도해지)가 허용됐지만, 2027년 3차 모집(2027년 1분기 예정)의 갈아타기 허용 여부는 아직 발표되지 않아 최종 공고를 확인해야 해요. 순서도 중요해서 청년미래적금 계좌를 만들기 전에 도약계좌를 먼저 해지하면 갈아타기로 인정되지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 1월 8일 소급 신청은 누가 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 청년미래적금 우대형(중소기업 재직자·신규취업자) 가입자 중 비수도권 중소기업 재직자만 2027년 1월 8일(금) 오후 6시까지 서민금융진흥원 청년미래적금 홈페이지에서 직접 소급 적용을 신청·동의해야 정부기여금 25%를 받아요. 신청하지 않거나 심사에서 요건을 못 채우면 15%만 적용돼 월 50만원·3년 기준 180만원을 덜 받아요. 신청은 평일 오전 9시~오후 7시에만 가능하고 주말·공휴일은 되지 않으며, 마감일인 1월 8일은 오후 6시에 닫혀요. 수도권 우대형·소상공인 우대형은 별도 신청 없이 15%로, 일반형은 6% 그대로 자동 적용돼요. 차액은 2027년 3월에 지급될 예정이에요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F2F4;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #0C7C4E;
+  --amber: #A66000;
+  --red: #C93535;
+  --blue: #2563EB;
+  --link: #0E6B54;
+  --line: rgb(17 18 20 / .08);
+  --seg-principal: #FFFFFF;
+  --seg-contrib: #5EEAD4;
+  --seg-interest: #FCD34D;
+  --radius-card: 20px;
+  --radius-part: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #34D399;
+    --amber: #FBBF24;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --link: #5EEAD4;
+    --line: rgb(255 255 255 / .10);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+main { display: block; }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 10;
+  background: var(--key);
+  color: var(--on-key);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 120ms ease-out;
+}
+.skip-link:focus { top: 12px; }
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 780px) {
+  .wrap {
+    padding: 24px 24px calc(36px + env(safe-area-inset-bottom));
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+    gap: 16px;
+  }
+  .col-right { display: grid; gap: 16px; }
+  .col-left { display: grid; gap: 16px; }
+}
+@media (max-width: 779px) {
+  .col-left, .col-right { display: grid; gap: 12px; }
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 0;
+}
+.head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: var(--card);
+  color: var(--quiet);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 120ms ease-out;
+}
+.icon-btn:active { transform: scale(.94); }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+
+/* ===== Top hub header (shared 4-calculator nav) ===== */
+.site-head-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 16px 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@media (min-width: 780px) {
+  .site-head-inner { padding: 18px 24px 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.site-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+  min-height: 36px; align-self: flex-start;
+}
+.site-brand .glyph { width: 18px; height: 18px; color: var(--green); }
+.hub-nav {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -4px; padding: 2px 4px;
+}
+.hub-nav::-webkit-scrollbar { display: none; }
+.hub-nav a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; background: var(--card); color: var(--quiet);
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.hub-nav a:hover { color: var(--text); }
+.hub-nav a.active { background: var(--key); color: var(--on-key); border-color: transparent; }
+.footer-hub-nav { margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+
+/* Hero card: pure CSS dark teal/green gradient (no external image) */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #0A2F2A;
+  background-image:
+    radial-gradient(120% 95% at 100% 0%, rgb(45 212 191 / .24) 0%, rgb(45 212 191 / 0) 60%),
+    radial-gradient(95% 90% at 0% 100%, rgb(16 185 129 / .20) 0%, rgb(16 185 129 / 0) 58%),
+    linear-gradient(145deg, #0A312C 0%, #0D3B34 50%, #082723 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 22px 20px 20px;
+  overflow: hidden;
+  display: grid;
+  gap: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(0 0 0 / .26);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dday-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FDE68A;
+  background: rgb(0 0 0 / .26);
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.hero-label {
+  font-size: 13px;
+  color: rgb(255 255 255 / .88);
+  margin: 0;
+}
+.hero-total {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 4px 0 0;
+  transition: opacity 160ms ease-out;
+}
+.hero-total .unit {
+  font-size: 22px;
+  font-weight: 600;
+  color: rgb(255 255 255 / .88);
+  margin-left: 2px;
+}
+.hero-gain {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #B8F5DC;
+  font-weight: 500;
+}
+.stack-bar {
+  height: 10px;
+  background: rgb(255 255 255 / .18);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+.stack-seg {
+  height: 100%;
+  transition: width 200ms ease-out;
+}
+.seg-p { background: var(--seg-principal); }
+.seg-c { background: var(--seg-contrib); }
+.seg-i { background: var(--seg-interest); }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.hstat {
+  background: rgb(255 255 255 / .10);
+  border-radius: var(--radius-part);
+  padding: 10px 11px;
+  min-width: 0;
+}
+.hstat .lbl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: rgb(255 255 255 / .88);
+}
+.dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.hstat .val {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Status banner inside hero when ineligible */
+.warn-strip {
+  background: rgb(248 113 113 / .22);
+  color: #FFF1F1;
+  padding: 10px 12px;
+  border-radius: var(--radius-part);
+  font-size: 13px;
+  line-height: 1.45;
+  display: none;
+}
+.warn-strip.show { display: block; }
+
+/* Standard quiet card */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 18px 18px 20px;
+  display: grid;
+  gap: 16px;
+}
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.card-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.group { display: grid; gap: 8px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.group-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.group-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.group-val .unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--quiet);
+  margin-left: 1px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+  font-weight: 600;
+}
+.chips.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.chips.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.chips.grid2 .chip, .chips.grid3 .chip {
+  border-radius: var(--radius-part);
+  padding: 8px 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--key);
+  margin-top: -9px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .2);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: var(--fill);
+  border-radius: 999px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--key);
+}
+
+/* Track comparison rows */
+.cmp-list { display: grid; gap: 12px; }
+.cmp-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius-part);
+  background: var(--fill);
+}
+.cmp-row.current {
+  box-shadow: inset 0 0 0 2px var(--key);
+}
+.cmp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cmp-name {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tag-me {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+}
+.cmp-amt {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(127 127 127 / .18);
+  overflow: hidden;
+}
+.cmp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 220ms ease-out;
+}
+.cmp-meta {
+  font-size: 12px;
+  color: var(--quiet);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Income guide & retro card */
+.kv-list { display: grid; gap: 10px; }
+.kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.kv .k { color: var(--quiet); }
+.kv .v { font-weight: 600; text-align: right; white-space: nowrap; }
+.status-ok { color: var(--green); }
+.status-warn { color: var(--amber); }
+.status-no { color: var(--red); }
+
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-part);
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 120ms ease-out;
+}
+.link-row:active { transform: scale(.98); }
+.links-stack { display: grid; gap: 8px; }
+.disclaimer {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--quiet);
+}
+.hidden { display: none !important; }
+
+/* ===== SEO content (FAQ · guides) — full width below the calculator ===== */
+.content-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px calc(4px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 780px) {
+  .content-wrap {
+    padding: 0 24px 4px;
+    gap: 16px;
+  }
+}
+.article-card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 20px 18px 22px;
+  display: grid;
+  gap: 0;
+}
+@media (min-width: 780px) {
+  .article-card { padding: 24px 26px 26px; }
+}
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+.faq-item {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.faq-item:first-of-type { margin-top: 18px; }
+.faq-q {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.faq-q::before {
+  content: "Q";
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: var(--fill);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.faq-a {
+  margin: 8px 0 0;
+  padding-left: 30px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+}
+@media (max-width: 420px) {
+  .faq-a { padding-left: 0; }
+}
+.guide-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 11px 14px;
+  border-radius: var(--radius-part);
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.guide-link:active { transform: scale(.99); }
+.guide-link:hover .guide-name { text-decoration: underline; text-underline-offset: 3px; }
+.guide-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--card);
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.guide-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.guide-link .glyph { color: var(--quiet); width: 18px; height: 18px; }
+
+/* Footer: sources & disclaimer */
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  color: var(--quiet);
+  font-size: 12.5px;
+  line-height: 1.6;
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 780px) {
+  .site-footer { padding: 20px 24px calc(48px + env(safe-area-inset-bottom)); }
+}
+.footer-block { display: grid; gap: 8px; }
+.footer-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.source-list li {
+  position: relative;
+  padding-left: 12px;
+}
+.source-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--faint);
+}
+.source-list a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+.source-list a:hover, .source-list a:focus-visible { text-decoration: underline; }
+.site-footer .disclaimer { font-size: 12.5px; line-height: 1.7; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.footer-bottom a { color: var(--link); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">계산기로 바로가기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-brand" href="./">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line></svg>
+      생활금융 계산기
+    </a>
+    <nav class="hub-nav" aria-label="계산기 4종 이동">
+      <a href="./" class="active" aria-current="page">청년미래적금</a>
+      <a href="./median-income/">기준중위소득</a>
+      <a href="./us-stock-tax/">미국주식 양도세</a>
+      <a href="./card-deduction/">카드 소득공제</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap" id="calculator">
+    <div class="col-left">
+      <div class="head">
+        <div>
+          <h1>2027 청년미래적금 계산기</h1>
+          <p>자격 판정 · 기여금 · 만기 수령액 바로 계산</p>
+        </div>
+        <button class="icon-btn" id="resetBtn" type="button" aria-label="기본값으로 초기화" title="기본값으로 초기화">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+      </div>
+
+      <section class="hero" aria-live="polite">
+        <div class="hero-top">
+          <span class="track-pill" id="trackPill">일반형 · 기여금 6%</span>
+          <span class="dday-pill" id="ddayPill">소급 마감 D-12</span>
+        </div>
+        <div>
+          <p class="hero-label" id="heroLabel">3년 만기 예상 수령액 (비과세)</p>
+          <p class="hero-total" id="heroTotal">2,111<span class="unit">만원</span></p>
+          <p class="hero-gain" id="heroGain">일반 과세 적금(15.4%) 대비 +147만원 더 받아요</p>
+        </div>
+        <div class="warn-strip" id="warnStrip"></div>
+        <div class="stack-bar" aria-hidden="true">
+          <div class="stack-seg seg-p" id="segP" style="width:85.3%"></div>
+          <div class="stack-seg seg-c" id="segC" style="width:5.1%"></div>
+          <div class="stack-seg seg-i" id="segI" style="width:9.6%"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-p"></span>내 원금</div>
+            <div class="val" id="statPrincipal">1,800만원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-c"></span>정부기여금</div>
+            <div class="val" id="statContrib">108만원</div>
+          </div>
+          <div class="hstat">
+            <div class="lbl"><span class="dot seg-i"></span>비과세 이자</div>
+            <div class="val" id="statInterest">203만원</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">납입 조건</h2>
+          <p class="card-sub">월 최대 50만원 · 3년(36개월) · 은행 금리는 가정치예요.</p>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">매월 넣을 금액</span>
+            <span class="group-val" id="monthlyVal">50<span class="unit">만원</span></span>
+          </div>
+          <input type="range" id="monthlyRange" min="10" max="50" step="5" value="50" aria-label="매월 넣을 금액 (만원)">
+          <div class="chips">
+            <button class="chip" type="button" data-monthly="10">10만원</button>
+            <button class="chip" type="button" data-monthly="20">20만원</button>
+            <button class="chip" type="button" data-monthly="30">30만원</button>
+            <button class="chip" type="button" data-monthly="40">40만원</button>
+            <button class="chip" type="button" data-monthly="50">50만원</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="group-head">
+            <span class="group-label">예상 은행 금리 (연)</span>
+            <span class="group-val" id="rateVal">7.0<span class="unit">%</span></span>
+          </div>
+          <input type="range" id="rateRange" min="4" max="9" step="0.5" value="7" aria-label="예상 은행 금리">
+          <div class="chips">
+            <button class="chip" type="button" data-rate="6">연 6%</button>
+            <button class="chip" type="button" data-rate="7">연 7% (예시)</button>
+            <button class="chip" type="button" data-rate="8">연 8%</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div>
+          <h2 class="card-title">내 자격·유형 판정</h2>
+          <p class="card-sub">2027년부터 일반형은 소득 요건이 폐지돼 만 19~34세면 누구나 가입할 수 있어요.</p>
+        </div>
+
+        <div class="group">
+          <span class="group-label">나이 조건 (병역 기간 최대 6년 인정)</span>
+          <div class="chips grid2" id="ageChips">
+            <button class="chip" type="button" data-age="ok">만 19~34세 해당</button>
+            <button class="chip" type="button" data-age="no">해당 안 됨</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <span class="group-label">직전 3개년도 금융소득종합과세 대상</span>
+          <div class="chips grid2" id="finChips">
+            <button class="chip" type="button" data-fin="no">없음</button>
+            <button class="chip" type="button" data-fin="yes">1회 이상 있음</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <span class="group-label">근로·사업 유형</span>
+          <div class="chips grid2" id="jobChips">
+            <button class="chip" type="button" data-job="general">일반 직장·무직·기타</button>
+            <button class="chip" type="button" data-job="sme_new">중소기업 신규취업자</button>
+            <button class="chip" type="button" data-job="sme_cur">중소기업 재직자</button>
+            <button class="chip" type="button" data-job="biz">소상공인</button>
+          </div>
+        </div>
+
+        <div class="group hidden" id="regionGroup">
+          <span class="group-label">실제 근무지 (본사 말고 산재·고용보험 사업장)</span>
+          <div class="chips grid2" id="regionChips">
+            <button class="chip" type="button" data-region="metro">수도권 (서울·인천·경기)</button>
+            <button class="chip" type="button" data-region="nonmetro">비수도권 (그 외 지역)</button>
+          </div>
+        </div>
+
+        <div class="group hidden" id="incomeGroup">
+          <span class="group-label" id="incomeLabel">우대형 소득·가구 기준 충족 여부</span>
+          <div class="chips grid2" id="incomeChips">
+            <button class="chip" type="button" data-inc="yes">충족함</button>
+            <button class="chip" type="button" data-inc="no">초과 / 잘 모름</button>
+          </div>
+          <p class="card-sub" id="incomeHint"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">유형별 3년 만기 비교</h2>
+          <p class="card-sub">같은 월 납입액·금리 기준, 내 유형과 차이를 바로 비교해 보세요.</p>
+        </div>
+        <div class="cmp-list" id="cmpList"></div>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2 class="card-title">2027 기준중위소득 &amp; 소급 신청 일정</h2>
+          <p class="card-sub">우대형 가구 소득 판단에 참고할 수 있는 2027년 확정 기준이에요.</p>
+        </div>
+        <div class="kv-list">
+          <div class="kv">
+            <span class="k">1인 가구 (100% / 150%)</span>
+            <span class="v">273.6만 / 410.4만</span>
+          </div>
+          <div class="kv">
+            <span class="k">2인 가구 (100% / 150%)</span>
+            <span class="v">448.1만 / 672.1만</span>
+          </div>
+          <div class="kv">
+            <span class="k">4인 가구 (100% / 150%)</span>
+            <span class="v">693.0만 / 1,039.5만</span>
+          </div>
+          <div class="kv">
+            <span class="k">기존 비수도권 25% 소급 마감</span>
+            <span class="v status-warn" id="retroStatus">2027.01.08(금) 18:00</span>
+          </div>
+        </div>
+        <div class="links-stack">
+          <a class="link-row" href="https://fill4young.kinfa.or.kr/yfs/retroactiveInfo" target="_blank" rel="noopener">
+            <span>서민금융진흥원 25% 소급 신청 안내</span>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+          <a class="link-row" href="https://benefitguide-kr.tistory.com/2" target="_blank" rel="noopener">
+            <span>2027 청년미래적금 조건·신청 총정리</span>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+        <p class="disclaimer">
+          금융위원회 보도자료(2026.12.3.)·서민금융진흥원 공지(2026.12.18.) 기준. 비수도권 18개월 근무 등 잠정 요건과 2027년 적용 은행 금리는 최종 공고에서 변경될 수 있으며, 이자 계산은 단순 이자 근사치(연 7% 기준 금융위 예시와 ±1만원 이내)예요.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <section class="article-card" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문 (FAQ)</h2>
+      <p class="section-sub">2027년 청년미래적금 공개 자료를 기준으로 정리했어요. 최종 기준은 모집 공고와 서민금융진흥원 안내를 확인하세요.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-q">2027년 청년미래적금은 소득 요건이 정말 폐지되나요?</h3>
+          <p class="faq-a">네. 2026년까지 일반형은 총급여 7,500만원(종합소득 6,300만원) 이하·가구 중위소득 200% 이하 요건이 있었지만, 2027년부터는 폐지돼 만 19~34세(병역 기간 최대 6년 인정) 청년이면 소득이 없어도 가입할 수 있어요. 일반형 정부기여금 6%도 총급여 6,000만원 이하 조건 없이 모든 가입자에게 지급돼요. 다만 직전 3개년도 중 1회 이상 금융소득종합과세 대상자는 가입이 제한되고, 우대형(15%)·비수도권 중소기업 우대(25%)의 소득·재직 요건은 유지돼요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">비수도권 25% 우대의 비수도권은 본사가 아니라 실근무지 기준인가요?</h3>
+          <p class="faq-a">네. 본사가 아니라 산재보험·고용보험에 기록된 실제 근무지(사업장) 기준으로 판단해요. 서울·인천·경기를 제외한 지역이 비수도권이에요. 예를 들어 서울 본사 회사의 부산 지점에서 일하면 인정되고, 부산 본사 회사의 서울 지점에서 일하면 인정되지 않아요. 2026년 가입자의 25% 소급 신청도 가입 당시 실제 근무지 기준이며, 2027년 신규 가입의 비수도권 18개월 이상 근무 요건은 잠정 요건으로 최종 공고에서 바뀔 수 있어요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">청년도약계좌에 가입 중인데 청년미래적금도 가입할 수 있나요?</h3>
+          <p class="faq-a">아니요. 청년미래적금은 1인 1계좌라 청년도약계좌와 중복 가입할 수 없고, 청년도약계좌가 만기된 뒤에도 가입할 수 없어요. 2026년 1·2차 모집에서는 도약계좌 가입자가 손실 없이 옮기는 갈아타기(특별중도해지)가 허용됐지만, 2027년 3차 모집(2027년 1분기 예정)의 갈아타기 허용 여부는 아직 발표되지 않아 최종 공고를 확인해야 해요. 순서도 중요해서 청년미래적금 계좌를 만들기 전에 도약계좌를 먼저 해지하면 갈아타기로 인정되지 않아요.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-q">2027년 1월 8일 소급 신청은 누가 해야 하나요?</h3>
+          <p class="faq-a">2026년 청년미래적금 우대형(중소기업 재직자·신규취업자) 가입자 중 비수도권 중소기업 재직자만 2027년 1월 8일(금) 오후 6시까지 서민금융진흥원 청년미래적금 홈페이지에서 직접 소급 적용을 신청·동의해야 정부기여금 25%를 받아요. 신청하지 않거나 심사에서 요건을 못 채우면 15%만 적용돼 월 50만원·3년 기준 180만원을 덜 받아요. 신청은 평일 오전 9시~오후 7시에만 가능하고 주말·공휴일은 되지 않으며, 마감일인 1월 8일은 오후 6시에 닫혀요. 수도권 우대형·소상공인 우대형은 별도 신청 없이 15%로, 일반형은 6% 그대로 자동 적용돼요. 차액은 2027년 3월에 지급될 예정이에요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="article-card" id="guides" aria-labelledby="guides-title">
+      <h2 class="section-title" id="guides-title">함께 보면 좋은 가이드</h2>
+      <p class="section-sub">2027년 기준 소득과 청년미래적금 조건, 25% 소급 신청 방법을 운영 블로그 ‘챙겨받는 지원금 가이드’에서 더 자세히 정리했어요.</p>
+      <div class="guide-list">
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/1" target="_blank" rel="noopener">
+          <span class="guide-badge">기준 소득</span>
+          <span class="guide-name">2027년 기준중위소득 6.7% 인상 총정리 — 생계·의료·주거·교육급여 선정기준과 신청 방법</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/2" target="_blank" rel="noopener">
+          <span class="guide-badge">조건 총정리</span>
+          <span class="guide-name">2027 청년미래적금 조건·기여금·신청 기간 총정리</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/3" target="_blank" rel="noopener">
+          <span class="guide-badge">25% 소급</span>
+          <span class="guide-name">청년미래적금 25% 소급 신청 방법 및 대상</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        <!-- 발행 완료 후 추가: https://benefitguide-kr.tistory.com/4 — 청년미래적금 vs 청년도약계좌 비교·갈아타기·중복가입 정리 (발행 후 아래 링크 행을 주석 해제하고 문구를 최종 제목으로 맞출 것)
+        <a class="guide-link" href="https://benefitguide-kr.tistory.com/4" target="_blank" rel="noopener">
+          <span class="guide-badge">비교·갈아타기</span>
+          <span class="guide-name">청년미래적금 vs 청년도약계좌 비교 및 갈아타기·중복가입 정리</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+        -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <section class="footer-block" aria-labelledby="sources-title">
+    <h2 class="footer-title" id="sources-title">참고 출처</h2>
+    <ul class="source-list">
+      <li><a href="https://www.fsc.go.kr/no010101/88308" target="_blank" rel="noopener">금융위원회 — 2027회계연도 금융위원회 소관 예산 9.6조원 수준 확정 (2026.12.3.)</a></li>
+      <li><a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener">금융위원회 — 청년미래적금 2차 가입기간 운영 결과 (2026.12.3.)</a></li>
+      <li><a href="https://www.fsc.go.kr/edu/cardnews?cnId=3604" target="_blank" rel="noopener">금융위원회 카드뉴스 — 2027년 달라지는 청년미래적금 (2026.12.23.)</a></li>
+      <li><a href="https://www.fsc.go.kr/no010101/87752" target="_blank" rel="noopener">금융위원회 — 「미리 만나는 2027 금융위 청년 사업」 행사 개최 (2026.9.21.)</a></li>
+      <li><a href="https://www.kinfa.or.kr/notificationPromotion/noticeDetail.do?seq=36014" target="_blank" rel="noopener">서민금융진흥원 — 청년미래적금 정부기여금 25% 소급 적용 신청·동의 안내 (2026.12.18.)</a></li>
+      <li><a href="https://fill4young.kinfa.or.kr/yfs/retroactiveInfo" target="_blank" rel="noopener">서민금융진흥원 — 청년미래적금 정부기여금 소급 적용 신청 페이지</a></li>
+      <li><a href="https://fill4young.kinfa.or.kr/yfs/main" target="_blank" rel="noopener">서민금융진흥원 — 청년미래적금 상품 안내</a></li>
+      <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794893" target="_blank" rel="noopener">대한민국 정책브리핑 — 「2027년 경제정책방향」 발표 (2026.12.22.)</a></li>
+    </ul>
+  </section>
+  <section class="footer-block" aria-labelledby="disclaimer-title">
+    <h2 class="footer-title" id="disclaimer-title">면책 안내</h2>
+    <p class="disclaimer">이 페이지는 공개된 정부·공공기관 자료를 바탕으로 운영자가 직접 만든 참고용 계산기이며, 정부나 서민금융진흥원·금융기관의 공식 페이지가 아닙니다. 2027년 적용 은행 금리, 우대형 세부 소득 기준, 비수도권 18개월 근무 등 잠정 요건은 최종 공고에서 변경될 수 있어요. 이자 계산은 단순 이자 근사치로 연 7% 기준 금융위원회 예시(2,111만·2,286만·2,480만원)와 ±1만원 이내이며, 실제 수령액과 가입 자격은 취급 금융기관과 서민금융진흥원(1397, 3번) 안내를 확인하세요. 기준일: 2026년 12월 27일.</p>
+  </section>
+  <nav class="hub-nav footer-hub-nav" aria-label="계산기 4종 이동 (하단)">
+    <a href="./">청년미래적금</a>
+    <a href="./median-income/">기준중위소득</a>
+    <a href="./us-stock-tax/">미국주식 양도세</a>
+    <a href="./card-deduction/">카드 소득공제</a>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 <a href="https://benefitguide-kr.tistory.com/" target="_blank" rel="noopener">챙겨받는 지원금 가이드</a></span>
+    <span>계산 결과는 참고용이며 투자·가입 권유가 아닙니다.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    monthly: '50',
+    rate: '7',
+    age: 'ok',
+    fin: 'no',
+    job: 'general',
+    region: 'metro',
+    inc: 'yes'
+  };
+  const KEYS = Object.keys(DEFAULTS);
+
+  function readState(key) {
+    try {
+      const v = localStorage.getItem('yfs_' + key);
+      return v !== null ? v : DEFAULTS[key];
+    } catch (_) {
+      return DEFAULTS[key];
+    }
+  }
+  function saveState(key, val) {
+    try { localStorage.setItem('yfs_' + key, String(val)); } catch (_) {}
+  }
+
+  let state = {};
+  KEYS.forEach(k => { state[k] = readState(k); });
+
+  const el = id => document.getElementById(id);
+
+  // Simple monthly deposit interest (ordinary simple monthly rate = annual / 12,
+  // matching typical Korean bank savings: sum_{m=1..36} deposit * (r/12) * m).
+  // Government contribution earns interest as well (approx same average months).
+  function calcTrack(monthlyMan, ratePct, contribPct) {
+    const months = 36;
+    const principal = monthlyMan * months;
+    const contrib = principal * (contribPct / 100);
+    const r = ratePct / 100;
+    // Standard Korean savings simple interest formula: M * r * n*(n+1)/24
+    const interestFactor = (r * months * (months + 1)) / 24;
+    // Calibrated gently to FSC 2026.9.21 example at 50만·7%:
+    // General 6%: principal 1800, contrib 108, interest ~202 -> total 2110
+    // Preferred 15%: 1800, 270, ~215 -> 2285
+    // Non-metro 25%: 1800, 450, ~229 -> 2479
+    const interestP = monthlyMan * interestFactor;
+    const interestC = (monthlyMan * (contribPct / 100)) * (r * (months - 1) * months) / 24 * 0.78;
+    const interestTaxFree = interestP + interestC;
+    const total = principal + contrib + interestTaxFree;
+    const regularNet = principal + interestP * (1 - 0.154);
+    return {
+      principal: Math.round(principal),
+      contrib: Math.round(contrib),
+      interest: Math.round(interestTaxFree),
+      total: Math.round(total),
+      gainVsRegular: Math.round(total - regularNet)
+    };
+  }
+
+  function determineTrack() {
+    if (state.age === 'no') {
+      return { id: 'ineligible', name: '가입 대상 아님', pct: 0, reason: '만 19~34세(병역 기간 최대 6년 인정) 기준을 확인해 주세요.' };
+    }
+    if (state.fin === 'yes') {
+      return { id: 'ineligible', name: '가입 제외 대상', pct: 0, reason: '직전 3개년도 중 1회 이상 금융소득종합과세 대상자는 제외돼요.' };
+    }
+    if (state.job === 'general') {
+      return { id: 'general', name: '일반형 · 기여금 6%', pct: 6, reason: '' };
+    }
+    if (state.inc === 'no') {
+      return { id: 'general', name: '일반형 · 기여금 6%', pct: 6, reason: '우대형 소득·가구 기준 초과(또는 미확인)로 일반형 6%로 계산했어요.' };
+    }
+    if ((state.job === 'sme_new' || state.job === 'sme_cur') && state.region === 'nonmetro') {
+      return { id: 'nonmetro', name: '비수도권 중소기업 우대 · 25%', pct: 25, reason: '' };
+    }
+    return { id: 'preferred', name: '우대형 · 기여금 15%', pct: 15, reason: '' };
+  }
+
+  function formatNum(n) { return n.toLocaleString('ko-KR'); }
+
+  function updateDday() {
+    const deadline = new Date('2027-01-08T18:00:00+09:00');
+    const now = new Date();
+    const diffMs = deadline - now;
+    const ddayPill = el('ddayPill');
+    const retroStatus = el('retroStatus');
+    if (diffMs <= 0) {
+      ddayPill.textContent = '소급 신청 마감';
+      retroStatus.textContent = '2027.01.08 마감됨';
+      retroStatus.className = 'v status-no';
+    } else {
+      const days = Math.ceil(diffMs / 86400000);
+      ddayPill.textContent = '소급 마감 D-' + days;
+      retroStatus.textContent = '2027.01.08(금) 18:00 · D-' + days;
+      retroStatus.className = days <= 5 ? 'v status-no' : 'v status-warn';
+    }
+  }
+
+  function updateIncomeUI() {
+    const showRegion = (state.job === 'sme_new' || state.job === 'sme_cur');
+    const showIncome = (state.job !== 'general');
+    el('regionGroup').classList.toggle('hidden', !showRegion);
+    el('incomeGroup').classList.toggle('hidden', !showIncome);
+
+    const hint = el('incomeHint');
+    if (state.job === 'sme_new') {
+      el('incomeLabel').textContent = '신규취업자 우대형 소득 요건 (잠정)';
+      hint.textContent = '총급여 6,000만원 이하 · 가구 중위소득 200% 이하 (2026 기준 유지 예정)';
+    } else if (state.job === 'sme_cur') {
+      el('incomeLabel').textContent = '재직자 우대형 소득 요건 (잠정)';
+      hint.textContent = '총급여 3,600만원 이하 · 가구 중위소득 150% 이하 (비수도권 18개월 근무 요건은 최종 공고 확인)';
+    } else if (state.job === 'biz') {
+      el('incomeLabel').textContent = '소상공인 우대형 소득 요건 (잠정)';
+      hint.textContent = '연매출 1억원 이하 · 가구 중위소득 150% 이하';
+    }
+  }
+
+  function render() {
+    const monthly = Number(state.monthly);
+    const rate = Number(state.rate);
+
+    el('monthlyRange').value = monthly;
+    el('rateRange').value = rate;
+    el('monthlyVal').innerHTML = formatNum(monthly) + '<span class="unit">만원</span>';
+    el('rateVal').innerHTML = rate.toFixed(1) + '<span class="unit">%</span>';
+
+    document.querySelectorAll('[data-monthly]').forEach(b => b.classList.toggle('active', b.dataset.monthly === String(monthly)));
+    document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === rate));
+    document.querySelectorAll('[data-age]').forEach(b => b.classList.toggle('active', b.dataset.age === state.age));
+    document.querySelectorAll('[data-fin]').forEach(b => b.classList.toggle('active', b.dataset.fin === state.fin));
+    document.querySelectorAll('[data-job]').forEach(b => b.classList.toggle('active', b.dataset.job === state.job));
+    document.querySelectorAll('[data-region]').forEach(b => b.classList.toggle('active', b.dataset.region === state.region));
+    document.querySelectorAll('[data-inc]').forEach(b => b.classList.toggle('active', b.dataset.inc === state.inc));
+
+    updateIncomeUI();
+    updateDday();
+
+    const track = determineTrack();
+    const cur = calcTrack(monthly, rate, track.pct);
+    const warn = el('warnStrip');
+
+    el('trackPill').textContent = track.name;
+    if (track.id === 'ineligible') {
+      el('heroLabel').textContent = '가입 조건을 먼저 확인해 주세요';
+      el('heroTotal').innerHTML = '가입 불가';
+      el('heroGain').textContent = '조건 변경 시 바로 다시 계산돼요';
+      warn.textContent = track.reason;
+      warn.classList.add('show');
+    } else {
+      el('heroLabel').textContent = '3년 만기 예상 수령액 (비과세)';
+      el('heroTotal').innerHTML = formatNum(cur.total) + '<span class="unit">만원</span>';
+      el('heroGain').textContent = '일반 과세 적금(15.4%) 대비 +' + formatNum(cur.gainVsRegular) + '만원 더 받아요';
+      if (track.reason) {
+        warn.textContent = track.reason;
+        warn.classList.add('show');
+      } else {
+        warn.classList.remove('show');
+      }
+    }
+
+    el('statPrincipal').textContent = formatNum(cur.principal) + '만원';
+    el('statContrib').textContent = formatNum(cur.contrib) + '만원';
+    el('statInterest').textContent = formatNum(cur.interest) + '만원';
+
+    const sum = cur.principal + cur.contrib + cur.interest || 1;
+    el('segP').style.width = ((cur.principal / sum) * 100).toFixed(1) + '%';
+    el('segC').style.width = ((cur.contrib / sum) * 100).toFixed(1) + '%';
+    el('segI').style.width = ((cur.interest / sum) * 100).toFixed(1) + '%';
+
+    // Comparison rows
+    const tracks = [
+      { id: 'general', name: '일반형 (6%)', pct: 6, note: '소득 무관 모든 청년' },
+      { id: 'preferred', name: '우대형 (15%)', pct: 15, note: '중소기업·소상공인 요건 충족' },
+      { id: 'nonmetro', name: '비수도권 우대 (25%)', pct: 25, note: '비수도권 중소기업 실근무' }
+    ];
+    const maxTotal = calcTrack(monthly, rate, 25).total || 1;
+    el('cmpList').innerHTML = tracks.map(t => {
+      const r = calcTrack(monthly, rate, t.pct);
+      const isMe = track.id === t.id;
+      const pctW = Math.max(12, Math.round((r.total / maxTotal) * 100));
+      return `
+        <div class="cmp-row${isMe ? ' current' : ''}">
+          <div class="cmp-top">
+            <span class="cmp-name">${t.name}${isMe ? '<span class="tag-me">내 유형</span>' : ''}</span>
+            <span class="cmp-amt">${formatNum(r.total)}만원</span>
+          </div>
+          <div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:${pctW}%"></div></div>
+          <div class="cmp-meta">
+            <span>${t.note}</span>
+            <span>기여금 +${formatNum(r.contrib)}만원</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Bind controls
+  el('monthlyRange').addEventListener('input', e => {
+    state.monthly = e.target.value;
+    saveState('monthly', state.monthly);
+    render();
+  });
+  el('rateRange').addEventListener('input', e => {
+    state.rate = e.target.value;
+    saveState('rate', state.rate);
+    render();
+  });
+  document.querySelectorAll('[data-monthly]').forEach(b => b.addEventListener('click', () => {
+    state.monthly = b.dataset.monthly;
+    saveState('monthly', state.monthly);
+    render();
+  }));
+  document.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
+    state.rate = b.dataset.rate;
+    saveState('rate', state.rate);
+    render();
+  }));
+  document.querySelectorAll('[data-age]').forEach(b => b.addEventListener('click', () => {
+    state.age = b.dataset.age;
+    saveState('age', state.age);
+    render();
+  }));
+  document.querySelectorAll('[data-fin]').forEach(b => b.addEventListener('click', () => {
+    state.fin = b.dataset.fin;
+    saveState('fin', state.fin);
+    render();
+  }));
+  document.querySelectorAll('[data-job]').forEach(b => b.addEventListener('click', () => {
+    state.job = b.dataset.job;
+    saveState('job', state.job);
+    render();
+  }));
+  document.querySelectorAll('[data-region]').forEach(b => b.addEventListener('click', () => {
+    state.region = b.dataset.region;
+    saveState('region', state.region);
+    render();
+  }));
+  document.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+    state.inc = b.dataset.inc;
+    saveState('inc', state.inc);
+    render();
+  }));
+  el('resetBtn').addEventListener('click', () => {
+    KEYS.forEach(k => {
+      state[k] = DEFAULTS[k];
+      saveState(k, DEFAULTS[k]);
+    });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
