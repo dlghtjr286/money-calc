@@ -267,9 +267,10 @@ main { display: block; }
 }
 .hero-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
 }
 .track-pill {
   display: inline-flex;
@@ -290,6 +291,10 @@ main { display: block; }
   padding: 6px 10px;
   border-radius: 999px;
   white-space: nowrap;
+  margin-left: auto;
+}
+.dday-pill.note {
+  color: #B8F5DC;
 }
 .hero-label {
   font-size: 13px;
@@ -817,7 +822,7 @@ input[type="range"]::-moz-range-thumb {
       <section class="hero" aria-live="polite">
         <div class="hero-top">
           <span class="track-pill" id="trackPill">일반형 · 기여금 6%</span>
-          <span class="dday-pill" id="ddayPill">소급 마감 D-12</span>
+          <span class="dday-pill hidden" id="ddayPill"></span>
         </div>
         <div>
           <p class="hero-label" id="heroLabel">3년 만기 예상 수령액 (비과세)</p>
@@ -957,8 +962,8 @@ input[type="range"]::-moz-range-thumb {
             <span class="k">4인 가구 (100% / 150%)</span>
             <span class="v">693.0만 / 1,039.5만</span>
           </div>
-          <div class="kv">
-            <span class="k">기존 비수도권 25% 소급 마감</span>
+          <div class="kv hidden" id="retroRow">
+            <span class="k" id="retroLabel">기존 비수도권 25% 소급 마감</span>
             <span class="v status-warn" id="retroStatus">2027.01.08(금) 18:00</span>
           </div>
         </div>
@@ -1151,21 +1156,81 @@ input[type="range"]::-moz-range-thumb {
 
   function formatNum(n) { return n.toLocaleString('ko-KR'); }
 
-  function updateDday() {
-    const deadline = new Date('2027-01-08T18:00:00+09:00');
-    const now = new Date();
-    const diffMs = deadline - now;
-    const ddayPill = el('ddayPill');
-    const retroStatus = el('retroStatus');
-    if (diffMs <= 0) {
-      ddayPill.textContent = '소급 신청 마감';
-      retroStatus.textContent = '2027.01.08 마감됨';
-      retroStatus.className = 'v status-no';
+  // 소급 신청 마감: 2027-01-08(금) 18:00 KST. KST는 서머타임이 없어 UTC+9 고정 오프셋으로 날짜를 계산한다.
+  const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  const RETRO_DEADLINE_KST = '2027-01-08'; // 마감일(KST)
+  const RETRO_CLOSE_KST = '2027-01-09';    // KST 00:00부터 마감 표시 자동 숨김
+
+  // KST 기준 날짜를 'YYYY-MM-DD'로 반환
+  function kstDateStr(now) {
+    const k = new Date(now.getTime() + KST_OFFSET_MS);
+    const mm = String(k.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(k.getUTCDate()).padStart(2, '0');
+    return k.getUTCFullYear() + '-' + mm + '-' + dd;
+  }
+  function kstDayNum(s) {
+    const p = s.split('-').map(Number);
+    return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000);
+  }
+  // KST 날짜 기준 D-day. 마감일 당일은 days 0(D-DAY), 2027-01-09 00:00 KST부터 closed:true
+  function retroDday(now) {
+    const today = kstDateStr(now);
+    if (today >= RETRO_CLOSE_KST) return { closed: true, days: null };
+    return { closed: false, days: kstDayNum(RETRO_DEADLINE_KST) - kstDayNum(today) };
+  }
+  function ddayText(days) { return days > 0 ? 'D-' + days : 'D-DAY'; }
+
+  // 소급 안내 문구는 판정 유형에 따라 다르다.
+  // - 25%(비수도권 중소기업 재직자)만 소급 신청 대상 → 마감 D-day 표시 (2027-01-09 00:00 KST부터 자동으로 사라짐)
+  // - 15%(우대형)는 기존 가입자가 신청 없이 자동 적용 → 마감 D-day 없이 그 문구만 표시
+  // - 그 외(일반형 6%·가입 불가)는 표시하지 않음
+  function retroView(track, now) {
+    const dd = retroDday(now);
+    if (track.id === 'nonmetro' && !dd.closed) {
+      const label = ddayText(dd.days);
+      return {
+        pill: '소급 마감 ' + label,
+        note: false,
+        rowLabel: '기존 비수도권 25% 소급 마감',
+        rowValue: '2027.01.08(금) 18:00 · ' + label,
+        rowTone: dd.days <= 5 ? 'status-no' : 'status-warn'
+      };
+    }
+    if (track.id === 'preferred') {
+      return {
+        pill: '기존 가입자는 신청 없이 자동 적용',
+        note: true,
+        rowLabel: '기존 가입자 (우대형 15%)',
+        rowValue: '신청 없이 자동 적용',
+        rowTone: 'status-ok'
+      };
+    }
+    return { pill: null, note: false, rowLabel: null, rowValue: null, rowTone: null };
+  }
+
+  function updateDday(track) {
+    const view = retroView(track, new Date());
+    const pill = el('ddayPill');
+    const row = el('retroRow');
+    const rowLabel = el('retroLabel');
+    const rowStatus = el('retroStatus');
+
+    if (view.pill) {
+      pill.textContent = view.pill;
+      pill.classList.toggle('note', view.note);
+      pill.classList.remove('hidden');
     } else {
-      const days = Math.ceil(diffMs / 86400000);
-      ddayPill.textContent = '소급 마감 D-' + days;
-      retroStatus.textContent = '2027.01.08(금) 18:00 · D-' + days;
-      retroStatus.className = days <= 5 ? 'v status-no' : 'v status-warn';
+      pill.textContent = '';
+      pill.classList.add('hidden');
+    }
+
+    if (view.rowValue) {
+      rowLabel.textContent = view.rowLabel;
+      rowStatus.textContent = view.rowValue;
+      rowStatus.className = 'v ' + view.rowTone;
+      row.classList.remove('hidden');
+    } else {
+      row.classList.add('hidden');
     }
   }
 
@@ -1206,9 +1271,9 @@ input[type="range"]::-moz-range-thumb {
     document.querySelectorAll('[data-inc]').forEach(b => b.classList.toggle('active', b.dataset.inc === state.inc));
 
     updateIncomeUI();
-    updateDday();
 
     const track = determineTrack();
+    updateDday(track);
     const cur = calcTrack(monthly, rate, track.pct);
     const warn = el('warnStrip');
 
